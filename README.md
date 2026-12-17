@@ -30,4 +30,6 @@ python build.py --snapshot
 python -m http.server 8000 --directory site
 ```
 
-Run `python build.py --fresh` to rebuild from public sources and update the snapshot. Keep personal information out of the public files. Edit the supplemental listings in `scanner/sources.json` and the feed adapters in `scanner/scan.py`. Use the first employer posting date, keep dated deadlines current and recheck the original source for salary, sponsorship and eligibility.
+Run `python build.py --daily --fresh` to reproduce the scheduled check. All boards are requested live. Newly discovered roles and recent full-time details get priority. On Workday, unchanged postings over 30 days old and screened-out placements have their details checked on a weekly rotation. Only the same requisition, title, location and path qualify for reuse. The last detail date is preserved. Omit `--daily` to request every detail again.
+
+Keep personal information out of the public files. Edit supplemental listings in `scanner/sources.json` and feed adapters in `scanner/scan.py`. Use the first employer posting date and recheck the source for deadlines, salary, sponsorship and eligibility.

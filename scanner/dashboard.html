@@ -283,7 +283,7 @@ function detail(){
  '<div class="note"><h4>What to show</h4><p>'+esc(j.fit)+'</p></div><div class="tags">'+j.skills.map(s=>'<span>'+esc(s)+'</span>').join('')+'</div>'+
  '<div class="note"><h4>Before applying</h4><p>'+esc(j.check)+'</p></div>'+
  '<div class="ctrl"><a class="cta" href="'+esc(j.url)+'" rel="noopener noreferrer" target="_blank">View posting '+icon('arrow',16)+'</a><button class="outlined '+(saved(j)?'selected':'')+'" id="bookmark">'+icon('book',16,saved(j))+(saved(j)?'Saved':'Save')+'</button></div>'+
- '<div class="meta">'+'Source checked '+when(j.seen,true)+(j.related?' · '+link(j.related,'More context'):'')+'</div>'+
+ '<div class="meta">'+(j.boardSeen?'Listed '+when(j.boardSeen,true)+' · Details checked ':'Source checked ')+when(j.seen,true)+(j.related?' · '+link(j.related,'More context'):'')+'</div>'+
  (annual?'<details><summary>Illustrative internship pay</summary><p class="detailsub">'+esc(annual)+'</p></details>':'')+
  '<details><summary>Draft an inquiry</summary><textarea id="draft" aria-label="Inquiry draft">'+esc(inquiry(j))+'</textarea><button id="copy" class="linkbtn">Copy draft</button> <small> · Nothing is sent</small></details>'+
  '<details '+(data.note||data.status?'open':'')+'><summary>Private notes and application status</summary><div class="flex" style="gap:10px;margin-top:10px"><label for="state">Status</label><select id="state">'+['Not started','Preparing','Applied','Interview','Closed'].map(t=>'<option '+(data.status===t?'selected':'')+'>'+t+'</option>').join('')+'</select></div><textarea id="notes" aria-label="Private notes" placeholder="Portfolio ideas, contact or follow-up…">'+esc(data.note||'')+'</textarea></details>'
@@ -329,12 +329,12 @@ $('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').clos
 const rv=(name,value)=>'<div class="rv"><span>'+name+'</span><small>'+esc(value)+'</small></div>'
 $('source').onclick=()=>{
  const boards=DATA.sources.filter(r=>r.type==='Board'),singles=DATA.sources.filter(r=>r.type==='Posting'),closed=DATA.jobs.filter(j=>j.group==='excluded')
- const subset=s=>s.map(r=>rv(link(r.url,r.key),r.problems.length?'Check failed or incomplete':(r.type==='Board'?r.count+' rows · '+r.open+' leads':r.open?'Lead':'No match'))).join('')
+ const subset=s=>s.map(r=>rv(link(r.url,r.key),r.problems.length?'Check failed or incomplete':(r.type==='Board'?r.count+' rows · '+r.open+' leads'+(r.reused?' · '+r.reused+' prior checks':''):r.open?'Lead':'No match'))).join('')
  const issues=DATA.sources.filter(r=>r.problems.length).map(r=>'<p>'+link(r.url,r.name)+' · '+esc(r.problems.join(', '))+'</p>').join('')
  const inactive=rows.filter(j=>j.group==='stale').map(j=>rv(link(j.url,j.firm+' · '+j.title),'Last seen '+when(j.seen,true))).join('')
  modal('Sources and screening','<p>GitHub checks the configured sources daily at 8 AM Eastern. Refresh loads the latest published results. For a new scan, '+link('https://github.com/evanacome/architecture-job-scanner/actions/workflows/scan.yml','open GitHub Actions')+' and select Run workflow while signed in as the owner.</p><p>Last run on '+when(DATA.date,true)+' at '+stamp+'. '+boards.length+' firm boards and '+singles.length+' targeted checks. Some large boards are queried by discipline. Board totals include unrelated jobs.</p>'+
  (issues||inactive?'<h3>Incomplete checks</h3>'+issues+inactive:'<p>All configured checks responded. A posting can change after a scan.</p>')+
- '<h3>Employer boards</h3>'+subset(boards)+'<h3>Individual postings and studio pages</h3>'+subset(singles)+
+ '<h3>Employer boards</h3><p>Each run checks live boards and recent full-time details. On Workday, unchanged openings older than 30 days and previously screened-out internships rotate through detail checks at least weekly when available. A reused detail check keeps its original date.</p>'+subset(boards)+'<h3>Individual postings and studio pages</h3>'+subset(singles)+
  '<h3>Screened out</h3><p>Selected exclusions after title and location filters. These do not count as leads.</p>'+closed.map(j=>'<div class="rv"><span>'+link(j.url,j.firm+' · '+j.city+' · '+j.title)+'<br>'+esc(j.exclusion)+' '+esc(j.pay.usd||'')+'</span></div>').join('')+
  (DATA.gone?.length?'<h3>No longer returned</h3><p>A missing listing may have closed or changed.</p>'+DATA.gone.map(j=>rv(link(j.url,j.firm+' · '+j.title),j.city)).join(''):''))
 }

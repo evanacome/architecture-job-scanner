@@ -52,4 +52,11 @@ class Rules(unittest.TestCase):
         self.assertTrue(job('We are currently reviewing applications.').get('signal'))
         self.assertTrue(job('We are actively interviewing candidates.').get('signal'))
         self.assertFalse(job('The company has an interview process.').get('signal'))
+    def test_recheck_schedule(self):
+        today=dt.date.fromisoformat(s.TODAY)
+        for token in ('abcd123','001afe7'):
+            self.assertTrue(s.reuse_check(s.TODAY,token))
+            self.assertFalse(s.reuse_check(None,token))
+            self.assertFalse(s.reuse_check((today-dt.timedelta(days=7)).isoformat(),token))
+            self.assertFalse(s.reuse_check((today+dt.timedelta(days=1)).isoformat(),token))
 if __name__=='__main__':unittest.main()

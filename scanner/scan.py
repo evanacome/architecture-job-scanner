@@ -340,11 +340,21 @@ def insight(firm,city,title,s,code):
             fit='Build a transportation-focused sample around a transit design study. Follow the path of a passenger and show how the floor plans resolve changes in level.')
     return info
 
-def wdscan(name,settings):
+def reuse_check(stamp,token):
+    """Spread low-priority rechecks across the week instead of one large burst."""
+    age=age_days(stamp)
+    if age is None or age>=7:return False
+    return age==0 or (dt.date.fromisoformat(TODAY).toordinal()+int(token[:6],16))%7!=0
+
+def wdscan(name,settings,previous=None):
+    previous=previous or {}
+    prior={j['id']:j for j in previous.get('jobs',[]) if j['firm']==name and j['group']!='stale'}
+    screened=next((r.get('screened',{}) for r in previous.get('sources',[]) if r['key']==name),{})
     firm,wd,board,query=settings
     home=f'https://{firm}.wd{wd}.myworkdayjobs.com'
     api=home+'/wday/cxs/'+firm+'/'+board
     r=report(name,home+'/'+board)
+    r.update(screened={},reused=0)
     posts={}
     for off in range(0,400,20):
         try:
@@ -362,13 +372,28 @@ def wdscan(name,settings):
     # Fetch full-time details first. Limit a slow board before it delays other results.
     started=time.monotonic()
     blocked=0
-    for path,p in sorted(posts.items(),key=lambda pair:bool(PLACEMENT.search(pair[1]['title']))):
+    priority=lambda pair:(bool(PLACEMENT.search(pair[1]['title'])), '30+' in pair[1].get('postedOn',''))
+    for path,p in sorted(posts.items(),key=priority):
         if not relevant(p['title']):continue
         if not (region(p['locationsText']) or region(path.replace('-',' ')) or 'locations' in p['locationsText'].lower()):continue
         if name=='STV' and not re.search(r'Intern|Computational|Architectural Designer\b|design technology',p['title'],re.I):continue
         if name=='Thornton Tomasetti' and not re.search('architectural designer|computational design|BIM|façade design',p['title'],re.I):continue
         if name=='SOM' and re.search(r'^(?:Technical Architect|Specifications Specialist|Architect\b|Designer [-, ])',p['title'],re.I):continue
         if name=='HKS' and not re.search('Design Professional I\\b|Intern|digital|technology|computational|architectural designer',p['title'],re.I):continue
+        # Always require the role on today's live board. A recent full-time
+        # lead must also pass a fresh detail check. Older matches keep their
+        # original detail verification date until their turn for a recheck.
+        token=digest(path+'|'+p['title']+'|'+p['locationsText'])
+        old=prior.get(firm+'-'+path.rsplit('_',1)[-1])
+        if (old and old.get('listingToken')==token and '30+' in p.get('postedOn','')
+            and (age_days(old.get('posted')) or 0)>30 and reuse_check(old['seen'],token)):
+            r['jobs'].append({**old,'boardSeen':TODAY})
+            r['reused']+=1
+            continue
+        if PLACEMENT.search(p['title']) and reuse_check(screened.get(token),token):
+            r['screened'][token]=screened[token]
+            r['reused']+=1
+            continue
         if blocked>=2 or time.monotonic()-started>330:
             problem(r,'Partial check. The source is rate-limited or responding slowly.')
             break
@@ -389,7 +414,9 @@ def wdscan(name,settings):
             if name=='HKS' and 'location' in s.lower() and 'Base Salary Range' in s and city not in s.split('Base Salary Range')[-1].split('The estimate')[0]:
                 entry['pay']={'label':'Local pay unconfirmed'}
             if name=='Thornton Tomasetti' and '$800,000' in s:entry['pay']={'label':'Inconsistent pay range'}
-            r['jobs'].append(make(name,city,title,j['externalUrl'],s,posted=j['startDate'],deadline=cutoff(s,j.get('endDate')),id=firm+'-'+code,ref=code,applicationOpen=True,**entry))
+            item=make(name,city,title,j['externalUrl'],s,posted=j['startDate'],deadline=cutoff(s,j.get('endDate')),id=firm+'-'+code,ref=code,applicationOpen=True,listingToken=token,boardSeen=TODAY,**entry)
+            if item['group']=='filtered':r['screened'][token]=TODAY
+            r['jobs'].append(item)
         except Exception as e:
             if isinstance(e,(TimeoutError,urllib.error.URLError)):blocked+=1
             problem(r,path.split('_')[-1]+' '+str(e))
@@ -547,6 +574,7 @@ def run():
     parser=argparse.ArgumentParser(description='Refresh the architecture jobs dashboard.')
     parser.add_argument('--fresh',action='store_true',help='Skip local response cache')
     parser.add_argument('--offline',action='store_true',help='Rebuild from local cache for testing')
+    parser.add_argument('--daily',action='store_true',help='Check live boards and rotate unchanged older Workday details and screened placements weekly')
     args=parser.parse_args()
     FRESH=args.fresh
     OFFLINE=args.offline
@@ -557,7 +585,7 @@ def run():
     FX=fx()
     from functools import partial
     targeted=jread(HERE/'sources.json',[])
-    tasks=[(name,partial(wdscan,name,params)) for name,params in WORKDAY.items()]
+    tasks=[(name,partial(wdscan,name,params,prev if args.daily else None)) for name,params in WORKDAY.items()]
     tasks.extend([('UNStudio',uns),('Hassell',hassell),('BIG',big),('Aedas',aedas),('AECOM · East Asia + Charlotte',aecom)])
     tasks.extend((firm,partial(green,firm,slug)) for firm,slug in GREENHOUSE.items())
     tasks.extend([(j['firm']+' · '+j['city']+' · '+j['title'],partial(single,j)) for j in targeted])

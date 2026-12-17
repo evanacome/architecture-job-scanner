@@ -32,7 +32,7 @@ jobs:
         run: python3 build.py --snapshot
       - name: Scan employer boards and build the site
         if: github.event_name != 'push'
-        run: python3 build.py --fresh
+        run: python3 build.py --daily --fresh
       - name: Upload only the public site
         uses: actions/upload-pages-artifact@v5
         with:
