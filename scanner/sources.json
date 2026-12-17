@@ -1,0 +1,179 @@
+[
+  {
+    "firm": "Fogarty Finger",
+    "city": "New York",
+    "title": "Junior Architectural Designer, Ground-Up",
+    "url": "https://archinect.com/jobs/entry/150569006/junior-architectural-designer-ground-up-new-york-office",
+    "guards": [
+      "Fogarty Finger Employer",
+      "Junior Architectural Designer, Ground-Up",
+      "$67,000",
+      "$76,000",
+      "0–3 years"
+    ],
+    "rank": 102,
+    "posted": "2026-11-10",
+    "track": "Architecture",
+    "check": "Employer listing on Archinect. An accredited professional architecture degree and US work authorization are required. Confirm whether the office is hiring for your graduation window.",
+    "fit": "Use a multifamily drawing set to show how design decisions hold up through documentation. Add a massing study to demonstrate early design and client communication.",
+    "related": "https://fogartyfinger.com/careers/"
+  },
+  {
+    "firm": "DLN Architects",
+    "city": "Hong Kong",
+    "title": "Architectural Assistant · Graduate / Year Out",
+    "url": "https://hkia.net/en/careers/detail/246",
+    "guards": [
+      "DLN Architects",
+      "Architectural Assistant",
+      "Grasshopper"
+    ],
+    "rank": 93,
+    "deadline": "2026-12-27",
+    "posted": "2026-11-28",
+    "clipStart": "Architectural Assistant (Graduate / Year Out) Master",
+    "check": "The graduate or year-out position accepts a bachelor’s or master’s degree. Confirm sponsorship, salary and start date. The application asks for your expected salary.",
+    "fit": "Pair a Revit drawing with a parametric study. Both BIM and Grasshopper are relevant to the assistant position.",
+    "related": "https://hkia.net/en/careers"
+  },
+  {
+    "firm": "Kengo Kuma & Associates",
+    "city": "Tokyo / Beijing / Shanghai",
+    "title": "Architect Staff",
+    "url": "https://kkaa.co.jp/en/recruit/architect-staff/",
+    "guards": [
+      "Tokyo and China",
+      "Master degree",
+      "Mandarin",
+      "Fluency in written and spoken English"
+    ],
+    "area": "Japan",
+    "also": [
+      "China + Hong Kong"
+    ],
+    "rank": 76,
+    "lang": "English required · Japanese and Mandarin desirable",
+    "check": "Requires a master’s degree. International full-time practice experience is an additional qualification. Confirm base, start and sponsorship for the office you choose. A PDF portfolio is required.",
+    "fit": "Use physical models, sections and Rhino work as a sequence showing how structure and material direct attention. This is a general design role."
+  },
+  {
+    "firm": "OOA",
+    "city": "Seoul",
+    "title": "Computational Designer",
+    "url": "https://ooa.studio/jobs",
+    "guards": [
+      "Computational Designer",
+      "Grasshopper",
+      "서울"
+    ],
+    "rank": 99,
+    "fulltime": false,
+    "skills": [
+      "Grasshopper",
+      "Scripting",
+      "Design automation"
+    ],
+    "term": "Rolling · confirm contract type",
+    "lang": "Korean listing · English unconfirmed",
+    "pay": {
+      "label": "Pay negotiable"
+    },
+    "check": "Confirm whether a full-time position is open, salary, English as the working language and sponsorship. On site in Seoul.",
+    "fit": "Show an algorithm you built in Grasshopper or code. Walk from the input geometry to a specific design decision. The studio combines architectural design with software development."
+  },
+  {
+    "firm": "METABRAIN.LAB",
+    "city": "Japan",
+    "title": "Computational Designer",
+    "url": "https://www.kawazoe-architects.com/metabrain-lab/recruit/",
+    "guards": [
+      "Computational Designer",
+      "Grasshopper / Dynamo",
+      "Open Positions"
+    ],
+    "rank": 92,
+    "lang": "Japanese listing · English unconfirmed",
+    "fulltime": false,
+    "term": "Project-based work possible",
+    "check": "Confirm the office, whether full-time employment is possible, working language, starting pay and immigration support. The form lists a 2 MB attachment limit.",
+    "fit": "Show a parametric design workflow with alternatives and a clear reason for the selected geometry. A second page can connect a walkthrough to the design review.",
+    "skills": [
+      "Grasshopper",
+      "Dynamo",
+      "Houdini",
+      "Parametric"
+    ]
+  },
+  {
+    "firm": "Nikken Sekkei",
+    "url": "https://www.nikken.co.jp/ja/career/en/information/requirements_newgradu.html",
+    "city": "Japan",
+    "title": "Digital Design · 2028 graduate intake",
+    "guards": [
+      "Computational Design",
+      "355,000",
+      "February 1, 2027"
+    ],
+    "rank": 25,
+    "local": [
+      "JPY",
+      355000,
+      "mo"
+    ],
+    "track": "Computation",
+    "term": "March 2028 degree cutoff",
+    "deadline": "2027-02-01",
+    "exclusion": "Master’s base is ¥355,000 a month before bonuses, below the $50,000 floor."
+  },
+  {
+    "firm": "AMDlab",
+    "city": "Japan",
+    "title": "Computational Designer · new graduate",
+    "url": "https://www.amd-lab.com/recruit-list/new-graduate",
+    "guards": [
+      "コンピュテーショナルデザイナー",
+      "350万円",
+      "25万円"
+    ],
+    "rank": 14,
+    "clipStart": "新卒・コンピュテーショナルデザイナー",
+    "track": "Computation",
+    "pay": {
+      "label": "From ¥3.5m incl. bonuses"
+    },
+    "exclusion": "The starting package includes bonuses and does not establish a $50,000 base."
+  },
+  {
+    "firm": "Little",
+    "city": "Charlotte",
+    "title": "Experienced Architectural Designer · Retail",
+    "mode": "shl",
+    "url": "https://recruiting.ultipro.com/LIT1004LDAC/JobBoard/30702fd2-636e-4886-b1ce-4fc3b07e37ec/OpportunityDetail?opportunityId=1e5065ca-15ec-4540-9f0f-9a44fef197a7",
+    "guards": [
+      "Experienced Architectural Designer",
+      "Charlotte",
+      "Retail Food Service"
+    ],
+    "review": true,
+    "issue": "base salary and 3+ years of experience",
+    "rank": 92,
+    "check": "Little requires Revit, an architecture degree and at least three years of experience. Confirm whether your experience counts and ask about starting pay before preparing a portfolio.",
+    "fit": "Show a Revit plan and a coordinated detail. Focus on how a design decision held up across revisions."
+  },
+  {
+    "firm": "Beyer Blinder Belle",
+    "city": "Boston",
+    "title": "Junior Architectural Designer",
+    "url": "https://archinect.com/jobs/entry/150575726/junior-architectural-designer",
+    "guards": [
+      "Junior Architectural Designer",
+      "Beyer Blinder Belle",
+      "2+ years",
+      "$63,000"
+    ],
+    "posted": "2026-11-19",
+    "rank": 81,
+    "check": "The listing asks for a professional degree, two years of experience, strong Revit skills and progress toward licensure. Check whether your experience and graduation date fit.",
+    "fit": "Show an intervention in an existing building alongside a Revit sheet. Explain how you worked with the original structure."
+  }
+]

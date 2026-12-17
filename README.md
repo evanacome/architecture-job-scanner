@@ -1,0 +1,32 @@
+# Architecture job scanner
+
+[Open the live dashboard](https://evanacome.github.io/architecture-job-scanner/) · [Run or check a scan](https://github.com/evanacome/architecture-job-scanner/actions/workflows/scan.yml)
+
+The scanner checks architecture and computational design jobs across mainland China, Hong Kong, major US cities including Charlotte, Seoul and Japan. It looks at selected firm boards and specific listings. The Sources panel lists coverage, failed checks and recent removals.
+
+## Reading the dashboard
+
+- **Recent** shows postings up to 30 days old. The first 14 days rank highest. An approaching deadline adds weight, and an edit to an existing listing does not restart the clock. A dated opening is evidence of recent recruiting, but it cannot confirm interviews or a future start date.
+- **Pay matches** requires a published annual base starting at USD 50,000 or more. USD 60,000 and above is preferred. The filter uses the lower bound and excludes bonuses. **Verify first** flags other leads with unanswered questions. Both tabs cover all dates.
+- **Older / undated** contains remaining older and undated leads. Failed checks are kept separate. Reopen the original source before applying.
+- **Path to hire** only includes paid summer 2027 placements with an explicit possible full-time offer or conversion process. Check the exact conditions with the employer.
+- **Computational roles** highlights jobs focused on computation. The broader filter includes tool mentions. Basic Revit or Rhino use alone does not qualify.
+- **Saved** and personal notes are stored in the current browser. Export filtered results to CSV to keep a copy before postings disappear. A CSV can contain private notes. The website does not submit applications.
+
+## Refresh and operations
+
+GitHub Actions requests a full scan every day at 8 AM in America/New_York, including weekends. The scheduler can queue runs. The scan timestamp and Sources panel show the actual results. The page checks for new data when it becomes visible and every 15 minutes while open. **Refresh** immediately loads the most recent published data without clearing filters. A repository maintainer can start an extra crawl with **Actions → Daily architecture scan → Run workflow**.
+
+Only the HTML and job data deploy to Pages. A validated snapshot of public listings is retained in the repository for comparison and recovery. A failed build leaves the previous deployment available. Partial source failures are reported in the dashboard. The scanner uses posted metadata and text rules, which can miss dynamic listings, alternative titles, pay information or positions without reliable dates.
+
+## Local development
+
+Python 3.10 or later is sufficient. No third-party packages or job board credentials are required.
+
+```sh
+python -m unittest -v test_rules
+python build.py --snapshot
+python -m http.server 8000 --directory site
+```
+
+Run `python build.py --fresh` to rebuild from public sources and update the snapshot. Keep personal information out of the public files. Edit the supplemental listings in `scanner/sources.json` and the feed adapters in `scanner/scan.py`. Use the first employer posting date, keep dated deadlines current and recheck the original source for salary, sponsorship and eligibility.

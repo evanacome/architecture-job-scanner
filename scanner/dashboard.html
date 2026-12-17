@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Architecture job scanner · Design careers</title>
+<style>
+:root{--paper:#f6f6f2;--ink:#202824;--accent:#cc4625;--mute:#58645e;--rule:#d5d9d3;--green:#07664f;--shade:#e7eee8;--warm:#fff1e8;--mono:'Consolas','SFMono-Regular',monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Segoe UI',Arial,sans-serif;-webkit-font-smoothing:antialiased;font-size:14px}
+button,select,input,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button,a{touch-action:manipulation}button{background:transparent;border:0}button:hover,a:hover{color:var(--accent)}a{color:var(--green);text-underline-offset:3px}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #e27146;outline-offset:2px}
+svg{vertical-align:middle;flex-shrink:0}h1,h2,h3,h4,p{margin:0}strong{font-weight:600}.wrap{max-width:1520px;padding:0 clamp(20px,4.5vw,80px);margin:auto}
+.flex,.top,.identity,.actions,.row,.intro,.tab,.bar,.tools,.ln,.detailhead,.ctrl,.badge,.cta,.meta,.fxgrid,.rv{display:flex;align-items:center}
+.top{justify-content:space-between;min-height:64px;border-bottom:1px solid var(--rule);gap:18px}.identity{gap:12px;font-size:15px;font-weight:600;letter-spacing:-.3px}
+.logo{height:30px;width:32px}.identity .slash{color:#a2a8a2;font-weight:400}.identity em{font-style:normal;font-size:13px;letter-spacing:0;color:var(--mute);font-weight:400}
+.actions{gap:18px}.actions button,.linkbtn{padding:5px 0;font-size:13px;display:inline-flex;gap:6px;align-items:center;font-weight:600}.status{display:flex;font-size:12px;align-items:center;gap:8px;color:var(--mute)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}.warn{background:var(--accent)}
+.intro{position:relative;min-height:158px;justify-content:space-between;isolation:isolate;padding:26px 0 30px;overflow:hidden}
+.intro h1{font-size:clamp(37px,4vw,62px);font-weight:550;line-height:1.12;letter-spacing:-.059em;margin:4px 0 10px;color:#18241e}
+.intro p{font-size:14px;line-height:1.5;color:var(--mute)}.kicker, .micro{font:11px/1.35 var(--mono);text-transform:uppercase;letter-spacing:1.08px}.kicker{color:var(--accent);font-weight:bold}
+#drawing{position:absolute;z-index:-1;right:-1.6%;top:1%;height:100%;width:44%;color:#586f65;pointer-events:none}
+.tabs{display:grid;grid-template-columns:1.13fr 1.05fr 1fr 1.24fr 1fr .78fr;border-top:1px solid #adb6b0;border-bottom:1px solid #adb6b0}
+.tab{position:relative;padding:17px 12px;justify-content:center;gap:8px;font-size:14px;font-weight:500;color:#4a554f;white-space:nowrap}
+.tab+.tab:after{content:"";position:absolute;left:0;top:27%;height:46%;width:1px;background:var(--rule)}
+.tab b{font:14px var(--mono);background:#e7e9e3;padding:3px 6px;border-radius:4px;letter-spacing:-.3px}
+.tab.active{color:var(--ink);font-weight:650;background:#fff}.tab.active b{background:var(--ink);color:white}.tab.active:before{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--accent)}
+.bar{gap:9px;flex-wrap:wrap;padding:16px 0}.tools{margin-left:auto;gap:12px}.search{flex:1.05;min-width:148px;position:relative}
+.search svg{position:absolute;left:11px;top:11px;color:#596860;pointer-events:none}
+input[type=search],select,.outlined,textarea{border:1px solid #cdd4cd;background:white;border-radius:5px;height:39px;padding:0 11px;font-size:13px;min-width:0}
+input[type=search]{width:100%;padding-left:35px}select{padding-right:8px;max-width:100%}.outlined{display:inline-flex;align-items:center;gap:7px;justify-content:center;white-space:nowrap}.outlined:hover,select:hover{border-color:#7a9180}
+button.selected{background:#e3ede8;color:var(--green);border-color:#9abaac}
+#reset{font-size:13px;padding:5px;text-decoration:underline;text-underline-offset:3px}
+.ln{gap:12px;justify-content:space-between;line-height:1.4;padding:0 0 14px;color:var(--mute);font-size:13px}.ln b{font-weight:600;color:var(--ink)}
+.main{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(345px,1fr);gap:20px;align-items:start;padding-bottom:26px}
+.panel{background:white;border:1px solid var(--rule);border-radius:7px}.results{min-width:0;overflow:hidden}
+.listhead{justify-content:space-between;display:flex;align-items:center;gap:8px;padding:9px 16px 9px 20px;border-bottom:1px solid var(--rule);background:#fcfcfa;color:var(--mute)}
+.listhead .micro{letter-spacing:.8px}.listhead select{border:0;height:28px;background:transparent;padding:0;font-size:12px}
+.row{align-items:stretch;position:relative;border-bottom:1px solid #dce0da;transition:background .12s}.row:last-child{border-bottom:none}.row:hover{background:#f5f8f4}.row.current{background:#edf3ee}.row.current:after{position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--green);content:""}
+.rowmain{text-align:left;display:block;min-width:0;flex:1;padding:15px 4px 15px 19px}.rowmain:hover{color:var(--ink)}.rowmain:hover .jobname{color:var(--green)}
+.rowtop{display:flex;align-items:center;flex-wrap:wrap;gap:4px 9px;font-size:13px;color:var(--mute)}.company{color:#2b3c32;font-weight:650}
+.jobname{display:block;font-size:clamp(16px,1.27vw,20px);letter-spacing:-.49px;line-height:1.22;font-weight:600;margin:6px 0 8px}
+.rowlast{display:flex;gap:6px 13px;align-items:center;flex-wrap:wrap;font-size:12px;color:#536158}.pay{font-size:13px;font-weight:600;letter-spacing:-.1px;color:var(--ink)}.faint{color:var(--mute)}
+.flag{display:inline-flex;background:#e7eeea;color:#195e49;border-radius:4px;padding:3px 7px;font-size:11.5px;line-height:1.35;font-weight:550;letter-spacing:0}
+.current .flag{background:#d9e8de}.flag.amber,.current .flag.amber{background:#f9eadf;color:#913d20}.flag.dark,.current .flag.dark{background:#155d4a;color:white}.flag.gray,.current .flag.gray{color:#505d57;background:#eef0ed}
+.book{align-self:flex-start;margin:9px 9px 0 0;display:flex;align-items:center;justify-content:center;height:36px;width:35px;color:#7d8980;flex-shrink:0;border-radius:5px}
+.book.on{color:var(--green)}.book:hover{background:#dfece3;color:var(--green)}
+#items{max-height:calc(100vh - 100px);min-height:260px;overflow:auto;scrollbar-width:thin;scrollbar-color:#bac7bd transparent;scroll-padding:10px}
+#detail{position:sticky;top:14px;padding:clamp(19px,2vw,32px);min-width:0;border-top:3px solid var(--ink)}
+.detailhead{justify-content:space-between;gap:12px;flex-wrap:wrap}
+.detailhead .micro{color:var(--mute);font-size:11px;letter-spacing:.6px}.org{font-size:14px;font-weight:600;margin:20px 0 5px}.org span{font-weight:400}
+h2{font-size:clamp(23px,2vw,32px);letter-spacing:-.9px;font-weight:580;line-height:1.13}.detailsub{font-size:13px;color:var(--mute);margin:7px 0 0;line-height:1.45}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px 15px;padding:16px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:17px}
+.fact{min-width:0}.fact dt{color:var(--mute);font-size:12px}.fact dd{margin:4px 0 0;line-height:1.32;font-size:14px;font-weight:550;overflow-wrap:anywhere}.fact dd.emph{color:var(--green);font-size:16px;font-weight:650}
+.note{margin-top:17px}.note h4,dialog h4{font-size:14px;font-weight:650;letter-spacing:-.18px;margin-bottom:4px}.note p{line-height:1.48;color:#414e47;font-size:14px}
+.tags{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:13px 0}.tags span{border:1px solid #d3dcd4;border-radius:4px;padding:3px 7px;color:#48574f;font-size:12px}
+.ctrl{gap:8px;flex-wrap:wrap;margin:19px 0 12px}.cta{justify-content:center;background:#183e32;color:white;text-decoration:none;border:1px solid #183e32;font-weight:550;font-size:14px;gap:11px;min-height:42px;padding:9px 15px;border-radius:5px;flex:1}.cta:hover{color:white;background:#08624b}
+.ctrl .outlined{height:42px}.meta{flex-wrap:wrap;gap:5px 9px;font-size:12px;color:#69776f;margin-top:12px}.meta a{color:#485e52}
+.notebox{margin-top:15px;padding:11px 13px;background:#fbf2e9;color:#794627;border-left:2px solid #ce693c;font-size:13px;line-height:1.45}
+.linkbtn{color:var(--green);font-size:12.5px}
+details{font-size:13px;margin-top:12px}summary{cursor:pointer;color:var(--mute);font-weight:500}textarea{width:100%;height:105px;resize:vertical;line-height:1.45;padding:10px;margin-top:10px}
+#empty,.empty{padding:35px 25px;color:var(--mute);line-height:1.6}.empty h3{color:var(--ink);margin:0 0 8px}.empty .outlined{margin-top:12px}
+footer{font-size:12px;line-height:1.45;color:var(--mute);display:flex;justify-content:space-between;gap:20px;padding:18px 0 32px;border-top:1px solid var(--rule)}
+dialog{padding:0;background:white;color:var(--ink);border:0;width:min(790px,94vw);max-height:88vh;box-shadow:0 24px 80px #1f322936;border-radius:9px}dialog::backdrop{background:#122e2366;backdrop-filter:blur(2px)}
+.dhead{position:sticky;top:0;z-index:4;background:white;display:flex;align-items:center;justify-content:space-between;padding:19px 25px;border-bottom:1px solid var(--rule)}
+.dhead h2{font-size:23px}.close{padding:8px}#modaltext{line-height:1.55;padding:20px 26px 25px;font-size:14px}#modaltext h3{font-size:17px;letter-spacing:-.35px;margin:22px 0 6px}#modaltext h3:first-child{margin-top:0}
+#modaltext p{margin:5px 0 12px;color:#445048}#modaltext li{padding:3px 0}.rv{align-items:baseline;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #e5e9e4;font-size:13px}.rv small{color:var(--mute);flex-shrink:0}.rv span{overflow-wrap:anywhere}.rv a{text-decoration:none}.rv a:hover{text-decoration:underline}
+.fxgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fxgrid div{padding:12px;background:#eff4ef;border-radius:5px}.fxgrid b{display:block}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#193c30;color:#fff;font-size:13px;padding:12px 18px;border-radius:6px;z-index:30}#toast:empty{display:none}
+#back{display:none}.mobileonly{display:none}small{font-size:12px}button{line-height:1.35}
+@media(min-width:1550px){.intro{min-height:178px}}
+@media(max-width:1130px){.wrap{padding:0 3vw}.tab{font-size:13px;padding:15px 3px;gap:6px}.main{grid-template-columns:minmax(0,1.1fr) minmax(345px,1fr);gap:14px}.bar{gap:7px}.tools{gap:5px}.intro{min-height:144px}.identity em,.slash{display:none}#drawing{width:39%}.intro p{max-width:520px}.actions{gap:14px}.jobname{font-size:17px}}
+@media(max-width:910px){.tab{flex-direction:column-reverse;font-size:12px}.tab b{font-size:15px}.status{font-size:11px}.intro p{max-width:420px}.intro h1{font-size:37px}.tools{margin:0}.top{gap:8px}.grid{gap:12px}.actions{gap:10px}.identity{gap:6px}.tools button{padding:5px 10px}.main{grid-template-columns:minmax(0,1.1fr) minmax(300px,1fr)}.ctrl .cta{font-size:13px}.rowmain{padding-left:13px}.book{margin-right:3px}#drawing{right:-10px}}
+@media(max-width:760px){.wrap{padding:0 16px}.main{display:block}.status{position:absolute;left:17px;top:75px}.top{min-height:58px}.identity{font-size:14px}.logo{height:26px;width:27px}.actions button{font-size:12px}.actions button svg{display:none}.actions{gap:14px}.intro{padding-top:47px;min-height:140px;padding-bottom:17px}.intro h1{max-width:365px;font-size:34px}.intro p{font-size:13px;max-width:390px}.intro .kicker,#drawing{display:none}.tabs{display:grid;grid-template-columns:repeat(3,1fr)}.tab{flex-direction:row;padding:12px 0;white-space:normal;line-height:1.1}.tab:nth-child(-n+3){border-bottom:1px solid var(--rule)}.tab:nth-child(4):after{display:none}.tab b{font-size:12px;padding:3px 4px}.bar{display:grid;grid-template-columns:1fr 1fr;padding:12px 0;gap:8px}.search{grid-column:span 2}.tools{justify-content:space-between;grid-column:span 2}.tools button{font-size:12px}.ln{font-size:12px;align-items:flex-start;padding:0 0 12px}.ln .outlined{font-size:0;width:34px;flex-shrink:0;height:34px;gap:0}.ln .outlined svg{width:16px}#items{max-height:none}#detail{display:none;position:static}.showDetail #detail{display:block}.showDetail .results,.showDetail .intro,.showDetail .bar,.showDetail .tabs,.showDetail .ln,.showDetail .status{display:none}#back{display:inline-flex;margin:0 0 20px}.showDetail .main{padding-top:14px}.jobname{font-size:17px}#modaltext{padding:18px}.dhead{padding:14px 18px}.rv{display:block}.rv small{display:block}.fact dd{font-size:13px}footer{display:block;font-size:11px}footer span{display:block;margin-bottom:5px}.actions .status{display:none}.mobileonly{display:block}.leftnote{max-width:calc(100% - 42px)}}
+@media(max-width:460px){.intro h1{font-size:32px}.identity .user{font-size:0}.identity .user:after{content:'Design';font-size:14px}.actions{gap:12px}.intro p{font-size:12.5px}.tab{font-size:11.5px}.book{margin-right:2px}.wrap{padding:0 13px}.rowmain{padding-left:13px}.actions button{font-size:12px}.tools button{padding:5px 8px}.fxgrid{grid-template-columns:1fr}.tab{gap:4px}.tab b{font-size:11px}select{font-size:12px}}
+@media print{.top,.bar,.tabs,.tools,.ln,#items .book,#drawing,.ctrl,details,#back{display:none}#items{overflow:visible;max-height:none}.main{display:block}#detail{position:static;margin-top:15px}.row{break-inside:avoid}.intro{min-height:0}.rowmain{padding:8px}.jobname{font-size:14px}}
+.pins{display:flex;gap:9px 17px;flex-wrap:wrap;align-items:center;color:var(--mute);margin:-2px 0 14px;font-size:12.5px}
+.pins button{font-weight:550;padding:3px 0;border-bottom:2px solid transparent}
+.pins button.selected{background:none;border-bottom-color:var(--green);font-weight:700}
+.actions #refresh{background:#183e32;color:white;border-radius:5px;padding:8px 12px}
+.actions #refresh:hover{background:#07664f}.actions #refresh:disabled{opacity:.66;cursor:wait}
+.fresh{color:#16533e;font-weight:600;margin-left:auto;font-size:12px}
+.activity{margin:7px 0 4px;color:#14543f;background:#edf4ed;padding:10px 12px;font-size:13px;line-height:1.45;border-left:2px solid #24735c}
+.activity.older{background:#f2f3f1;border-left-color:#98a29d;color:#58645e}
+@media(max-width:760px){.showDetail .pins{display:none}.pins{gap:5px 12px;margin-bottom:12px;font-size:12px}.pins .micro{display:none}.actions #refresh{padding:7px 9px}.fresh{margin-left:0}.tab{white-space:normal}.mobileonly{line-height:1.3}.status .dot{margin-right:5px}#toast{width:88%;text-align:center}}
+@media(max-width:380px){.identity .user{display:none}.actions{gap:9px}.tools button{font-size:11px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="identity">
+<svg class="logo" viewBox="0 0 36 34" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1"><path d="M2 27 14 4h7L9 27zM15 27 25 8l9 19Z"/><path stroke="#cd4926" d="M1 31h34"/></g></svg>
+<span class="user">Design careers</span><span class="slash">/</span><em>Architecture &amp; computation</em></div>
+<div class="actions"><span id="scanned" class="status"></span><button id="source">Sources</button><button id="settings">Search rules</button><button id="refresh">Refresh</button></div>
+</header>
+<div class="status mobileonly" id="mobileDate"></div>
+<section class="intro">
+<div><div class="kicker">Full-time design &nbsp;/&nbsp; Daily at 8 AM Eastern</div>
+<h1>Architecture job scanner</h1><p>Full-time roles first. $50,000 minimum base, $60,000+ preferred.</p></div>
+<svg id="drawing" viewBox="0 0 580 172" aria-hidden="true" preserveAspectRatio="xMaxYMid meet" style="right:0"></svg>
+</section>
+<nav id="tabs" class="tabs" aria-label="Job groups"></nav>
+<div class="bar">
+<div class="search"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15.2 15.2 6.5 6.5"/></svg><input aria-label="Search roles" type="search" id="query" placeholder="Firm, city, role or skill"></div>
+<select id="market" aria-label="Region"><option value="">All regions</option><option>China + Hong Kong</option><option>Shanghai</option><option>Hong Kong</option><option>Beijing</option><option>United States</option><option value="Charlotte">Charlotte, NC</option><option>New York</option><option>Chicago</option><option>Seoul</option><option>Japan</option></select>
+<select id="track" aria-label="Type of design work"><option value="">All disciplines</option><option value="core">Computational roles</option><option value="tools">Computation + tools</option><option value="design">Architecture + urban</option><option value="bim">BIM + design tech</option></select>
+<div class="tools"><button id="visa" class="outlined" aria-pressed="false">Visa help stated</button><button id="target" class="outlined" aria-pressed="false">$60k+ base</button><button id="reset">Reset</button></div>
+</div>
+<div class="pins" aria-label="Priority cities"><span class="micro">Quick filters</span><button data-pin="Shanghai">Shanghai</button><button data-pin="Hong Kong">Hong Kong</button><button data-pin="Beijing">Beijing</button><button data-pin="Charlotte">Charlotte, NC</button><button data-pin="New York">New York</button><button data-pin="Chicago">Chicago</button></div>
+<div class="ln"><div id="summary" class="leftnote" aria-live="polite"></div><button class="outlined" id="download" aria-label="Export filtered jobs to CSV"></button></div>
+<main class="main">
+<div class="panel results" id="results">
+<div class="listhead"><span class="micro" id="listlabel">Current openings</span>
+<select id="sort" aria-label="Sort leads"><option value="fit">Hiring activity + fit</option><option value="date">Deadline first</option><option value="new">Recently posted</option><option value="company">Firm A–Z</option></select></div>
+<div id="items"></div>
+</div>
+<article id="detail" class="panel"></article>
+</main>
+<footer><span>Saved roles and notes stay in this browser. Export a copy to keep them.</span><span>Daily scan at 8 AM Eastern · <a rel="noopener noreferrer" target="_blank" href="https://github.com/evanacome/architecture-job-scanner/actions/workflows/scan.yml">Run a new scan on GitHub ↗</a></span></footer>
+</div>
+<dialog id="modal"><div class="dhead"><h2 id="modalTitle"></h2><button aria-label="Close dialog" class="close" id="close"></button></div><div id="modaltext"></div></dialog>
+<div id="toast" role="status"></div>
+<script>
+let DATA=/*__RESULTS__*/;
+
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const fmt=(n)=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(n)
+const when=(d,y=false)=>d?new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',...(y?{year:'numeric'}:{})}):'No date listed'
+let stamp,rows,live,day
+const icons={
+book:'<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/>',
+down:'<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',
+arrow:'<path d="M5 19 19 5M6 5h13v13"/>',
+x:'<path d="m5 5 14 14M5 19 19 5"/>',
+back:'<path d="M21 12H3m8 8-8-8 8-8"/>',
+refresh:'<path d="M21 10a9 9 0 1 0-1 6M21 4v6h-6"/>'}
+const icon=(k,n=17,solid=false)=>'<svg aria-hidden="true" viewBox="0 0 24 24" width="'+n+'" height="'+n+'" fill="'+(solid?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+icons[k]+'</svg>'
+function draw(){
+ const coord=(u,v)=>{
+ const x=22+u*403+v*118+22*Math.sin(u*3.14)*Math.sin(v*3.14)
+ const y=118-u*60+v*40-67*Math.sin(1.04*Math.PI*u+.08)*Math.cos(Math.PI*v+u*3.9)+11*Math.cos(u*8+v*2)
+ return [x.toFixed(2),y.toFixed(2)]}
+ let a='<g stroke="#aab9ac" stroke-width=".75" fill="none" opacity=".75"><path d="M10 130L560 49M20 125l128 44m283-154 139 44M148 170l414-61M45 102v51m486-94v66" stroke-dasharray="3 4"/></g>'
+ let path=(points,col,w,op)=>'<polyline points="'+points.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="'+w+'" opacity="'+op+'"/>'
+ for(let i=0;i<=27;i++)a+=path(Array.from({length:104},(_,j)=>coord(j/103,i/27)),'#285a48',i===0||i===27?1.2:.68,.73)
+ for(let i=0;i<=52;i++)a+=path(Array.from({length:40},(_,j)=>coord(i/52,j/39)),'#143e31',.51,.47)
+ a+=path(Array.from({length:120},(_,j)=>coord(j/119,.56)),'#e25333',1.6,1)
+ for(let u of [0,.3,.68,1]){let [x,y]=coord(u,.56);a+='<circle cx="'+x+'" cy="'+y+'" r="3.15" fill="#ce4828" stroke="#f6f6f2" stroke-width="1"/>'}
+ $('drawing').innerHTML='<g transform="translate(-5,-4) scale(1 .84)">'+a+'</g>'
+}
+draw()
+const groups={recent:'Recent · 30d',full:'Pay matches',verify:'Verify first',older:'Older / undated',conversion:'Path to hire',saved:'Saved'}
+const labels={full:'Full-time · $50k+',verify:'Verify first',conversion:'Paid · Path to hire',stale:'Source unavailable'}
+const key='architecture-board-v2'
+let db={},mem=true
+try{db=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){mem=false}
+let tab='recent',pick='',filtered=[],showVisa=false,showTarget=false,toastTimer,originY=0
+function toast(s){$('toast').textContent=s;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',2900)}
+function persist(){try{localStorage.setItem(key,JSON.stringify(db))}catch(e){mem=false}if(!mem)toast('Browser storage unavailable. Export a copy before closing.')}
+const easternDate=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())
+const age=j=>{const n=Math.round((Date.parse(day)-Date.parse(j.posted))/86400000);return Number.isFinite(n)&&n>=0?n:Infinity}
+const isFT=j=>['full','verify'].includes(j.group)
+const recent=j=>isFT(j)&&age(j)<=30
+const soon=j=>j.deadline&&j.deadline>=day&&Date.parse(j.deadline)-Date.parse(day)<=14*86400000
+const posted=j=>age(j)===Infinity?'Date unknown':age(j)===0?'Posted today':age(j)===1?'Posted yesterday':age(j)<=30?'Posted '+age(j)+'d ago':'Posted '+when(j.posted,true)
+function activity(j){
+ if(j.group==='stale')return 'Source unavailable. Last verified '+when(j.seen,true)+'.'
+ const history=j.edited&&j.edited>j.posted&&j.posted?' Edited '+when(j.edited,true)+'.':''
+ const signal=age(j)===Infinity?'Original posting date unconfirmed.':('Posted '+when(j.posted,true)+'.'+history)
+ if(age(j)>30)return signal+' Confirm that the team is still recruiting.'
+ return signal+(soon(j)?' Applications close '+when(j.deadline,true)+'.':'')+' '+(age(j)<=14?'Within the last 14 days.':'Within the last 30 days.')+' Interview activity unconfirmed.'
+}
+const byid=id=>rows.find(j=>j.id===id)
+const saved=j=>!!db[j.id]?.saved
+const writeState=(id,x)=>{db[id]={...db[id],...x};persist()}
+const tag=(t,cls='')=>'<span class="flag '+cls+'">'+esc(t)+'</span>'
+const link=(url,t)=>/^https:\/\//i.test(url||'')?'<a href="'+esc(url)+'" target="_blank" rel="noreferrer noopener">'+esc(t)+' ↗</a>':esc(t)
+function updateData(){
+ day=easternDate()
+ stamp=new Date(DATA.timestamp).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})+' ET'
+ rows=DATA.jobs.filter(j=>['full','verify','conversion','stale'].includes(j.group)&&(!j.deadline||j.deadline>=day)&&/^https:\/\//i.test(j.url))
+ live=rows.filter(j=>j.group!=='stale')
+ const issueCount=DATA.sources.filter(s=>s.problems.length).length
+const staleDays=Math.floor((Date.now()-new Date(DATA.timestamp).getTime())/86400000)
+const mark='<span class="dot '+(issueCount||staleDays>1?'warn':'')+'"></span>'+(DATA.offline?'Cached preview · ':'Scanned ')+when(DATA.date,true)+' · '+stamp+(issueCount?' · '+issueCount+' gaps':'')+(staleDays>1?' · '+staleDays+' days old':'')
+$('scanned').innerHTML=$('mobileDate').innerHTML=mark
+}
+updateData()
+$('download').innerHTML=icon('down',16)+'Export CSV'
+$('refresh').innerHTML=icon('refresh',15)+'Refresh'
+$('close').innerHTML=icon('x',20)
+const groupIs=(j,k)=>k==='recent'?recent(j):k==='older'?isFT(j)&&!recent(j):k==='saved'?saved(j):j.group===k
+function fits(j){
+ const area=$('market').value,tr=$('track').value,term=$('query').value.trim().toLowerCase().replace(/\bnyc\b/gi,'new york')
+ if(area&&j.area!==area&&!j.also?.includes(area)&&!j.city.includes(area))return false
+ if(showVisa&&j.visa!=='Visa support stated')return false
+ if(showTarget&&!(j.group==='full'&&j.pay.base>=DATA.target))return false
+ if(tr==='core'&&j.track!=='Computation')return false
+ if(tr==='tools'&&!['Computation','Uses computation'].includes(j.track))return false
+ if(tr==='design'&&!['Architecture','Urban design','Uses computation'].includes(j.track))return false
+ if(tr==='bim'&&!['BIM','Computation'].includes(j.track)&&!/BIM|technology/i.test(j.title))return false
+ const hay=[j.firm,j.city,j.area==='China + Hong Kong'?'China':j.area,j.also?.length?'China':'',j.title,j.track,j.kind,j.term,...j.skills,j.ref||'',j.visa,j.issue,db[j.id]?.status||''].join(' ').toLowerCase()
+ return term.split(/\s+/).every(q=>hay.includes(q))
+}
+function tabs(){
+ let pool=rows.filter(fits)
+ document.querySelectorAll('[data-pin]').forEach(btn=>{const on=$('market').value===btn.dataset.pin;btn.classList.toggle('selected',on);btn.setAttribute('aria-pressed',on)})
+ $('tabs').innerHTML=Object.entries(groups).map(([k,t])=>'<button class="tab '+(tab===k?'active':'')+'" data-tab="'+k+'" aria-pressed="'+(tab===k)+'">'+esc(t)+'<b>'+pool.filter(j=>groupIs(j,k)).length+'</b></button>').join('')
+ $('visa').classList.toggle('selected',showVisa);$('target').classList.toggle('selected',showTarget)
+ $('visa').setAttribute('aria-pressed',showVisa);$('target').setAttribute('aria-pressed',showTarget)
+}
+function star(j){
+ return '<button class="book '+(saved(j)?'on':'')+'" aria-label="'+(saved(j)?'Remove saved role':'Save role')+' · '+esc(j.title)+' · '+esc(j.city)+'" aria-pressed="'+saved(j)+'" data-save="'+esc(j.id)+'">'+icon('book',19,saved(j))+'</button>'
+}
+function jobrow(j){
+ const q=j.group==='verify'||j.group==='stale'
+ const cat=tag(j.group==='full'&&j.pay.base>=60000?'Full-time · $60k+':labels[j.group],q?'amber':'')
+ const tech=j.track==='Computation'?tag('Computational','dark'):j.track==='Uses computation'?tag('Tools listed','gray'):''
+ const vis=j.visa==='Visa support stated'?tag('Visa help','dark'):''
+ const flag='<span class="'+(age(j)<=14?'fresh':'faint')+'">'+esc(posted(j))+'</span>'
+ const state=db[j.id]?.status
+ const deadline=j.deadline?'Due '+when(j.deadline):''
+ return '<div class="row '+(j.id===pick?'current':'')+'"><button class="rowmain" aria-current="'+(j.id===pick)+'" data-open="'+esc(j.id)+'"><span class="rowtop"><span class="company">'+esc(j.firm)+'</span><span>·</span><span>'+esc(j.city)+'</span>'+flag+(state&&state!=='Saved'?tag(state):'')+'</span><span class="jobname">'+esc(j.title)+'</span><span class="rowlast"><span class="pay">'+esc(j.pay.label)+'</span>'+cat+tech+vis+(deadline?'<span>'+deadline+'</span>':'')+'</span></button>'+star(j)+'</div>'
+}
+const notes={
+ recent:'Posted within 30 days. The newest 14 days come first. Hiring activity is inferred from dates.',
+ full:'Full-time roles with a published base of $50,000 or more, across all dates.',
+ verify:'All dates. Confirm pay, experience, contract, sponsorship or language before applying.',
+ older:'Over 30 days old or undated. Check whether the team is still hiring.',
+ conversion:'Only paid summer 2027 internships with an explicit route to full-time employment.',
+ saved:'Saved in this browser. Export to keep a separate copy.'
+}
+function render(rescroll=true){
+ tabs()
+ filtered=rows.filter(j=>groupIs(j,tab)&&fits(j))
+ let mode=$('sort').value
+ const fit=j=>(j.group==='stale'?-10000:j.group==='conversion'?-5000:0)+(age(j)<=14?2000:age(j)<=30?1000:age(j)<Infinity?200:0)+(j.group==='full'?115:0)+(j.area==='China + Hong Kong'?60:/Charlotte/.test(j.city)?55:/New York|Chicago/.test(j.city)?38:0)+(j.track==='Computation'?35:j.track==='Uses computation'?10:0)+(soon(j)?25:0)+(j.pay.base>=60000?12:0)+j.rank-Math.min(age(j),200)*1.5
+ const comp=(a,b)=>fit(b)-fit(a)||a.firm.localeCompare(b.firm)||a.city.localeCompare(b.city)
+ filtered.sort((a,b)=>mode==='date'?(a.deadline||'9999').localeCompare(b.deadline||'9999')||comp(a,b):mode==='new'?b.posted.localeCompare(a.posted)||comp(a,b):mode==='company'?a.firm.localeCompare(b.firm)||comp(a,b):comp(a,b))
+ if(!filtered.some(j=>j.id===pick))pick=filtered[0]?.id||''
+ $('summary').innerHTML='<b>'+filtered.length+' '+(filtered.length===1?'result':'results')+'</b> &nbsp; '+notes[tab]
+ $('download').disabled=!filtered.length
+ $('listlabel').textContent=groups[tab]+'  /  '+filtered.length
+ const box=$('items'),scroll=box.scrollTop
+ const other=['recent','older','conversion'].find(k=>k!==tab&&rows.some(j=>groupIs(j,k)&&fits(j)))
+ const alt=other?rows.filter(j=>groupIs(j,other)&&fits(j)).length:0
+ box.innerHTML=filtered.length?filtered.map(jobrow).join(''):'<div class="empty"><h3>'+(tab==='saved'?'No saved roles here':'No matches in this view')+'</h3><p>'+(tab==='saved'?'Use the bookmark on a listing to save it.':alt?alt+' in '+groups[other]+'.':'Try a wider region or remove a filter.')+'</p><button id="clearView" class="outlined">'+(alt?'See '+groups[other]:'Clear filters')+'</button></div>'
+ if($('clearView'))$('clearView').onclick=()=>alt?switchTab(other):reset()
+ box.scrollTop=rescroll?0:scroll
+ detail()
+}
+function inquiry(j){
+ const ask=[]
+ const intern=j.kind==='Internship'
+ if(intern)ask.push('how interns are evaluated for full-time offers and when those decisions are made')
+ if(!intern&&!j.pay.base)ask.push('the expected base salary range')
+ if(j.area!=='United States')ask.push(j.visa==='Visa support stated'?'what your visa support covers for international applicants':'whether the office sponsors candidates who need local work authorization')
+ if(j.area!=='United States'&&!j.lang.startsWith('English required'))ask.push('whether English is sufficient for day-to-day work')
+ if(j.timingIssue)ask.push('whether you could consider a summer-only term that ends before fall classes')
+ else if(intern&&!j.summer)ask.push('whether there is a summer 2027 placement')
+ else if(!intern)ask.push('the anticipated start date for a new graduate')
+ if(!ask.length)ask.push('the expected weekly hours and the work the intern would own')
+ return 'Hello '+j.firm+' team,\n\nI’m interested in the '+j.title+' opportunity in '+j.city+'. '+(intern?'I’m interested in your internship program. ':'I’m exploring full-time opportunities after graduation. ')+'\n\nBefore I put together my application, could you clarify the following?\n\n'+ask.map(t=>'• '+t[0].toUpperCase()+t.slice(1)).join('\n')+'\n\nThank you,\n[Your name]'
+}
+function detail(){
+ const j=byid(pick),el=$('detail')
+ if(!j){el.innerHTML='<div class="empty"><h3>Search across regions</h3><p>Try China + Hong Kong with Verify first, or select Computational roles to see positions where computation is the main work.</p></div>';return}
+ const data=db[j.id]||{}
+ const fact=(label,val,accent=false)=>'<div class="fact"><dt>'+esc(label)+'</dt><dd class="'+(accent?'emph':'')+'">'+esc(val)+'</dd></div>'
+ const tech=j.track==='Computation'?'Computational role':j.track==='Uses computation'?'Design with computational tools':j.track
+ const risk=j.group==='stale'?'The last check failed. Reopen the source before relying on this role.':j.group==='verify'?'Confirm '+(j.issue||'eligibility')+' before counting this as a match.':j.group==='conversion'?j.conversion+(j.issue?' Confirm '+j.issue+'.':''):j.group==='full'?'The posted base clears $50,000. Confirm that the team can consider a start after graduation.':''
+ const annual=j.pay.unit==='hour'?'At 40 hours each week for 10 weeks, the gross total would be $'+fmt(j.pay.lo*400)+(j.pay.lo!==j.pay.hi?'–$'+fmt(j.pay.hi*400):'')+'. This is an illustration. Confirm paid hours and term.':''
+ el.innerHTML='<button class="linkbtn" id="back">'+icon('back')+'Back to results</button>'+
+ '<div class="detailhead">'+tag(labels[j.group],['verify','stale'].includes(j.group)?'amber':'')+'<span class="micro">'+esc(j.ref||j.kind)+'</span></div>'+
+ '<div class="org">'+esc(j.firm)+' <span> · '+esc(j.city)+'</span></div><h2>'+esc(j.title)+'</h2><p class="detailsub">'+esc(tech)+(j.adjacent?' · Smaller practice':'')+'</p>'+
+ '<dl class="grid">'+fact(j.kind==='Internship'?'Compensation':'Posted pay',j.pay.label,true)+fact('Application deadline',when(j.deadline,true))+fact('Timing',j.term)+fact('Work authorization',j.visa)+(j.area!=='United States'?fact('Language',j.lang)+fact('Location',j.city):'')+'</dl>'+
+ '<div class="activity '+(age(j)>30||j.group==='stale'?'older':'')+'">'+esc(activity(j))+'</div>'+
+ (risk?'<div class="notebox">'+esc(risk)+'</div>':'')+
+ '<div class="note"><h4>What to show</h4><p>'+esc(j.fit)+'</p></div><div class="tags">'+j.skills.map(s=>'<span>'+esc(s)+'</span>').join('')+'</div>'+
+ '<div class="note"><h4>Before applying</h4><p>'+esc(j.check)+'</p></div>'+
+ '<div class="ctrl"><a class="cta" href="'+esc(j.url)+'" rel="noopener noreferrer" target="_blank">View posting '+icon('arrow',16)+'</a><button class="outlined '+(saved(j)?'selected':'')+'" id="bookmark">'+icon('book',16,saved(j))+(saved(j)?'Saved':'Save')+'</button></div>'+
+ '<div class="meta">'+'Source checked '+when(j.seen,true)+(j.related?' · '+link(j.related,'More context'):'')+'</div>'+
+ (annual?'<details><summary>Illustrative internship pay</summary><p class="detailsub">'+esc(annual)+'</p></details>':'')+
+ '<details><summary>Draft an inquiry</summary><textarea id="draft" aria-label="Inquiry draft">'+esc(inquiry(j))+'</textarea><button id="copy" class="linkbtn">Copy draft</button> <small> · Nothing is sent</small></details>'+
+ '<details '+(data.note||data.status?'open':'')+'><summary>Private notes and application status</summary><div class="flex" style="gap:10px;margin-top:10px"><label for="state">Status</label><select id="state">'+['Not started','Preparing','Applied','Interview','Closed'].map(t=>'<option '+(data.status===t?'selected':'')+'>'+t+'</option>').join('')+'</select></div><textarea id="notes" aria-label="Private notes" placeholder="Portfolio ideas, contact or follow-up…">'+esc(data.note||'')+'</textarea></details>'
+ el.querySelector('.grid').after(el.querySelector('.ctrl'))
+ $('back').onclick=()=>{document.body.classList.remove('showDetail');window.scrollTo(0,originY)}
+ $('bookmark').onclick=()=>toggleSave(j.id)
+ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('draft').value);toast('Draft copied')}catch(e){$('draft').select();toast('Select Copy or press Ctrl+C')}}
+ $('state').onchange=e=>{writeState(j.id,{saved:true,status:e.target.value});render(false);toast('Status saved')}
+ $('notes').oninput=e=>{writeState(j.id,{note:e.target.value})}
+}
+function toggleSave(id){
+ const v=!saved(byid(id))
+ writeState(id,{saved:v});render(false)
+ if(!filtered.length)document.body.classList.remove('showDetail')
+ if(mem)toast(v?'Saved to your list':'Removed from saved roles')
+}
+$('items').addEventListener('click',e=>{
+ const btn=e.target.closest('button')
+ if(!btn)return
+ if(btn.dataset.save){toggleSave(btn.dataset.save);return}
+ if(!btn.dataset.open)return
+ pick=btn.dataset.open
+ document.querySelectorAll('.rowmain').forEach(n=>{let on=n.dataset.open===pick;n.setAttribute('aria-current',on);n.parentElement.classList.toggle('current',on)})
+ detail()
+ if(window.innerWidth<=760){originY=window.scrollY;document.body.classList.add('showDetail');window.scrollTo(0,0);$('back').focus({preventScroll:true})}
+ else if($('detail').getBoundingClientRect().top<0)$('detail').scrollIntoView({block:'start'})
+})
+function switchTab(k){tab=k;pick='';document.body.classList.remove('showDetail');render()}
+$('tabs').onclick=e=>{let btn=e.target.closest('button');if(btn)switchTab(btn.dataset.tab)}
+function reset(){for(let k of ['market','query','track'])$(k).value='';$('sort').value='fit';showTarget=showVisa=false;switchTab('recent')}
+$('reset').onclick=reset
+for(let k of ['market','query','track','sort'])$(k).addEventListener(k==='query'?'input':'change',()=>{
+ if(k==='market'&&['recent','older'].includes(tab))tab='recent'
+ pick='';render()})
+document.querySelectorAll('[data-pin]').forEach(btn=>btn.onclick=()=>{ $('market').value=$('market').value===btn.dataset.pin?'':btn.dataset.pin; $('market').dispatchEvent(new Event('change')) })
+$('visa').onclick=()=>{showVisa=!showVisa;showTarget=false;switchTab(showVisa?'verify':'recent')}
+$('target').onclick=()=>{showTarget=!showTarget;showVisa=false;switchTab(showTarget?'full':'recent')}
+
+function modal(title,content){$('modalTitle').textContent=title;$('modaltext').innerHTML=content;$('modal').showModal();$('modal').scrollTop=0}
+$('close').onclick=()=>$('modal').close()
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').close()})
+const rv=(name,value)=>'<div class="rv"><span>'+name+'</span><small>'+esc(value)+'</small></div>'
+$('source').onclick=()=>{
+ const boards=DATA.sources.filter(r=>r.type==='Board'),singles=DATA.sources.filter(r=>r.type==='Posting'),closed=DATA.jobs.filter(j=>j.group==='excluded')
+ const subset=s=>s.map(r=>rv(link(r.url,r.key),r.problems.length?'Check failed or incomplete':(r.type==='Board'?r.count+' rows · '+r.open+' leads':r.open?'Lead':'No match'))).join('')
+ const issues=DATA.sources.filter(r=>r.problems.length).map(r=>'<p>'+link(r.url,r.name)+' · '+esc(r.problems.join(', '))+'</p>').join('')
+ const inactive=rows.filter(j=>j.group==='stale').map(j=>rv(link(j.url,j.firm+' · '+j.title),'Last seen '+when(j.seen,true))).join('')
+ modal('Sources and screening','<p>GitHub checks the configured sources daily at 8 AM Eastern. Refresh loads the latest published results. For a new scan, '+link('https://github.com/evanacome/architecture-job-scanner/actions/workflows/scan.yml','open GitHub Actions')+' and select Run workflow while signed in as the owner.</p><p>Last run on '+when(DATA.date,true)+' at '+stamp+'. '+boards.length+' firm boards and '+singles.length+' targeted checks. Some large boards are queried by discipline. Board totals include unrelated jobs.</p>'+
+ (issues||inactive?'<h3>Incomplete checks</h3>'+issues+inactive:'<p>All configured checks responded. A posting can change after a scan.</p>')+
+ '<h3>Employer boards</h3>'+subset(boards)+'<h3>Individual postings and studio pages</h3>'+subset(singles)+
+ '<h3>Screened out</h3><p>Selected exclusions after title and location filters. These do not count as leads.</p>'+closed.map(j=>'<div class="rv"><span>'+link(j.url,j.firm+' · '+j.city+' · '+j.title)+'<br>'+esc(j.exclusion)+' '+esc(j.pay.usd||'')+'</span></div>').join('')+
+ (DATA.gone?.length?'<h3>No longer returned</h3><p>A missing listing may have closed or changed.</p>'+DATA.gone.map(j=>rv(link(j.url,j.firm+' · '+j.title),j.city)).join(''):''))
+}
+$('settings').onclick=()=>{
+ const names={CNY:'Mainland China',HKD:'Hong Kong',KRW:'South Korea',JPY:'Japan'}
+ const rates=Object.entries(DATA.fx.rates).map(([cur,n])=>'<div><b>'+names[cur]+'</b>'+cur+' '+fmt(Math.ceil(n*DATA.floor))+' / yr<br><small>'+cur+' '+fmt(Math.ceil(n*DATA.target))+' preferred</small></div>').join('')
+ modal('Search rules','<h3>Location and availability</h3><p>Shanghai, Hong Kong, Beijing and other Chinese cities first. Also Charlotte, New York, Chicago and major US cities, Seoul and Japan. International leads are screened for English-language work and employer sponsorship. Confirm eligibility with the office.</p>'+
+ '<p>Full-time design roles after graduation come first. Check each start date. The separate Path to hire list requires a paid summer 2027 internship and a specific path to an offer. Full-time internship hours, generic career development and previous hires do not qualify. Conversion can be conditional.</p>'+
+ '<h3>Hiring activity</h3><p>The default list covers the last 30 days. Jobs posted within 14 days lead, followed by jobs 15–30 days old. A near application deadline adds weight within each group. Old and undated openings stay separate. A routine edit, a scan or an open link cannot reset the date on a known posting. A new date gives a useful lead but cannot confirm interviews.</p>'+
+ '<h3>Compensation</h3>'+
+ '<p>Full-time base pay must start at $50,000 USD, with $60,000+ preferred. A range crossing the floor requires verification. Benefits and bonuses do not count. Local amounts below round up to the nearest unit.</p><div class="fxgrid">'+rates+'</div><p>'+(rates?link(DATA.fxUrl,'Frankfurter reference rates')+' · '+when(DATA.fx.date,true):'Exchange rates unavailable. Verify international pay manually.')+'</p>'+
+ '<h3>What counts as computational work?</h3><p><b>Computational roles</b> focus on building tools, scripting, parametric workflows, simulation or data analysis. <b>Computation + tools</b> also includes design roles mentioning Grasshopper, Dynamo or similar workflows. Rhino or Revit alone does not qualify.</p>'+
+ '<h3>How to read the list</h3><p>The fit order considers timing, region, practice type and portfolio relevance. It is an editorial ranking. Computation specialists are included alongside large firms. A notice of visa help still requires confirmation for your circumstances.</p><p>Board checks filter by title, location and posted requirements. Dedicated studio pages cover specific roles. Check each employer page for changes before applying.</p>')
+}
+const publishUrl='https://evanacome.github.io/architecture-job-scanner/'
+let busy=false
+async function refresh(quiet=false){
+ if(busy)return
+ const btn=$('refresh')
+ busy=true;btn.disabled=true;btn.setAttribute('aria-busy','true')
+ if(!quiet)btn.textContent='Checking…'
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000)
+ try{
+  const url=new URL('jobs.json',location.protocol==='file:'?publishUrl:location.href)
+  url.searchParams.set('v',Date.now())
+  const res=await fetch(url,{cache:'no-store',signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'})
+  if(!res.ok)throw Error('Fetch failed')
+  const next=await res.json()
+  if(next.schema!==2||!Array.isArray(next.jobs)||!Array.isArray(next.sources)||!Number.isFinite(Date.parse(next.timestamp))||!next.jobs.every(j=>typeof j.id==='string'&&/^https:\/\//i.test(j.url)&&j.pay&&Array.isArray(j.skills)))throw Error('Incompatible results')
+  const changed=Date.parse(next.timestamp)>Date.parse(DATA.timestamp)
+  if(changed){
+    if(location.protocol==='file:'){
+      const personal=new Map(rows.map(j=>[j.id,j.fit]))
+      for(const j of next.jobs)j.fit=personal.get(j.id)||j.fit
+    }
+    DATA=next
+  }
+  if(changed||!quiet||day!==easternDate()){updateData();render(false);if(!pick)document.body.classList.remove('showDetail')}
+  if(!quiet)toast(changed?'Loaded the latest scan.':'No newer scan. Last checked '+when(DATA.date,true)+' at '+stamp+'.')
+ }catch(e){
+   if(!quiet)toast('Refresh failed. Showing the saved scan from '+when(DATA.date,true)+'.')
+ }finally{
+  clearTimeout(timeout);btn.disabled=false;btn.removeAttribute('aria-busy');busy=false
+  btn.innerHTML=icon('refresh',15)+'Refresh'
+ }
+}
+$('refresh').title='Load the latest published scan'
+$('refresh').onclick=()=>refresh(false)
+if(location.protocol!=='file:'){
+ const auto=()=>{if(!document.hidden&&!document.activeElement?.matches('textarea,input,select')&&!$('modal').open)refresh(true)}
+ setInterval(auto,15*60*1000)
+ document.addEventListener('visibilitychange',auto)
+}
+$('download').onclick=()=>{
+ const lines=[['Group','Firm','Role','City','Region','Kind','Focus','Originally posted','Age in days','Evidence','Posted pay','USD annual minimum','Dates','Deadline','Visa','Language','Evidence to show','Requirements','Link','Last checked','Saved','Stage','Notes']]
+ for(let j of filtered)lines.push([labels[j.group],j.firm,j.title,j.city,j.area,j.kind,j.track,j.posted,age(j)===Infinity?'':age(j),j.conversion||activity(j),j.pay.label,j.pay.base?Math.floor(j.pay.base):'',j.term,j.deadline,j.visa,j.lang,j.fit,j.check,j.url,j.seen,saved(j)?'Yes':'',db[j.id]?.status||'',db[j.id]?.note||''])
+ const csv=lines.map(a=>a.map(v=>{const s=String(v??'');return '"'+(/^[\s]*[=+\-@]/.test(s)?"'":'')+s.replaceAll('"','""')+'"'}).join(',')).join('\r\n')
+ const a=document.createElement('a');a.download='Architecture-'+tab+'-'+DATA.date+'.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+render()
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+name: Daily architecture scan
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["snapshot.json"]
+  workflow_dispatch:
+  schedule:
+    - cron: "0 8 * * *"
+      timezone: "America/New_York"
+
+concurrency:
+  group: architecture-pages
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    env:
+      TZ: America/New_York
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check screening rules
+        run: python3 -m unittest -v test_rules
+      - name: Scan employer boards and build the site
+        run: python3 build.py --fresh
+      - name: Upload only the public site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - name: Retain dated results for the next comparison
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- snapshot.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update public job results for $(date +%F)"
+            git push origin HEAD:main
+          fi
+  publish:
+    needs: scan
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the job scanner
+        id: deployment
+        uses: actions/deploy-pages@v5
