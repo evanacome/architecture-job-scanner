@@ -1,6 +1,6 @@
 """Architecture board scanner. Run with Python 3.10+ on Windows. No accounts or API keys."""
 import argparse, concurrent.futures, datetime as dt, hashlib, html, json, math, os
-import pathlib, re, sys, time, urllib.error, urllib.parse, urllib.request
+import pathlib, re, sys, time, threading, urllib.error, urllib.parse, urllib.request
 from collections import Counter
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -39,6 +39,20 @@ def write(path, value):
     os.replace(tmp,path)
 def digest(raw):
     return hashlib.sha256(raw.encode('utf-8')).hexdigest()[:16]
+# Multiple employers share a Workday host cluster. Space out their requests,
+# including retries, so one board's internship list cannot exhaust the shared limit.
+_wd_lock=threading.Lock()
+_wd_next={}
+def pace_workday(url,detail):
+    match=re.match(r'https://[^./]+\.(wd\d+)\.myworkdayjobs\.com/',url)
+    if not match:return
+    cluster=match[1]
+    with _wd_lock:
+        now=time.monotonic()
+        start=max(now,_wd_next.get(cluster,now))
+        _wd_next[cluster]=start+(6.3 if detail else 1.1)
+    time.sleep(start-now)
+
 def get(url, body=None, detail=False):
     """Public HTTPS job pages only. Keep job descriptions locally for a few hours."""
     if not url.startswith('https://'): raise ValueError('HTTPS link required')
@@ -53,6 +67,7 @@ def get(url, body=None, detail=False):
         heads.update({'Content-Type':'application/json','Accept':'application/json','Origin':host,'Referer':host+'/'})
     request=urllib.request.Request(url,data=json.dumps(body).encode() if body else None,headers=heads)
     for attempt in range(3):
+        pace_workday(url,detail)
         try:
             with urllib.request.urlopen(request,timeout=18) as resp:
                 content=resp.read(14000000).decode('utf-8',errors='replace')
@@ -354,13 +369,10 @@ def wdscan(name,settings):
         if name=='Thornton Tomasetti' and not re.search('architectural designer|computational design|BIM|façade design',p['title'],re.I):continue
         if name=='SOM' and re.search(r'^(?:Technical Architect|Specifications Specialist|Architect\b|Designer [-, ])',p['title'],re.I):continue
         if name=='HKS' and not re.search('Design Professional I\\b|Intern|digital|technology|computational|architectural designer',p['title'],re.I):continue
-        if blocked>=2 or time.monotonic()-started>240:
+        if blocked>=2 or time.monotonic()-started>330:
             problem(r,'Partial check. The source is rate-limited or responding slowly.')
             break
         try:
-            cache=WORK/'cache'/(digest(api+path)+'.txt')
-            if not OFFLINE and (FRESH or not cache.exists() or time.time()-cache.stat().st_mtime>14390):
-                time.sleep(2.6 if name=='SOM' else 1.65)
             j=getjs(api+path,detail=True)['jobPostingInfo']
             blocked=0
             if not j.get('canApply',False): continue
