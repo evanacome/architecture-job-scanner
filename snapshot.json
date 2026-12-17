@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "date": "2026-12-17",
-  "timestamp": "2026-12-17T18:50:36-05:00",
+  "timestamp": "2026-12-17T18:51:48-05:00",
   "jobs": [
     {
       "firm": "HKS",
@@ -2117,7 +2117,7 @@
         "28202a6290dd339b": "2026-12-17",
         "377c88489da708b4": "2026-12-17"
       },
-      "reused": 0,
+      "reused": 8,
       "key": "KPF",
       "open": 2
     },
@@ -2161,7 +2161,7 @@
         "c3021ef932bbfdd3": "2026-12-17",
         "1c4d332dfd125cd1": "2026-12-17"
       },
-      "reused": 0,
+      "reused": 19,
       "key": "SOM",
       "open": 5
     },
@@ -2175,7 +2175,7 @@
         "be4a5825373c10e0": "2026-12-17",
         "c97a53f0beb55cb6": "2026-12-17"
       },
-      "reused": 0,
+      "reused": 2,
       "key": "STV",
       "open": 0
     },
@@ -2186,7 +2186,7 @@
       "count": 156,
       "problems": [],
       "screened": {},
-      "reused": 0,
+      "reused": 2,
       "key": "Thornton Tomasetti",
       "open": 5
     },
