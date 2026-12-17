@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "date": "2026-12-17",
-  "timestamp": "2026-12-17T18:33-05:00",
+  "timestamp": "2026-12-17T18:42:10-05:00",
   "jobs": [
     {
       "firm": "HKS",
@@ -40,6 +40,7 @@
       "source": "HKS",
       "seen": "2026-12-17",
       "ref": "2026-03800",
+      "applicationOpen": true,
       "group": "full",
       "first": "2026-12-17",
       "age": 1,
@@ -191,6 +192,7 @@
       "source": "Little · Charlotte · Experienced Architectural Designer · Retail",
       "seen": "2026-12-17",
       "review": true,
+      "applicationOpen": true,
       "ref": "ARCHI001837",
       "group": "verify",
       "first": "2026-12-17",
@@ -230,6 +232,7 @@
       "source": "HKS",
       "seen": "2026-12-17",
       "ref": "2026-03864",
+      "applicationOpen": true,
       "group": "verify",
       "first": "2026-12-17",
       "age": 2,
@@ -271,6 +274,7 @@
       "source": "Thornton Tomasetti",
       "seen": "2026-12-17",
       "ref": "R7716",
+      "applicationOpen": true,
       "review": true,
       "group": "verify",
       "first": "2026-12-17",
@@ -317,6 +321,7 @@
       "source": "Thornton Tomasetti",
       "seen": "2026-12-17",
       "ref": "R7712",
+      "applicationOpen": true,
       "review": true,
       "group": "verify",
       "first": "2026-12-17",
@@ -362,6 +367,7 @@
       "source": "KPF",
       "seen": "2026-12-17",
       "ref": "JR202500005",
+      "applicationOpen": true,
       "group": "full",
       "first": "2026-12-17",
       "age": 267,
@@ -449,6 +455,7 @@
       "source": "SOM",
       "seen": "2026-12-17",
       "ref": "R-4224",
+      "applicationOpen": true,
       "group": "full",
       "first": "2026-12-17",
       "age": 42,
@@ -493,6 +500,7 @@
       "source": "SOM",
       "seen": "2026-12-17",
       "ref": "R-4225",
+      "applicationOpen": true,
       "group": "full",
       "first": "2026-12-17",
       "age": 41,
@@ -537,6 +545,7 @@
       "source": "SOM",
       "seen": "2026-12-17",
       "ref": "R-4212",
+      "applicationOpen": true,
       "group": "full",
       "first": "2026-12-17",
       "age": 44,
@@ -581,6 +590,7 @@
       "source": "SOM",
       "seen": "2026-12-17",
       "ref": "R-4189",
+      "applicationOpen": true,
       "group": "full",
       "first": "2026-12-17",
       "age": 50,
@@ -621,6 +631,7 @@
       "source": "KPF",
       "seen": "2026-12-17",
       "ref": "JR202600030",
+      "applicationOpen": true,
       "group": "full",
       "first": "2026-12-17",
       "age": 80,
@@ -782,6 +793,7 @@
       "source": "SOM",
       "seen": "2026-12-17",
       "ref": "R-4040",
+      "applicationOpen": true,
       "group": "verify",
       "first": "2026-12-17",
       "age": 231,
@@ -934,6 +946,7 @@
       "source": "Thornton Tomasetti",
       "seen": "2026-12-17",
       "ref": "R7496",
+      "applicationOpen": true,
       "review": true,
       "group": "verify",
       "first": "2026-12-17",
@@ -974,6 +987,7 @@
       "source": "Thornton Tomasetti",
       "seen": "2026-12-17",
       "ref": "R7171",
+      "applicationOpen": true,
       "review": true,
       "group": "verify",
       "first": "2026-12-17",
@@ -1020,6 +1034,7 @@
       "source": "Thornton Tomasetti",
       "seen": "2026-12-17",
       "ref": "R7497",
+      "applicationOpen": true,
       "review": true,
       "group": "verify",
       "first": "2026-12-17",
@@ -1595,6 +1610,7 @@
       "source": "KPF",
       "seen": "2026-12-17",
       "ref": "JR202600029",
+      "applicationOpen": true,
       "exclusion": "At least four years of experience requested",
       "group": "excluded",
       "first": "2026-12-17",
@@ -1640,6 +1656,7 @@
       "source": "KPF",
       "seen": "2026-12-17",
       "ref": "JR202500006",
+      "applicationOpen": true,
       "exclusion": "Experienced designer track. Prioritize the separate 0–2 year posting.",
       "group": "excluded",
       "first": "2026-12-17",
@@ -1844,6 +1861,152 @@
       "eventDay": ""
     }
   ],
+  "original": {
+    "005deeabc56df19a": {
+      "posted": "2026-11-28",
+      "seen": "2026-12-17"
+    },
+    "08954635db2782b4": {
+      "posted": "2026-07-10",
+      "seen": "2026-12-17"
+    },
+    "1691181e30fcf0d0": {
+      "posted": "2026-12-10",
+      "seen": "2026-12-17"
+    },
+    "17bd7e793188a959": {
+      "posted": "2026-12-01",
+      "seen": "2026-12-17"
+    },
+    "1c9811f0f3b0e7c0": {
+      "posted": "2026-12-04",
+      "seen": "2026-12-17"
+    },
+    "1df52cd6dc007dbb": {
+      "posted": "2026-07-14",
+      "seen": "2026-12-17"
+    },
+    "23c969cba1901992": {
+      "posted": "2026-11-19",
+      "seen": "2026-12-17"
+    },
+    "44073cbf38875fe0": {
+      "posted": "2026-07-22",
+      "seen": "2026-12-17"
+    },
+    "517c21a33cea4784": {
+      "posted": "2026-11-26",
+      "seen": "2026-12-17"
+    },
+    "561d51a59136b09d": {
+      "posted": "2026-09-22",
+      "seen": "2026-12-17"
+    },
+    "5d723693e5aeda9c": {
+      "posted": "2026-08-10",
+      "seen": "2026-12-17"
+    },
+    "79048e5239c293b8": {
+      "posted": "2026-08-14",
+      "seen": "2026-12-17"
+    },
+    "7e90b2eac9f18bd0": {
+      "posted": "2026-08-10",
+      "seen": "2026-12-17"
+    },
+    "a6b287e9d42102aa": {
+      "posted": "2025-03-31",
+      "seen": "2026-12-17"
+    },
+    "b1603e580e26adc1": {
+      "posted": "2026-11-26",
+      "seen": "2026-12-17"
+    },
+    "c072cd82d8493ca5": {
+      "posted": "2026-06-08",
+      "seen": "2026-12-17"
+    },
+    "d12b89bdb0d69c64": {
+      "posted": "2026-09-29",
+      "seen": "2026-12-17"
+    },
+    "d1f2edec522808ea": {
+      "posted": "2026-07-28",
+      "seen": "2026-12-17"
+    },
+    "d9b701eb8f6e0250": {
+      "posted": "2026-12-10",
+      "seen": "2026-12-17"
+    },
+    "dd46d919af9baa2c": {
+      "posted": "2026-11-10",
+      "seen": "2026-12-17"
+    },
+    "hksinc-2026-03800": {
+      "posted": "2026-12-16",
+      "seen": "2026-12-17"
+    },
+    "hksinc-2026-03864": {
+      "posted": "2026-12-15",
+      "seen": "2026-12-17"
+    },
+    "kpf-JR202500005": {
+      "posted": "2026-03-25",
+      "seen": "2026-12-17"
+    },
+    "kpf-JR202500006": {
+      "posted": "2026-03-25",
+      "seen": "2026-12-17"
+    },
+    "kpf-JR202600029": {
+      "posted": "2026-11-03",
+      "seen": "2026-12-17"
+    },
+    "kpf-JR202600030": {
+      "posted": "2026-09-28",
+      "seen": "2026-12-17"
+    },
+    "som-R-4040": {
+      "posted": "2026-04-30",
+      "seen": "2026-12-17"
+    },
+    "som-R-4189": {
+      "posted": "2026-10-28",
+      "seen": "2026-12-17"
+    },
+    "som-R-4212": {
+      "posted": "2026-11-03",
+      "seen": "2026-12-17"
+    },
+    "som-R-4224": {
+      "posted": "2026-11-05",
+      "seen": "2026-12-17"
+    },
+    "som-R-4225": {
+      "posted": "2026-11-06",
+      "seen": "2026-12-17"
+    },
+    "tt-R7171": {
+      "posted": "2026-09-02",
+      "seen": "2026-12-17"
+    },
+    "tt-R7496": {
+      "posted": "2026-10-26",
+      "seen": "2026-12-17"
+    },
+    "tt-R7497": {
+      "posted": "2026-10-26",
+      "seen": "2026-12-17"
+    },
+    "tt-R7712": {
+      "posted": "2026-12-16",
+      "seen": "2026-12-17"
+    },
+    "tt-R7716": {
+      "posted": "2026-12-16",
+      "seen": "2026-12-17"
+    }
+  },
   "sources": [
     {
       "name": "AECOM · East Asia + Charlotte",
@@ -1975,7 +2138,7 @@
       "name": "Woolpert",
       "url": "https://job-boards.greenhouse.io/woolpert",
       "type": "Board",
-      "count": 92,
+      "count": 93,
       "problems": [],
       "key": "Woolpert",
       "open": 3
@@ -2082,6 +2245,6 @@
   "floor": 50000,
   "target": 60000,
   "gone": [],
-  "total": 1094,
+  "total": 1095,
   "offline": false
 }

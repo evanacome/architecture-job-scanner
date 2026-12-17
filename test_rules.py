@@ -45,4 +45,11 @@ class Rules(unittest.TestCase):
         self.assertFalse(s.recent(job(posted='',edited=s.TODAY)))
         self.assertFalse(s.recent(job(posted=s.TODAY,stale=True)))
         self.assertEqual(job(deadline='2001-01-01')['group'],'expired')
+    def test_hiring_activity(self):
+        self.assertEqual(job('There is no immediate need for this position.',posted=s.TODAY)['group'],'excluded')
+        self.assertEqual(job('We are not currently hiring.',posted=s.TODAY)['group'],'excluded')
+        self.assertEqual(job(role='Architectural Designer - Talent Pool',posted=s.TODAY)['group'],'excluded')
+        self.assertTrue(job('We are currently reviewing applications.').get('signal'))
+        self.assertTrue(job('We are actively interviewing candidates.').get('signal'))
+        self.assertFalse(job('The company has an interview process.').get('signal'))
 if __name__=='__main__':unittest.main()

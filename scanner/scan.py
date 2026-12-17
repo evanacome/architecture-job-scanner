@@ -9,7 +9,7 @@ WORK = OUT.parent / "work" / "scanner-state"
 BOARD = OUT / "Architecture Job Scanner.html"
 FLOOR, TARGET = 50000, 60000
 TODAY = dt.date.today().isoformat()
-DAY = dt.datetime.now().astimezone().isoformat(timespec="minutes")
+DAY = dt.datetime.now().astimezone().isoformat(timespec="seconds")
 FX_URL = 'https://api.frankfurter.dev/v1/latest?base=USD&symbols=JPY,KRW,CNY,HKD'
 US = 'United States'
 CN = 'China + Hong Kong'
@@ -160,6 +160,19 @@ def recent(j):
     age=age_days(j.get('posted'))
     return j['group'] in ('full','verify') and age is not None and age<=30
 
+def hiring_evidence(title,s):
+    """Treat an explicit request for speculative résumés differently from a vacancy."""
+    if (re.search(r'\b(?:talent (?:pool|network|community)|expression of interest|general application|future opportunities|speculative application|evergreen|resume bank)\b',title,re.I)
+        or re.search(r'\b(?:no (?:current|immediate) (?:need|openings?|vacanc(?:y|ies))|not (?:an? )?(?:active|current|immediate) (?:opening|vacancy|position)|not (?:currently|actively) (?:hiring|recruiting|interviewing)|solely for future (?:needs|openings))\b',s,re.I)):
+        return {'exclusion':'Talent pool or no current hiring need stated'}
+    if re.search(r'\b(?:we are|we.re|team is|office is) (?:actively |currently |now )?interviewing (?:applicants|candidates|for this (?:role|position))\b',s,re.I):
+        return {'signal':'The posting says interviews are underway.'}
+    if re.search(r'\b(?:we are|we.re|team is|office is) (?:actively |currently |now )?reviewing applications\b|\bapplications are (?:currently |now )?being reviewed\b',s,re.I):
+        return {'signal':'The posting says application review is underway.'}
+    if re.search(r'\b(?:we are|we.re|team is|office is) hiring immediately\b|\b(?:have|has) an immediate opening for\b',s,re.I):
+        return {'signal':'The employer describes an immediate opening. Check the start date.'}
+    return {}
+
 def assess(item):
     p=item['pay']
     if item['kind']=='Internship':
@@ -196,6 +209,7 @@ def make(firm,city,title,url,s,**kw):
         lang='US posting' if area==US else 'Confirm English is sufficient',deadline=cutoff(s),
         posted='',rank=45,check='',fit='',id=digest(url),issue='',source=firm,seen=TODAY)
     base.update(kw)
+    base.update(hiring_evidence(title,s))
     if intern:
         base['kind']='Internship'
         base['conversion']=conversion(s)
@@ -330,18 +344,25 @@ def wdscan(name,settings):
     if locals().get('total',0)>len(posts):problem(r,f'{len(posts)} of {total} returned')
     if not posts:problem(r,'No board results')
     r['count']=len(posts)
-    for path,p in posts.items():
+    # Fetch full-time details first. Limit a slow board before it delays other results.
+    started=time.monotonic()
+    blocked=0
+    for path,p in sorted(posts.items(),key=lambda pair:bool(PLACEMENT.search(pair[1]['title']))):
         if not relevant(p['title']):continue
         if not (region(p['locationsText']) or region(path.replace('-',' ')) or 'locations' in p['locationsText'].lower()):continue
         if name=='STV' and not re.search(r'Intern|Computational|Architectural Designer\b|design technology',p['title'],re.I):continue
         if name=='Thornton Tomasetti' and not re.search('architectural designer|computational design|BIM|façade design',p['title'],re.I):continue
         if name=='SOM' and re.search(r'^(?:Technical Architect|Specifications Specialist|Architect\b|Designer [-, ])',p['title'],re.I):continue
         if name=='HKS' and not re.search('Design Professional I\\b|Intern|digital|technology|computational|architectural designer',p['title'],re.I):continue
+        if blocked>=2 or time.monotonic()-started>240:
+            problem(r,'Partial check. The source is rate-limited or responding slowly.')
+            break
         try:
             cache=WORK/'cache'/(digest(api+path)+'.txt')
             if not OFFLINE and (FRESH or not cache.exists() or time.time()-cache.stat().st_mtime>14390):
                 time.sleep(2.6 if name=='SOM' else 1.65)
             j=getjs(api+path,detail=True)['jobPostingInfo']
+            blocked=0
             if not j.get('canApply',False): continue
             title=j['title'].strip()
             if not relevant(title):continue
@@ -356,8 +377,10 @@ def wdscan(name,settings):
             if name=='HKS' and 'location' in s.lower() and 'Base Salary Range' in s and city not in s.split('Base Salary Range')[-1].split('The estimate')[0]:
                 entry['pay']={'label':'Local pay unconfirmed'}
             if name=='Thornton Tomasetti' and '$800,000' in s:entry['pay']={'label':'Inconsistent pay range'}
-            r['jobs'].append(make(name,city,title,j['externalUrl'],s,posted=j['startDate'],deadline=cutoff(s,j.get('endDate')),id=firm+'-'+code,ref=code,**entry))
-        except Exception as e:problem(r,path.split('_')[-1]+' '+str(e))
+            r['jobs'].append(make(name,city,title,j['externalUrl'],s,posted=j['startDate'],deadline=cutoff(s,j.get('endDate')),id=firm+'-'+code,ref=code,applicationOpen=True,**entry))
+        except Exception as e:
+            if isinstance(e,(TimeoutError,urllib.error.URLError)):blocked+=1
+            problem(r,path.split('_')[-1]+' '+str(e))
     return r
 def uns():
     r=report('UNStudio','https://unstudio.recruitee.com/')
@@ -474,6 +497,7 @@ def single(src):
         if data.pop('mode','')=='shl':
             o=json.JSONDecoder().raw_decode(raw.split('new US.Opportunity.CandidateOpportunityDetail(')[1])[0]
             if o['OpportunityIsClosed']:return r
+            data['applicationOpen']=True
             data['posted']=o['PostedDate'][:10]
             if o.get('FullTime') is False:data['fulltime']=False
             data['ref']=o['RequisitionNumber']
@@ -502,7 +526,7 @@ def single(src):
 
 def compare(now,prev):
     if not prev:return 'New'
-    relevant_fields=['title','city','pay','term','deadline','visa','lang','group','check','skills']
+    relevant_fields=['title','city','pay','term','deadline','visa','lang','group','check','skills','signal']
     if any(now.get(k)!=prev.get(k) for k in relevant_fields):return 'Updated'
     if prev.get('eventDay')==TODAY:return prev.get('change','')
     return ''
@@ -527,6 +551,11 @@ def run():
     tasks.extend([(j['firm']+' · '+j['city']+' · '+j['title'],partial(single,j)) for j in targeted])
     reports=[]
     old={j['id']:j for j in prev.get('jobs',[]) if j['group'] not in ('summer','dates') and ('intern' not in j['kind'].lower() or j.get('conversion'))}
+    # Remember first publication dates across short disappearances and relistings.
+    original={k:v for k,v in prev.get('original',{}).items() if (age_days(v['seen']) or 0)<=180}
+    for k,v in old.items():
+        if v.get('posted') and not v.get('stale'):
+            original[k]={'posted':v['posted'],'seen':v['seen']}
     jobs={}
     print('Checking public career boards and individual positions...',flush=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=7) as pool:
@@ -545,10 +574,13 @@ def run():
                 last=old.get(j['id'])
                 j['first']=(last or {}).get('first',TODAY)
                 # A changed timestamp on a known requisition cannot reset its age.
-                if last and last.get('posted') and (not j['posted'] or last['posted']<j['posted']):
+                first_date=original.get(j['id'],{}).get('posted')
+                if first_date and (not j['posted'] or first_date<j['posted']):
                     j['edited']=j['posted'] or j.get('edited','')
-                    j['posted']=last['posted']
+                    j['posted']=first_date
                 j['age']=age_days(j.get('posted'))
+                if j['age'] is not None:
+                    original[j['id']]={'posted':j['posted'],'seen':TODAY}
                 j['change']=compare(j,last) if old else ''
                 j['eventDay']=TODAY if j['change'] else (last or {}).get('eventDay','')
                 jobs[j['id']]=j
@@ -569,7 +601,7 @@ def run():
     gone=[{'id':j['id'],'title':j['title'],'city':j['city'],'firm':j['firm'],'url':j['url']} for k,j in old.items() if k not in jobs and j['group'] not in ['excluded','stale']]
     if prev.get('date')==TODAY:
         gone=list({j['id']:j for j in prev.get('gone',[])+gone if j['id'] not in jobs and not PLACEMENT.search(j['title'])}.values())
-    data={'schema':2,'date':TODAY,'timestamp':DAY,'jobs':rows,'sources':reports,'counts':dict(counts),'fx':FX,'fxUrl':FX_URL,
+    data={'schema':2,'date':TODAY,'timestamp':DAY,'jobs':rows,'original':dict(sorted(original.items())),'sources':reports,'counts':dict(counts),'fx':FX,'fxUrl':FX_URL,
           'floor':FLOOR,'target':TARGET,'gone':gone,'total':total,'offline':OFFLINE}
     js=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c').replace('>',r'\u003e').replace('&',r'\u0026')
     dashboard=textfile(HERE/'dashboard.html').replace('/*__RESULTS__*/',js)

@@ -7,6 +7,7 @@ The scanner checks architecture and computational design jobs across mainland Ch
 ## Reading the dashboard
 
 - **Recent** shows postings up to 30 days old. The first 14 days rank highest. An approaching deadline adds weight, and an edit to an existing listing does not restart the clock. A dated opening is evidence of recent recruiting, but it cannot confirm interviews or a future start date.
+- **Hiring signals** narrows the recent list to a published application deadline within 14 days or explicit current hiring, interviewing or application review language. Talent pools and expressions of interest are screened out. The scanner retains original dates for known listing IDs through gaps of up to 180 days.
 - **Pay matches** requires a published annual base starting at USD 50,000 or more. USD 60,000 and above is preferred. The filter uses the lower bound and excludes bonuses. **Verify first** flags other leads with unanswered questions. Both tabs cover all dates.
 - **Older / undated** contains remaining older and undated leads. Failed checks are kept separate. Reopen the original source before applying.
 - **Path to hire** only includes paid summer 2027 placements with an explicit possible full-time offer or conversion process. Check the exact conditions with the employer.
@@ -17,7 +18,7 @@ The scanner checks architecture and computational design jobs across mainland Ch
 
 GitHub Actions requests a full scan every day at 8 AM in America/New_York, including weekends. The scheduler can queue runs. The scan timestamp and Sources panel show the actual results. The page checks for new data when it becomes visible and every 15 minutes while open. **Refresh** immediately loads the most recent published data without clearing filters. A repository maintainer can start an extra crawl with **Actions → Daily architecture scan → Run workflow**.
 
-Only the HTML and job data deploy to Pages. A validated snapshot of public listings is retained in the repository for comparison and recovery. A failed build leaves the previous deployment available. Partial source failures are reported in the dashboard. The scanner uses posted metadata and text rules, which can miss dynamic listings, alternative titles, pay information or positions without reliable dates.
+Only the HTML and job data deploy to Pages. Scheduled and manually requested runs check the live sources. Code pushes rebuild the dashboard from the reviewed snapshot without requesting employer feeds again. A validated snapshot of public listings is retained in the repository for comparison and recovery. A failed build leaves the previous deployment available. Partial source failures are reported in the dashboard. The scanner uses posted metadata and text rules, which can miss dynamic listings, alternative titles, pay information or positions without reliable dates.
 
 ## Local development
 

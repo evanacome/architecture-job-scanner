@@ -105,7 +105,7 @@ dialog{padding:0;background:white;color:var(--ink);border:0;width:min(790px,94vw
 <div class="search"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15.2 15.2 6.5 6.5"/></svg><input aria-label="Search roles" type="search" id="query" placeholder="Firm, city, role or skill"></div>
 <select id="market" aria-label="Region"><option value="">All regions</option><option>China + Hong Kong</option><option>Shanghai</option><option>Hong Kong</option><option>Beijing</option><option>United States</option><option value="Charlotte">Charlotte, NC</option><option>New York</option><option>Chicago</option><option>Seoul</option><option>Japan</option></select>
 <select id="track" aria-label="Type of design work"><option value="">All disciplines</option><option value="core">Computational roles</option><option value="tools">Computation + tools</option><option value="design">Architecture + urban</option><option value="bim">BIM + design tech</option></select>
-<div class="tools"><button id="visa" class="outlined" aria-pressed="false">Visa help stated</button><button id="target" class="outlined" aria-pressed="false">$60k+ base</button><button id="reset">Reset</button></div>
+<div class="tools"><button id="signals" class="outlined" aria-pressed="false" title="Recent posting with a near deadline or explicit current hiring language">Hiring signals</button><button id="visa" class="outlined" aria-pressed="false">Visa help</button><button id="target" class="outlined" aria-pressed="false">$60k+ base</button><button id="reset">Reset</button></div>
 </div>
 <div class="pins" aria-label="Priority cities"><span class="micro">Quick filters</span><button data-pin="Shanghai">Shanghai</button><button data-pin="Hong Kong">Hong Kong</button><button data-pin="Beijing">Beijing</button><button data-pin="Charlotte">Charlotte, NC</button><button data-pin="New York">New York</button><button data-pin="Chicago">Chicago</button></div>
 <div class="ln"><div id="summary" class="leftnote" aria-live="polite"></div><button class="outlined" id="download" aria-label="Export filtered jobs to CSV"></button></div>
@@ -155,7 +155,7 @@ const labels={full:'Full-time · $50k+',verify:'Verify first',conversion:'Paid �
 const key='architecture-board-v2'
 let db={},mem=true
 try{db=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){mem=false}
-let tab='recent',pick='',filtered=[],showVisa=false,showTarget=false,toastTimer,originY=0
+let tab='recent',pick='',filtered=[],showVisa=false,showTarget=false,showSignals=false,toastTimer,originY=0
 function toast(s){$('toast').textContent=s;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',2900)}
 function persist(){try{localStorage.setItem(key,JSON.stringify(db))}catch(e){mem=false}if(!mem)toast('Browser storage unavailable. Export a copy before closing.')}
 const easternDate=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())
@@ -169,7 +169,8 @@ function activity(j){
  const history=j.edited&&j.edited>j.posted&&j.posted?' Edited '+when(j.edited,true)+'.':''
  const signal=age(j)===Infinity?'Original posting date unconfirmed.':('Posted '+when(j.posted,true)+'.'+history)
  if(age(j)>30)return signal+' Confirm that the team is still recruiting.'
- return signal+(soon(j)?' Applications close '+when(j.deadline,true)+'.':'')+' '+(age(j)<=14?'Within the last 14 days.':'Within the last 30 days.')+' Interview activity unconfirmed.'
+ const open=j.applicationOpen?' The portal accepted applications at the last check.':''
+ return signal+(soon(j)?' Apply by '+when(j.deadline,true)+'.':'')+open+' '+(j.signal||'Interview activity unconfirmed.')
 }
 const byid=id=>rows.find(j=>j.id===id)
 const saved=j=>!!db[j.id]?.saved
@@ -194,6 +195,7 @@ const groupIs=(j,k)=>k==='recent'?recent(j):k==='older'?isFT(j)&&!recent(j):k===
 function fits(j){
  const area=$('market').value,tr=$('track').value,term=$('query').value.trim().toLowerCase().replace(/\bnyc\b/gi,'new york')
  if(area&&j.area!==area&&!j.also?.includes(area)&&!j.city.includes(area))return false
+ if(showSignals&&!(recent(j)&&(soon(j)||j.signal)))return false
  if(showVisa&&j.visa!=='Visa support stated')return false
  if(showTarget&&!(j.group==='full'&&j.pay.base>=DATA.target))return false
  if(tr==='core'&&j.track!=='Computation')return false
@@ -208,6 +210,7 @@ function tabs(){
  document.querySelectorAll('[data-pin]').forEach(btn=>{const on=$('market').value===btn.dataset.pin;btn.classList.toggle('selected',on);btn.setAttribute('aria-pressed',on)})
  $('tabs').innerHTML=Object.entries(groups).map(([k,t])=>'<button class="tab '+(tab===k?'active':'')+'" data-tab="'+k+'" aria-pressed="'+(tab===k)+'">'+esc(t)+'<b>'+pool.filter(j=>groupIs(j,k)).length+'</b></button>').join('')
  $('visa').classList.toggle('selected',showVisa);$('target').classList.toggle('selected',showTarget)
+ $('signals').classList.toggle('selected',showSignals);$('signals').setAttribute('aria-pressed',showSignals)
  $('visa').setAttribute('aria-pressed',showVisa);$('target').setAttribute('aria-pressed',showTarget)
 }
 function star(j){
@@ -220,7 +223,7 @@ function jobrow(j){
  const vis=j.visa==='Visa support stated'?tag('Visa help','dark'):''
  const flag='<span class="'+(age(j)<=14?'fresh':'faint')+'">'+esc(posted(j))+'</span>'
  const state=db[j.id]?.status
- const deadline=j.deadline?'Due '+when(j.deadline):''
+ const deadline=recent(j)&&j.signal?tag('Hiring notice','dark'):soon(j)&&recent(j)?tag('Apply by '+when(j.deadline),'dark'):j.deadline?'Due '+when(j.deadline):''
  return '<div class="row '+(j.id===pick?'current':'')+'"><button class="rowmain" aria-current="'+(j.id===pick)+'" data-open="'+esc(j.id)+'"><span class="rowtop"><span class="company">'+esc(j.firm)+'</span><span>·</span><span>'+esc(j.city)+'</span>'+flag+(state&&state!=='Saved'?tag(state):'')+'</span><span class="jobname">'+esc(j.title)+'</span><span class="rowlast"><span class="pay">'+esc(j.pay.label)+'</span>'+cat+tech+vis+(deadline?'<span>'+deadline+'</span>':'')+'</span></button>'+star(j)+'</div>'
 }
 const notes={
@@ -235,11 +238,11 @@ function render(rescroll=true){
  tabs()
  filtered=rows.filter(j=>groupIs(j,tab)&&fits(j))
  let mode=$('sort').value
- const fit=j=>(j.group==='stale'?-10000:j.group==='conversion'?-5000:0)+(age(j)<=14?2000:age(j)<=30?1000:age(j)<Infinity?200:0)+(j.group==='full'?115:0)+(j.area==='China + Hong Kong'?60:/Charlotte/.test(j.city)?55:/New York|Chicago/.test(j.city)?38:0)+(j.track==='Computation'?35:j.track==='Uses computation'?10:0)+(soon(j)?25:0)+(j.pay.base>=60000?12:0)+j.rank-Math.min(age(j),200)*1.5
+ const fit=j=>(j.group==='stale'?-10000:j.group==='conversion'?-5000:0)+(age(j)<=14?2000:age(j)<=30?1000:age(j)<Infinity?200:0)+(j.group==='full'?115:0)+(j.area==='China + Hong Kong'?60:/Charlotte/.test(j.city)?55:/New York|Chicago/.test(j.city)?38:0)+(j.track==='Computation'?35:j.track==='Uses computation'?10:0)+(recent(j)&&j.signal?260:soon(j)?60:0)+(j.pay.base>=60000?12:0)+j.rank-Math.min(age(j),200)*1.5
  const comp=(a,b)=>fit(b)-fit(a)||a.firm.localeCompare(b.firm)||a.city.localeCompare(b.city)
  filtered.sort((a,b)=>mode==='date'?(a.deadline||'9999').localeCompare(b.deadline||'9999')||comp(a,b):mode==='new'?b.posted.localeCompare(a.posted)||comp(a,b):mode==='company'?a.firm.localeCompare(b.firm)||comp(a,b):comp(a,b))
  if(!filtered.some(j=>j.id===pick))pick=filtered[0]?.id||''
- $('summary').innerHTML='<b>'+filtered.length+' '+(filtered.length===1?'result':'results')+'</b> &nbsp; '+notes[tab]
+ $('summary').innerHTML='<b>'+filtered.length+' '+(filtered.length===1?'result':'results')+'</b> &nbsp; '+(showSignals?'Posted in 30 days, plus a deadline within 14 days or explicit hiring news.':notes[tab])
  $('download').disabled=!filtered.length
  $('listlabel').textContent=groups[tab]+'  /  '+filtered.length
  const box=$('items'),scroll=box.scrollTop
@@ -272,7 +275,7 @@ function detail(){
  const risk=j.group==='stale'?'The last check failed. Reopen the source before relying on this role.':j.group==='verify'?'Confirm '+(j.issue||'eligibility')+' before counting this as a match.':j.group==='conversion'?j.conversion+(j.issue?' Confirm '+j.issue+'.':''):j.group==='full'?'The posted base clears $50,000. Confirm that the team can consider a start after graduation.':''
  const annual=j.pay.unit==='hour'?'At 40 hours each week for 10 weeks, the gross total would be $'+fmt(j.pay.lo*400)+(j.pay.lo!==j.pay.hi?'–$'+fmt(j.pay.hi*400):'')+'. This is an illustration. Confirm paid hours and term.':''
  el.innerHTML='<button class="linkbtn" id="back">'+icon('back')+'Back to results</button>'+
- '<div class="detailhead">'+tag(labels[j.group],['verify','stale'].includes(j.group)?'amber':'')+'<span class="micro">'+esc(j.ref||j.kind)+'</span></div>'+
+ '<div class="detailhead">'+tag(j.group==='full'&&j.pay.base>=60000?'Full-time · $60k+':labels[j.group],['verify','stale'].includes(j.group)?'amber':'')+'<span class="micro">'+esc(j.ref||j.kind)+'</span></div>'+
  '<div class="org">'+esc(j.firm)+' <span> · '+esc(j.city)+'</span></div><h2>'+esc(j.title)+'</h2><p class="detailsub">'+esc(tech)+(j.adjacent?' · Smaller practice':'')+'</p>'+
  '<dl class="grid">'+fact(j.kind==='Internship'?'Compensation':'Posted pay',j.pay.label,true)+fact('Application deadline',when(j.deadline,true))+fact('Timing',j.term)+fact('Work authorization',j.visa)+(j.area!=='United States'?fact('Language',j.lang)+fact('Location',j.city):'')+'</dl>'+
  '<div class="activity '+(age(j)>30||j.group==='stale'?'older':'')+'">'+esc(activity(j))+'</div>'+
@@ -310,13 +313,14 @@ $('items').addEventListener('click',e=>{
 })
 function switchTab(k){tab=k;pick='';document.body.classList.remove('showDetail');render()}
 $('tabs').onclick=e=>{let btn=e.target.closest('button');if(btn)switchTab(btn.dataset.tab)}
-function reset(){for(let k of ['market','query','track'])$(k).value='';$('sort').value='fit';showTarget=showVisa=false;switchTab('recent')}
+function reset(){for(let k of ['market','query','track'])$(k).value='';$('sort').value='fit';showTarget=showVisa=showSignals=false;switchTab('recent')}
 $('reset').onclick=reset
 for(let k of ['market','query','track','sort'])$(k).addEventListener(k==='query'?'input':'change',()=>{
  if(k==='market'&&['recent','older'].includes(tab))tab='recent'
  pick='';render()})
 document.querySelectorAll('[data-pin]').forEach(btn=>btn.onclick=()=>{ $('market').value=$('market').value===btn.dataset.pin?'':btn.dataset.pin; $('market').dispatchEvent(new Event('change')) })
-$('visa').onclick=()=>{showVisa=!showVisa;showTarget=false;switchTab(showVisa?'verify':'recent')}
+$('signals').onclick=()=>{showSignals=!showSignals;switchTab('recent')}
+$('visa').onclick=()=>{showVisa=!showVisa;showTarget=false;switchTab('recent')}
 $('target').onclick=()=>{showTarget=!showTarget;showVisa=false;switchTab(showTarget?'full':'recent')}
 
 function modal(title,content){$('modalTitle').textContent=title;$('modaltext').innerHTML=content;$('modal').showModal();$('modal').scrollTop=0}
@@ -339,7 +343,7 @@ $('settings').onclick=()=>{
  const rates=Object.entries(DATA.fx.rates).map(([cur,n])=>'<div><b>'+names[cur]+'</b>'+cur+' '+fmt(Math.ceil(n*DATA.floor))+' / yr<br><small>'+cur+' '+fmt(Math.ceil(n*DATA.target))+' preferred</small></div>').join('')
  modal('Search rules','<h3>Location and availability</h3><p>Shanghai, Hong Kong, Beijing and other Chinese cities first. Also Charlotte, New York, Chicago and major US cities, Seoul and Japan. International leads are screened for English-language work and employer sponsorship. Confirm eligibility with the office.</p>'+
  '<p>Full-time design roles after graduation come first. Check each start date. The separate Path to hire list requires a paid summer 2027 internship and a specific path to an offer. Full-time internship hours, generic career development and previous hires do not qualify. Conversion can be conditional.</p>'+
- '<h3>Hiring activity</h3><p>The default list covers the last 30 days. Jobs posted within 14 days lead, followed by jobs 15–30 days old. A near application deadline adds weight within each group. Old and undated openings stay separate. A routine edit, a scan or an open link cannot reset the date on a known posting. A new date gives a useful lead but cannot confirm interviews.</p>'+
+ '<h3>Hiring activity</h3><p>The default list covers the last 30 days. Jobs posted within 14 days lead, followed by jobs 15–30 days old. Select Hiring signals to require a deadline in the next 14 days or explicit language about current interviews, application review or an immediate opening. Talent pools are screened out. Old and undated openings stay separate. Edits and open links cannot reset the date on a known posting. A deadline or new posting alone cannot confirm interviews.</p>'+
  '<h3>Compensation</h3>'+
  '<p>Full-time base pay must start at $50,000 USD, with $60,000+ preferred. A range crossing the floor requires verification. Benefits and bonuses do not count. Local amounts below round up to the nearest unit.</p><div class="fxgrid">'+rates+'</div><p>'+(rates?link(DATA.fxUrl,'Frankfurter reference rates')+' · '+when(DATA.fx.date,true):'Exchange rates unavailable. Verify international pay manually.')+'</p>'+
  '<h3>What counts as computational work?</h3><p><b>Computational roles</b> focus on building tools, scripting, parametric workflows, simulation or data analysis. <b>Computation + tools</b> also includes design roles mentioning Grasshopper, Dynamo or similar workflows. Rhino or Revit alone does not qualify.</p>'+
