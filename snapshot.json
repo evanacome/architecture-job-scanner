@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "date": "2026-12-18",
-  "timestamp": "2026-12-18T09:05:01-05:00",
+  "timestamp": "2026-12-18T12:59:35-05:00",
   "jobs": [
     {
       "firm": "HKS",
@@ -781,6 +781,48 @@
       "eventDay": "2026-12-17"
     },
     {
+      "firm": "SOM",
+      "city": "Shanghai",
+      "title": "Junior Designer, Architecture",
+      "url": "https://som.wd5.myworkdayjobs.com/External/job/Shanghai/Junior-Designer--Architecture_R-4040",
+      "kind": "Full time",
+      "area": "China + Hong Kong",
+      "track": "Uses computation",
+      "skills": [
+        "Rhino",
+        "Revit",
+        "Parametric",
+        "Adobe",
+        "AutoCAD",
+        "Physical models"
+      ],
+      "pay": {
+        "label": "Pay undisclosed"
+      },
+      "term": "Confirm start after graduation",
+      "summer": false,
+      "visa": "Sponsorship unconfirmed",
+      "lang": "Confirm English is sufficient",
+      "deadline": "",
+      "posted": "2026-04-30",
+      "rank": 99,
+      "check": "A completed professional degree is required. Confirm the start date. SOM asks for a single 10–20 page PDF of work samples under 5 MB.",
+      "fit": "Use a transit design study to connect complex geometry to plan legibility, then a technical detail to show design development and Revit documentation.",
+      "id": "som-R-4040",
+      "issue": "sponsorship, working language, base salary",
+      "source": "SOM",
+      "seen": "2026-12-18",
+      "ref": "R-4040",
+      "applicationOpen": true,
+      "listingToken": "9407e7df00b0b010",
+      "boardSeen": "2026-12-18",
+      "group": "verify",
+      "first": "2026-12-17",
+      "age": 232,
+      "change": "Updated",
+      "eventDay": "2026-12-18"
+    },
+    {
       "firm": "METABRAIN.LAB",
       "city": "Japan",
       "title": "Computational Designer",
@@ -1245,49 +1287,6 @@
       "age": 193,
       "change": "",
       "eventDay": "2026-12-17"
-    },
-    {
-      "firm": "SOM",
-      "city": "Shanghai",
-      "title": "Junior Designer, Architecture",
-      "url": "https://som.wd5.myworkdayjobs.com/External/job/Shanghai/Junior-Designer--Architecture_R-4040",
-      "kind": "Full time",
-      "area": "China + Hong Kong",
-      "track": "Uses computation",
-      "skills": [
-        "Rhino",
-        "Revit",
-        "Parametric",
-        "Adobe",
-        "AutoCAD",
-        "Physical models"
-      ],
-      "pay": {
-        "label": "Pay undisclosed"
-      },
-      "term": "Confirm start after graduation",
-      "summer": false,
-      "visa": "Sponsorship unconfirmed",
-      "lang": "Confirm English is sufficient",
-      "deadline": "",
-      "posted": "2026-04-30",
-      "rank": 99,
-      "check": "A completed professional degree is required. Confirm the start date. SOM asks for a single 10–20 page PDF of work samples under 5 MB.",
-      "fit": "Use a transit design study to connect complex geometry to plan legibility, then a technical detail to show design development and Revit documentation.",
-      "id": "som-R-4040",
-      "issue": "sponsorship, working language, base salary",
-      "source": "SOM",
-      "seen": "2026-12-17",
-      "ref": "R-4040",
-      "applicationOpen": true,
-      "listingToken": "9407e7df00b0b010",
-      "boardSeen": "2026-12-17",
-      "group": "stale",
-      "first": "2026-12-17",
-      "age": 231,
-      "change": "",
-      "eventDay": "",
-      "stale": true
     },
     {
       "firm": "AECOM",
@@ -1831,8 +1830,8 @@
         "lo": 355000,
         "hi": 355000,
         "paid": true,
-        "base": 26428.438488739997,
-        "usd": "≈ $26,428/yr at 2026-12-17 rates"
+        "base": 26377.708978328174,
+        "usd": "≈ $26,378/yr at 2026-12-18 rates"
       },
       "term": "March 2028 degree cutoff",
       "summer": false,
@@ -1851,8 +1850,8 @@
       "group": "excluded",
       "first": "2026-12-17",
       "age": null,
-      "change": "",
-      "eventDay": ""
+      "change": "Updated",
+      "eventDay": "2026-12-18"
     },
     {
       "firm": "AMDlab",
@@ -2001,7 +2000,7 @@
     },
     "som-R-4040": {
       "posted": "2026-04-30",
-      "seen": "2026-12-17"
+      "seen": "2026-12-18"
     },
     "som-R-4189": {
       "posted": "2026-10-28",
@@ -2090,7 +2089,7 @@
       "name": "HKS",
       "url": "https://hksinc.wd501.myworkdayjobs.com/HKSCareers",
       "type": "Board",
-      "count": 93,
+      "count": 92,
       "problems": [],
       "screened": {},
       "reused": 0,
@@ -2126,7 +2125,7 @@
       "name": "LS3P",
       "url": "https://job-boards.greenhouse.io/ls3p",
       "type": "Board",
-      "count": 49,
+      "count": 61,
       "problems": [],
       "key": "LS3P",
       "open": 0
@@ -2145,9 +2144,7 @@
       "url": "https://som.wd5.myworkdayjobs.com/External",
       "type": "Board",
       "count": 98,
-      "problems": [
-        "R-4040 HTTP Error 429: Too Many Requests"
-      ],
+      "problems": [],
       "screened": {
         "aaa1a0773aab657e": "2026-12-17",
         "a3f1f1deb95f9dc6": "2026-12-17",
@@ -2165,7 +2162,7 @@
       },
       "reused": 17,
       "key": "SOM",
-      "open": 4
+      "open": 5
     },
     {
       "name": "STV",
@@ -2294,26 +2291,25 @@
   ],
   "counts": {
     "full": 12,
-    "verify": 18,
-    "stale": 1,
+    "verify": 19,
     "excluded": 15
   },
   "fx": {
     "amount": 1.0,
     "base": "USD",
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "rates": {
-      "CNY": 6.7051,
-      "HKD": 7.8334,
-      "JPY": 161.19,
-      "KRW": 1344.58
+      "CNY": 6.7038,
+      "HKD": 7.8352,
+      "JPY": 161.5,
+      "KRW": 1345.05
     }
   },
   "fxUrl": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=JPY,KRW,CNY,HKD",
   "floor": 50000,
   "target": 60000,
   "gone": [],
-  "total": 1090,
+  "total": 1101,
   "offline": false,
-  "runId": "50311313440"
+  "runId": "50355411146"
 }
