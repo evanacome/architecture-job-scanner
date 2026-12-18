@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "date": "2026-12-18",
-  "timestamp": "2026-12-18T00:51:28-05:00",
+  "timestamp": "2026-12-18T09:05:01-05:00",
   "jobs": [
     {
       "firm": "HKS",
@@ -2072,7 +2072,7 @@
       "name": "CannonDesign",
       "url": "https://job-boards.greenhouse.io/cannondesign",
       "type": "Board",
-      "count": 121,
+      "count": 120,
       "problems": [],
       "key": "CannonDesign",
       "open": 2
@@ -2118,7 +2118,7 @@
         "28202a6290dd339b": "2026-12-17",
         "377c88489da708b4": "2026-12-17"
       },
-      "reused": 7,
+      "reused": 8,
       "key": "KPF",
       "open": 2
     },
@@ -2126,7 +2126,7 @@
       "name": "LS3P",
       "url": "https://job-boards.greenhouse.io/ls3p",
       "type": "Board",
-      "count": 48,
+      "count": 49,
       "problems": [],
       "key": "LS3P",
       "open": 0
@@ -2163,7 +2163,7 @@
         "c3021ef932bbfdd3": "2026-12-17",
         "1c4d332dfd125cd1": "2026-12-18"
       },
-      "reused": 14,
+      "reused": 17,
       "key": "SOM",
       "open": 4
     },
@@ -2205,7 +2205,7 @@
       "name": "Woolpert",
       "url": "https://job-boards.greenhouse.io/woolpert",
       "type": "Board",
-      "count": 93,
+      "count": 91,
       "problems": [],
       "key": "Woolpert",
       "open": 3
@@ -2313,7 +2313,7 @@
   "floor": 50000,
   "target": 60000,
   "gone": [],
-  "total": 1092,
+  "total": 1090,
   "offline": false,
-  "runId": "50235383572"
+  "runId": "50311313440"
 }
