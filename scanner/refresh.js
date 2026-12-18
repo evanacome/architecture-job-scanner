@@ -2,6 +2,8 @@
 // can dispatch a full run. It accepts an empty POST and never returns credentials.
 const siteURL='https://evanacome.github.io/architecture-job-scanner/'
 const ownerSite=location.origin===new URL(siteURL).origin&&location.pathname.startsWith('/architecture-job-scanner/')
+const localURL='http://127.0.0.1:49176/'
+const localSite=location.origin===new URL(localURL).origin
 const runKey='architecture-scan-pending-v1'
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))
 let scanning=false,reading=false
@@ -111,11 +113,11 @@ async function startScan(resume=null){
  try{
   if(resume){await followRun(resume);return}
   const time=Date.now(),previous=DATA.timestamp
-  if(ownerSite&&/Win/i.test(navigator.platform||navigator.userAgent)){
-   showScan('Requesting a full scan. Allow local network access to use the Windows helper.','busy')
+  if(localSite||(ownerSite&&/Win/i.test(navigator.platform||navigator.userAgent))){
+   showScan(localSite?'Requesting a full scan…':'Requesting a full scan. Allow local network access on this PC if prompted.','busy')
    let started
    try{
-    started=await getJSON('http://127.0.0.1:49176/scan',60000,{method:'POST',headers:{'X-Architecture-Scan':'1'},redirect:'error',targetAddressSpace:'loopback'})
+    started=await getJSON(localURL+'scan',localSite?54000:18000,{method:'POST',headers:{'X-Architecture-Scan':'1'},redirect:'error',referrerPolicy:'strict-origin',...(localSite?{mode:'same-origin'}:{})})
    }catch(e){/* Restricted browsers can still scan the public boards directly. */}
    if(started?.accepted&&/^\d{1,20}$/.test(started.run)){
     await followRun({run:String(started.run),time,previous})
@@ -123,12 +125,17 @@ async function startScan(resume=null){
    }
   }
   await browserScan()
+  if(ownerSite&&/Win/i.test(navigator.platform||navigator.userAgent)){
+    const link=document.createElement('a')
+    link.href=localURL;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open full scanner on this PC ↗'
+    $('scanState').append(link)
+  }
  }catch(e){showScan('The scan could not finish. Kept your results from '+when(DATA.date,true)+' at '+stamp+'.','error')}
  finally{scanButton(false)}
 }
 $('refresh').title='Start a new job scan'
 $('refresh').onclick=()=>startScan()
-if(ownerSite){
+if(ownerSite||localSite){
  const resume=previousRun()
  if(resume)startScan(resume)
  else syncResults()

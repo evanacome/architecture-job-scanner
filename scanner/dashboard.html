@@ -90,7 +90,7 @@ dialog{padding:0;background:white;color:var(--ink);border:0;width:min(790px,94vw
 .tabs{grid-template-columns:.85fr 1fr 1fr .93fr 1.22fr 1fr .75fr}.tab{padding-inline:4px}
 .sectiontitle{padding:12px 18px;font:600 12px var(--mono);color:var(--mute);background:var(--paper);border-bottom:1px solid var(--rule)}
 #scanState{background:#e8f1ec;color:#194d3a;line-height:1.45;display:flex;align-items:center;gap:10px;padding:10px 14px;font-size:13px;border-radius:6px;margin:12px 0 4px}
-#scanState:empty{display:none}#scanState[data-type=error]{background:#fff0e4;color:#793d1b}
+#scanState:empty{display:none}#scanState[data-type=error]{background:#fff0e4;color:#793d1b}#scanState a{flex:0 0 auto;max-width:100%;font-weight:600}#scanState[data-type=partial]{display:block}#scanState[data-type=partial] a{display:block;margin-top:4px}
 #scanState[data-type=busy]:before{content:"";width:12px;height:12px;flex-shrink:0;border-radius:50%;border:2px solid #87b59f;border-top-color:#164732;animation:rotate .9s linear infinite}
 @keyframes rotate{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#scanState[data-type=busy]:before{animation:none}}
 @media(max-width:1050px){.tab{font-size:12px;gap:4px}}
