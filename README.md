@@ -6,6 +6,7 @@ The scanner checks architecture and computational design jobs across mainland Ch
 
 ## Reading the dashboard
 
+- **All jobs** opens by default with full-time leads first, including jobs that require verification. Older or undated jobs have their own section. The HTML includes real job links even if the interactive dashboard cannot start.
 - **Recent** shows postings up to 30 days old. The first 14 days rank highest. An approaching deadline adds weight, and an edit to an existing listing does not restart the clock. A dated opening is evidence of recent recruiting, but it cannot confirm interviews or a future start date.
 - **Hiring signals** narrows the recent list to a published application deadline within 14 days or explicit current hiring, interviewing or application review language. Talent pools and expressions of interest are screened out. The scanner retains original dates for known listing IDs through gaps of up to 180 days.
 - **Pay matches** requires a published annual base starting at USD 50,000 or more. USD 60,000 and above is preferred. The filter uses the lower bound and excludes bonuses. **Verify first** flags other leads with unanswered questions. Both tabs cover all dates.
@@ -16,7 +17,11 @@ The scanner checks architecture and computational design jobs across mainland Ch
 
 ## Refresh and operations
 
-GitHub Actions requests a full scan every day at 8 AM in America/New_York, including weekends. The scheduler can queue runs. The scan timestamp and Sources panel show the actual results. The page checks for new data when it becomes visible and every 15 minutes while open. **Refresh** immediately loads the most recent published data without clearing filters. A repository maintainer can start an extra crawl with **Actions → Daily architecture scan → Run workflow**.
+GitHub Actions requests a full scan every day at 8 AM in America/New_York, including weekends. The scheduler can queue runs. The scan timestamp and Sources panel show the actual results. The page checks for new data when it becomes visible and every 15 minutes while open.
+
+**Refresh** requests a new GitHub Actions scan on the configured Windows PC. Allow local network access for this site if prompted. The helper listens only on loopback, accepts a fixed action from the published origin, and uses the signed-in user's Git credential manager. The browser receives a public run number. Repeated requests inside 90 seconds share a run. The site keeps the previous listings visible while it waits for the matching deployment. A running scan can resume in the same tab after a reload.
+
+Without the helper, Refresh queries up to eight public employer feeds from the browser and loads the latest published data for other sources. The page identifies this limited check. New discoveries are provisional, remain in the current tab and require verification. A repository maintainer can also request a full scan from **Actions → Daily architecture scan → Run workflow**.
 
 Only the HTML and job data deploy to Pages. Scheduled and manually requested runs check the live sources. Code pushes rebuild the dashboard from the reviewed snapshot without requesting employer feeds again. A validated snapshot of public listings is retained in the repository for comparison and recovery. A failed build leaves the previous deployment available. Partial source failures are reported in the dashboard. The scanner uses posted metadata and text rules, which can miss dynamic listings, alternative titles, pay information or positions without reliable dates.
 

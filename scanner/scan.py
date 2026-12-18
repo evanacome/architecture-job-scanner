@@ -569,6 +569,20 @@ def compare(now,prev):
     if any(now.get(k)!=prev.get(k) for k in relevant_fields):return 'Updated'
     if prev.get('eventDay')==TODAY:return prev.get('change','')
     return ''
+def render_dashboard(data):
+    # Leave real links in the HTML if a viewer blocks scripts or the UI cannot start.
+    shown=[j for j in data['jobs'] if j['group'] in ('full','verify','conversion') and j['url'].startswith('https://')]
+    parts=['<p class="basicnote">Listings from '+html.escape(data['date'])+'. Open a posting to confirm availability.</p>']
+    for j in shown:
+        label={'full':'Pay match','verify':'Verify first','conversion':'Paid conversion path'}[j['group']]
+        parts.append('<a class="basicjob" target="_blank" rel="noopener noreferrer" href="'+html.escape(j['url'])+'"><strong>'+
+            html.escape(j['firm']+' · '+j['city'])+'</strong><span>'+html.escape(j['title'])+'</span><small>'+
+            html.escape(' · '.join([j['pay']['label'],label,j.get('posted') or 'Date unknown']))+'</small></a>')
+    if not shown:parts.append('<p class="basicnote">No confirmed listings in this scan. Check Sources for coverage.</p>')
+    js=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c').replace('>',r'\u003e').replace('&',r'\u0026')
+    template=textfile(HERE/'dashboard.html').replace('/*__REFRESH__*/',textfile(HERE/'refresh.js'))
+    return template.replace('/*__RESULTS__*/',js).replace('<!--BASIC_JOBS-->',''.join(parts),1)
+
 def run():
     global FRESH,OFFLINE,FX
     parser=argparse.ArgumentParser(description='Refresh the architecture jobs dashboard.')
@@ -643,8 +657,9 @@ def run():
         gone=list({j['id']:j for j in prev.get('gone',[])+gone if j['id'] not in jobs and not PLACEMENT.search(j['title'])}.values())
     data={'schema':2,'date':TODAY,'timestamp':DAY,'jobs':rows,'original':dict(sorted(original.items())),'sources':reports,'counts':dict(counts),'fx':FX,'fxUrl':FX_URL,
           'floor':FLOOR,'target':TARGET,'gone':gone,'total':total,'offline':OFFLINE}
-    js=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c').replace('>',r'\u003e').replace('&',r'\u0026')
-    dashboard=textfile(HERE/'dashboard.html').replace('/*__RESULTS__*/',js)
+    if os.environ.get('GITHUB_RUN_ID','').isdigit():
+        data['runId']=os.environ['GITHUB_RUN_ID']
+    dashboard=render_dashboard(data)
     if OFFLINE:
         write(WORK/'offline.html',dashboard)
         write(WORK/'offline.json',data)

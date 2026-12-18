@@ -27,8 +27,7 @@ def build():
     scan.BOARD=OUT/'index.html'
     scan.WORK=STATE
     if '--snapshot' in sys.argv:
-        js=json.dumps(seed,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c').replace('>',r'\u003e').replace('&',r'\u0026')
-        scan.write(scan.BOARD,scan.textfile(scan.HERE/'dashboard.html').replace('/*__RESULTS__*/',js))
+        scan.write(scan.BOARD,scan.render_dashboard(seed))
         data=seed
     else:
         scan.write(STATE/'latest.json',seed)
@@ -38,6 +37,8 @@ def build():
         scan.write(SNAPSHOT,json.dumps(data,ensure_ascii=False,indent=2)+'\n')
     scan.write(OUT/'jobs.json',data)
     assert '/*__RESULTS__*/' not in scan.textfile(scan.BOARD)
+    if any(j['group'] in ('full','verify','conversion') for j in data['jobs']):
+        assert 'class="basicjob"' in scan.textfile(scan.BOARD)
     assert {p.name for p in OUT.iterdir()}=={'index.html','jobs.json'}
     print(f"Recent leads: {sum(scan.recent(j) for j in data['jobs'])}")
     for source in data['sources']:

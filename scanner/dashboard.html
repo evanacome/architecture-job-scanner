@@ -85,6 +85,16 @@ dialog{padding:0;background:white;color:var(--ink);border:0;width:min(790px,94vw
 .activity.older{background:#f2f3f1;border-left-color:#98a29d;color:#58645e}
 @media(max-width:760px){.showDetail .pins{display:none}.pins{gap:5px 12px;margin-bottom:12px;font-size:12px}.pins .micro{display:none}.actions #refresh{padding:7px 9px}.fresh{margin-left:0}.tab{white-space:normal}.mobileonly{line-height:1.3}.status .dot{margin-right:5px}#toast{width:88%;text-align:center}}
 @media(max-width:380px){.identity .user{display:none}.actions{gap:9px}.tools button{font-size:11px}}
+.basicjob,.basicnote{display:grid;gap:5px;padding:15px 19px;border-bottom:1px solid var(--rule);text-decoration:none}
+.basicjob span{font-weight:600;color:var(--ink);font-size:17px}.basicjob small,.basicnote{color:var(--mute)}
+.tabs{grid-template-columns:.85fr 1fr 1fr .93fr 1.22fr 1fr .75fr}.tab{padding-inline:4px}
+.sectiontitle{padding:12px 18px;font:600 12px var(--mono);color:var(--mute);background:var(--paper);border-bottom:1px solid var(--rule)}
+#scanState{background:#e8f1ec;color:#194d3a;line-height:1.45;display:flex;align-items:center;gap:10px;padding:10px 14px;font-size:13px;border-radius:6px;margin:12px 0 4px}
+#scanState:empty{display:none}#scanState[data-type=error]{background:#fff0e4;color:#793d1b}
+#scanState[data-type=busy]:before{content:"";width:12px;height:12px;flex-shrink:0;border-radius:50%;border:2px solid #87b59f;border-top-color:#164732;animation:rotate .9s linear infinite}
+@keyframes rotate{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#scanState[data-type=busy]:before{animation:none}}
+@media(max-width:1050px){.tab{font-size:12px;gap:4px}}
+@media(max-width:760px){.tabs{grid-template-columns:repeat(3,1fr)}.tab:first-child{grid-column:1/-1;padding:8px}.tab:nth-child(4){border-bottom:1px solid var(--rule)}.tab:nth-child(2):after,.tab:nth-child(5):after{display:none}.tab:nth-child(4):after{display:block}#scanState{font-size:12px;margin-top:40px}.showDetail #scanState{margin-top:10px}#scanState:not(:empty)+.intro{padding-top:10px;min-height:110px}.tab{font-size:11.5px}}
 </style>
 </head>
 <body>
@@ -95,6 +105,7 @@ dialog{padding:0;background:white;color:var(--ink);border:0;width:min(790px,94vw
 <div class="actions"><span id="scanned" class="status"></span><button id="source">Sources</button><button id="settings">Search rules</button><button id="refresh">Refresh</button></div>
 </header>
 <div class="status mobileonly" id="mobileDate"></div>
+<div id="scanState" role="status" aria-live="polite"></div>
 <section class="intro">
 <div><div class="kicker">Full-time design &nbsp;/&nbsp; Daily at 8 AM Eastern</div>
 <h1>Architecture job scanner</h1><p>Full-time roles first. $50,000 minimum base, $60,000+ preferred.</p></div>
@@ -113,11 +124,11 @@ dialog{padding:0;background:white;color:var(--ink);border:0;width:min(790px,94vw
 <div class="panel results" id="results">
 <div class="listhead"><span class="micro" id="listlabel">Current openings</span>
 <select id="sort" aria-label="Sort leads"><option value="fit">Hiring activity + fit</option><option value="date">Deadline first</option><option value="new">Recently posted</option><option value="company">Firm A–Z</option></select></div>
-<div id="items"></div>
+<div id="items"><!--BASIC_JOBS--></div>
 </div>
 <article id="detail" class="panel"></article>
 </main>
-<footer><span>Saved roles and notes stay in this browser. Export a copy to keep them.</span><span>Daily scan at 8 AM Eastern · <a rel="noopener noreferrer" target="_blank" href="https://github.com/evanacome/architecture-job-scanner/actions/workflows/scan.yml">Run a new scan on GitHub ↗</a></span></footer>
+<footer><span>Saved roles and notes stay in this browser. Export a copy to keep them.</span><span>Daily scan at 8 AM Eastern · <a rel="noopener noreferrer" target="_blank" href="https://github.com/evanacome/architecture-job-scanner/actions/workflows/scan.yml">Scan history ↗</a></span></footer>
 </div>
 <dialog id="modal"><div class="dhead"><h2 id="modalTitle"></h2><button aria-label="Close dialog" class="close" id="close"></button></div><div id="modaltext"></div></dialog>
 <div id="toast" role="status"></div>
@@ -150,15 +161,19 @@ function draw(){
  $('drawing').innerHTML='<g transform="translate(-5,-4) scale(1 .84)">'+a+'</g>'
 }
 draw()
-const groups={recent:'Recent · 30d',full:'Pay matches',verify:'Verify first',older:'Older / undated',conversion:'Path to hire',saved:'Saved'}
+const groups={all:'All jobs',recent:'Recent · 30d',full:'Pay matches',verify:'Verify first',older:'Older / undated',conversion:'Path to hire',saved:'Saved'}
 const labels={full:'Full-time · $50k+',verify:'Verify first',conversion:'Paid · Path to hire',stale:'Source unavailable'}
 const key='architecture-board-v2'
 let db={},mem=true
-try{db=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){mem=false}
-let tab='recent',pick='',filtered=[],showVisa=false,showTarget=false,showSignals=false,toastTimer,originY=0
+try{const stored=JSON.parse(localStorage.getItem(key)||'{}');if(stored&&typeof stored==='object'&&!Array.isArray(stored))db=stored}catch(e){mem=false}
+let tab='all',pick='',filtered=[],showVisa=false,showTarget=false,showSignals=false,toastTimer,originY=0
 function toast(s){$('toast').textContent=s;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',2900)}
 function persist(){try{localStorage.setItem(key,JSON.stringify(db))}catch(e){mem=false}if(!mem)toast('Browser storage unavailable. Export a copy before closing.')}
-const easternDate=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())
+function easternDate(){
+ const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date())
+ const date=['year','month','day'].map(k=>parts.find(p=>p.type===k).value).join('-')
+ return date<DATA.date?DATA.date:date
+}
 const age=j=>{const n=Math.round((Date.parse(day)-Date.parse(j.posted))/86400000);return Number.isFinite(n)&&n>=0?n:Infinity}
 const isFT=j=>['full','verify'].includes(j.group)
 const recent=j=>isFT(j)&&age(j)<=30
@@ -191,7 +206,7 @@ updateData()
 $('download').innerHTML=icon('down',16)+'Export CSV'
 $('refresh').innerHTML=icon('refresh',15)+'Refresh'
 $('close').innerHTML=icon('x',20)
-const groupIs=(j,k)=>k==='recent'?recent(j):k==='older'?isFT(j)&&!recent(j):k==='saved'?saved(j):j.group===k
+const groupIs=(j,k)=>k==='all'?isFT(j):k==='recent'?recent(j):k==='older'?isFT(j)&&!recent(j):k==='saved'?saved(j):j.group===k
 function fits(j){
  const area=$('market').value,tr=$('track').value,term=$('query').value.trim().toLowerCase().replace(/\bnyc\b/gi,'new york')
  if(area&&j.area!==area&&!j.also?.includes(area)&&!j.city.includes(area))return false
@@ -227,6 +242,7 @@ function jobrow(j){
  return '<div class="row '+(j.id===pick?'current':'')+'"><button class="rowmain" aria-current="'+(j.id===pick)+'" data-open="'+esc(j.id)+'"><span class="rowtop"><span class="company">'+esc(j.firm)+'</span><span>·</span><span>'+esc(j.city)+'</span>'+flag+(state&&state!=='Saved'?tag(state):'')+'</span><span class="jobname">'+esc(j.title)+'</span><span class="rowlast"><span class="pay">'+esc(j.pay.label)+'</span>'+cat+tech+vis+(deadline?'<span>'+deadline+'</span>':'')+'</span></button>'+star(j)+'</div>'
 }
 const notes={
+ all:'Full-time leads, including roles that need verification.',
  recent:'Posted within 30 days. The newest 14 days come first. Hiring activity is inferred from dates.',
  full:'Full-time roles with a published base of $50,000 or more, across all dates.',
  verify:'All dates. Confirm pay, experience, contract, sponsorship or language before applying.',
@@ -242,13 +258,17 @@ function render(rescroll=true){
  const comp=(a,b)=>fit(b)-fit(a)||a.firm.localeCompare(b.firm)||a.city.localeCompare(b.city)
  filtered.sort((a,b)=>mode==='date'?(a.deadline||'9999').localeCompare(b.deadline||'9999')||comp(a,b):mode==='new'?b.posted.localeCompare(a.posted)||comp(a,b):mode==='company'?a.firm.localeCompare(b.firm)||comp(a,b):comp(a,b))
  if(!filtered.some(j=>j.id===pick))pick=filtered[0]?.id||''
- $('summary').innerHTML='<b>'+filtered.length+' '+(filtered.length===1?'result':'results')+'</b> &nbsp; '+(showSignals?'Posted in 30 days, plus a deadline within 14 days or explicit hiring news.':notes[tab])
+ const numRecent=filtered.filter(recent).length
+ const allNote=numRecent?numRecent+' posted in the past 30 days. Older and undated roles are labeled separately.':'No recent matches. Showing older or undated roles. Confirm availability.'
+ $('summary').innerHTML='<b>'+filtered.length+' '+(filtered.length===1?'result':'results')+'</b> &nbsp; '+(showSignals?'Posted in 30 days, plus a deadline within 14 days or explicit hiring news.':tab==='all'&&filtered.length?allNote:notes[tab])
  $('download').disabled=!filtered.length
  $('listlabel').textContent=groups[tab]+'  /  '+filtered.length
  const box=$('items'),scroll=box.scrollTop
- const other=['recent','older','conversion'].find(k=>k!==tab&&rows.some(j=>groupIs(j,k)&&fits(j)))
+ const other=['all','conversion'].find(k=>k!==tab&&rows.some(j=>groupIs(j,k)&&fits(j)))
  const alt=other?rows.filter(j=>groupIs(j,other)&&fits(j)).length:0
- box.innerHTML=filtered.length?filtered.map(jobrow).join(''):'<div class="empty"><h3>'+(tab==='saved'?'No saved roles here':'No matches in this view')+'</h3><p>'+(tab==='saved'?'Use the bookmark on a listing to save it.':alt?alt+' in '+groups[other]+'.':'Try a wider region or remove a filter.')+'</p><button id="clearView" class="outlined">'+(alt?'See '+groups[other]:'Clear filters')+'</button></div>'
+ const count=live.filter(isFT).length
+ const divider='<div class="sectiontitle">Older or undated · Confirm availability</div>'
+ box.innerHTML=filtered.length?filtered.map((j,i)=>(tab==='all'&&mode==='fit'&&i===numRecent?divider:'')+jobrow(j)).join(''):'<div class="empty"><h3>'+(tab==='saved'?'No saved roles here':'No matches in this view')+'</h3><p>'+(tab==='saved'?'Use the bookmark on a listing to save it.':alt?alt+' in '+groups[other]+'.':count?count+' full-time leads are available across all filters.':'No full-time leads in this scan. Check Sources or run Refresh.')+'</p><button id="clearView" class="outlined">'+(alt?'See '+groups[other]:count?'Show all '+count+' jobs':'Clear filters')+'</button></div>'
  if($('clearView'))$('clearView').onclick=()=>alt?switchTab(other):reset()
  box.scrollTop=rescroll?0:scroll
  detail()
@@ -313,15 +333,15 @@ $('items').addEventListener('click',e=>{
 })
 function switchTab(k){tab=k;pick='';document.body.classList.remove('showDetail');render()}
 $('tabs').onclick=e=>{let btn=e.target.closest('button');if(btn)switchTab(btn.dataset.tab)}
-function reset(){for(let k of ['market','query','track'])$(k).value='';$('sort').value='fit';showTarget=showVisa=showSignals=false;switchTab('recent')}
+function reset(){for(let k of ['market','query','track'])$(k).value='';$('sort').value='fit';showTarget=showVisa=showSignals=false;switchTab('all')}
 $('reset').onclick=reset
 for(let k of ['market','query','track','sort'])$(k).addEventListener(k==='query'?'input':'change',()=>{
- if(k==='market'&&['recent','older'].includes(tab))tab='recent'
+ if(k==='market'&&['recent','older'].includes(tab)&&!showSignals)tab='all'
  pick='';render()})
 document.querySelectorAll('[data-pin]').forEach(btn=>btn.onclick=()=>{ $('market').value=$('market').value===btn.dataset.pin?'':btn.dataset.pin; $('market').dispatchEvent(new Event('change')) })
-$('signals').onclick=()=>{showSignals=!showSignals;switchTab('recent')}
-$('visa').onclick=()=>{showVisa=!showVisa;showTarget=false;switchTab('recent')}
-$('target').onclick=()=>{showTarget=!showTarget;showVisa=false;switchTab(showTarget?'full':'recent')}
+$('signals').onclick=()=>{showSignals=!showSignals;switchTab(showSignals?'recent':'all')}
+$('visa').onclick=()=>{showVisa=!showVisa;showTarget=false;switchTab('all')}
+$('target').onclick=()=>{showTarget=!showTarget;showVisa=false;switchTab(showTarget?'full':'all')}
 
 function modal(title,content){$('modalTitle').textContent=title;$('modaltext').innerHTML=content;$('modal').showModal();$('modal').scrollTop=0}
 $('close').onclick=()=>$('modal').close()
@@ -332,7 +352,7 @@ $('source').onclick=()=>{
  const subset=s=>s.map(r=>rv(link(r.url,r.key),r.problems.length?'Check failed or incomplete':(r.type==='Board'?r.count+' rows · '+r.open+' leads'+(r.reused?' · '+r.reused+' prior checks':''):r.open?'Lead':'No match'))).join('')
  const issues=DATA.sources.filter(r=>r.problems.length).map(r=>'<p>'+link(r.url,r.name)+' · '+esc(r.problems.join(', '))+'</p>').join('')
  const inactive=rows.filter(j=>j.group==='stale').map(j=>rv(link(j.url,j.firm+' · '+j.title),'Last seen '+when(j.seen,true))).join('')
- modal('Sources and screening','<p>GitHub checks the configured sources daily at 8 AM Eastern. Refresh loads the latest published results. For a new scan, '+link('https://github.com/evanacome/architecture-job-scanner/actions/workflows/scan.yml','open GitHub Actions')+' and select Run workflow while signed in as the owner.</p><p>Last run on '+when(DATA.date,true)+' at '+stamp+'. '+boards.length+' firm boards and '+singles.length+' targeted checks. Some large boards are queried by discipline. Board totals include unrelated jobs.</p>'+
+ modal('Sources and screening','<p>GitHub checks the configured sources daily at 8 AM Eastern. Refresh on the published site starts a full scan using the Windows helper on the configured PC. Allow local network access if prompted. Other devices can check the public feeds that support browser requests. The status bar identifies each type of scan.</p><p>Last full scan on '+when(DATA.date,true)+' at '+stamp+'. '+boards.length+' firm boards and '+singles.length+' targeted checks. Some large boards are queried by discipline. Board totals include unrelated jobs.</p>'+
  (issues||inactive?'<h3>Incomplete checks</h3>'+issues+inactive:'<p>All configured checks responded. A posting can change after a scan.</p>')+
  '<h3>Employer boards</h3><p>Each run checks live boards and recent full-time details. On Workday, unchanged openings older than 30 days and previously screened-out internships rotate through detail checks at least weekly when available. A reused detail check keeps its original date.</p>'+subset(boards)+'<h3>Individual postings and studio pages</h3>'+subset(singles)+
  '<h3>Screened out</h3><p>Selected exclusions after title and location filters. These do not count as leads.</p>'+closed.map(j=>'<div class="rv"><span>'+link(j.url,j.firm+' · '+j.city+' · '+j.title)+'<br>'+esc(j.exclusion)+' '+esc(j.pay.usd||'')+'</span></div>').join('')+
@@ -349,52 +369,14 @@ $('settings').onclick=()=>{
  '<h3>What counts as computational work?</h3><p><b>Computational roles</b> focus on building tools, scripting, parametric workflows, simulation or data analysis. <b>Computation + tools</b> also includes design roles mentioning Grasshopper, Dynamo or similar workflows. Rhino or Revit alone does not qualify.</p>'+
  '<h3>How to read the list</h3><p>The fit order considers timing, region, practice type and portfolio relevance. It is an editorial ranking. Computation specialists are included alongside large firms. A notice of visa help still requires confirmation for your circumstances.</p><p>Board checks filter by title, location and posted requirements. Dedicated studio pages cover specific roles. Check each employer page for changes before applying.</p>')
 }
-const publishUrl='https://evanacome.github.io/architecture-job-scanner/'
-let busy=false
-async function refresh(quiet=false){
- if(busy)return
- const btn=$('refresh')
- busy=true;btn.disabled=true;btn.setAttribute('aria-busy','true')
- if(!quiet)btn.textContent='Checking…'
- const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000)
- try{
-  const url=new URL('jobs.json',location.protocol==='file:'?publishUrl:location.href)
-  url.searchParams.set('v',Date.now())
-  const res=await fetch(url,{cache:'no-store',signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'})
-  if(!res.ok)throw Error('Fetch failed')
-  const next=await res.json()
-  if(next.schema!==2||!Array.isArray(next.jobs)||!Array.isArray(next.sources)||!Number.isFinite(Date.parse(next.timestamp))||!next.jobs.every(j=>typeof j.id==='string'&&/^https:\/\//i.test(j.url)&&j.pay&&Array.isArray(j.skills)))throw Error('Incompatible results')
-  const changed=Date.parse(next.timestamp)>Date.parse(DATA.timestamp)
-  if(changed){
-    if(location.protocol==='file:'){
-      const personal=new Map(rows.map(j=>[j.id,j.fit]))
-      for(const j of next.jobs)j.fit=personal.get(j.id)||j.fit
-    }
-    DATA=next
-  }
-  if(changed||!quiet||day!==easternDate()){updateData();render(false);if(!pick)document.body.classList.remove('showDetail')}
-  if(!quiet)toast(changed?'Loaded the latest scan.':'No newer scan. Last checked '+when(DATA.date,true)+' at '+stamp+'.')
- }catch(e){
-   if(!quiet)toast('Refresh failed. Showing the saved scan from '+when(DATA.date,true)+'.')
- }finally{
-  clearTimeout(timeout);btn.disabled=false;btn.removeAttribute('aria-busy');busy=false
-  btn.innerHTML=icon('refresh',15)+'Refresh'
- }
-}
-$('refresh').title='Load the latest published scan'
-$('refresh').onclick=()=>refresh(false)
-if(location.protocol!=='file:'){
- const auto=()=>{if(!document.hidden&&!document.activeElement?.matches('textarea,input,select')&&!$('modal').open)refresh(true)}
- setInterval(auto,15*60*1000)
- document.addEventListener('visibilitychange',auto)
-}
+/*__REFRESH__*/
 $('download').onclick=()=>{
  const lines=[['Group','Firm','Role','City','Region','Kind','Focus','Originally posted','Age in days','Evidence','Posted pay','USD annual minimum','Dates','Deadline','Visa','Language','Evidence to show','Requirements','Link','Last checked','Saved','Stage','Notes']]
  for(let j of filtered)lines.push([labels[j.group],j.firm,j.title,j.city,j.area,j.kind,j.track,j.posted,age(j)===Infinity?'':age(j),j.conversion||activity(j),j.pay.label,j.pay.base?Math.floor(j.pay.base):'',j.term,j.deadline,j.visa,j.lang,j.fit,j.check,j.url,j.seen,saved(j)?'Yes':'',db[j.id]?.status||'',db[j.id]?.note||''])
  const csv=lines.map(a=>a.map(v=>{const s=String(v??'');return '"'+(/^[\s]*[=+\-@]/.test(s)?"'":'')+s.replaceAll('"','""')+'"'}).join(',')).join('\r\n')
  const a=document.createElement('a');a.download='Architecture-'+tab+'-'+DATA.date+'.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
-render()
+reset()
 </script>
 </body>
 </html>
