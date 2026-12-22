@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "date": "2026-12-21",
-  "timestamp": "2026-12-21T16:30:02-05:00",
+  "date": "2026-12-22",
+  "timestamp": "2026-12-22T08:10:54-05:00",
   "jobs": [
     {
       "firm": "HKS",
@@ -38,14 +38,14 @@
       "id": "hksinc-2026-03800",
       "issue": "",
       "source": "HKS",
-      "seen": "2026-12-21",
+      "seen": "2026-12-22",
       "ref": "2026-03800",
       "applicationOpen": true,
       "listingToken": "e3f46bf079b9ca0b",
-      "boardSeen": "2026-12-21",
+      "boardSeen": "2026-12-22",
       "group": "full",
       "first": "2026-12-17",
-      "age": 5,
+      "age": 6,
       "change": "",
       "eventDay": "2026-12-17"
     },
@@ -82,11 +82,11 @@
       "id": "1691181e30fcf0d0",
       "issue": "",
       "source": "OneFourTwo",
-      "seen": "2026-12-21",
+      "seen": "2026-12-22",
       "edited": "2026-12-14",
       "group": "full",
       "first": "2026-12-17",
-      "age": 11,
+      "age": 12,
       "change": "",
       "eventDay": "2026-12-17"
     },
@@ -120,15 +120,15 @@
       "id": "hksinc-2026-03876",
       "issue": "base salary",
       "source": "HKS",
-      "seen": "2026-12-21",
+      "seen": "2026-12-22",
       "ref": "2026-03876",
       "applicationOpen": true,
       "listingToken": "2bd23a39dfe92220",
-      "boardSeen": "2026-12-21",
+      "boardSeen": "2026-12-22",
       "group": "verify",
       "first": "2026-12-21",
-      "age": 0,
-      "change": "New",
+      "age": 1,
+      "change": "",
       "eventDay": "2026-12-21"
     },
     {
@@ -160,11 +160,11 @@
       "id": "005deeabc56df19a",
       "issue": "sponsorship, working language, base salary",
       "source": "DLN Architects · Hong Kong · Architectural Assistant · Graduate / Year Out",
-      "seen": "2026-12-21",
+      "seen": "2026-12-22",
       "related": "https://hkia.net/en/careers",
       "group": "verify",
       "first": "2026-12-17",
-      "age": 23,
+      "age": 24,
       "change": "",
       "eventDay": ""
     },
@@ -195,13 +195,13 @@
       "id": "d9b701eb8f6e0250",
       "issue": "base salary and 3+ years of experience",
       "source": "Little · Charlotte · Experienced Architectural Designer · Retail",
-      "seen": "2026-12-21",
+      "seen": "2026-12-22",
       "review": true,
       "applicationOpen": true,
       "ref": "ARCHI001837",
       "group": "verify",
       "first": "2026-12-17",
-      "age": 11,
+      "age": 12,
       "change": "",
       "eventDay": "2026-12-17"
     },
@@ -238,16 +238,16 @@
       "id": "tt-R7716",
       "issue": "clearance eligibility and local pay",
       "source": "Thornton Tomasetti",
-      "seen": "2026-12-21",
+      "seen": "2026-12-22",
       "ref": "R7716",
       "applicationOpen": true,
       "listingToken": "63625524d19ea231",
-      "boardSeen": "2026-12-21",
+      "boardSeen": "2026-12-22",
       "review": true,
       "group": "verify",
       "first": "2026-12-17",
-      "age": 5,
-      "change": "Updated",
+      "age": 6,
+      "change": "",
       "eventDay": "2026-12-21"
     },
     {
@@ -287,15 +287,15 @@
       "id": "tt-R7712",
       "issue": "clearance eligibility and local pay",
       "source": "Thornton Tomasetti",
-      "seen": "2026-12-21",
+      "seen": "2026-12-22",
       "ref": "R7712",
       "applicationOpen": true,
       "listingToken": "37e3e81cf25ece53",
-      "boardSeen": "2026-12-21",
+      "boardSeen": "2026-12-22",
       "review": true,
       "group": "verify",
       "first": "2026-12-17",
-      "age": 5,
+      "age": 6,
       "change": "",
       "eventDay": ""
     },
@@ -339,10 +339,10 @@
       "ref": "JR202500005",
       "applicationOpen": true,
       "listingToken": "63895b3136d40dc9",
-      "boardSeen": "2026-12-21",
+      "boardSeen": "2026-12-22",
       "group": "full",
       "first": "2026-12-17",
-      "age": 271,
+      "age": 272,
       "change": "",
       "eventDay": ""
     },
@@ -381,13 +381,60 @@
       "id": "dd46d919af9baa2c",
       "issue": "",
       "source": "Fogarty Finger · New York · Junior Architectural Designer, Ground-Up",
-      "seen": "2026-12-21",
+      "seen": "2026-12-22",
       "related": "https://fogartyfinger.com/careers/",
       "group": "full",
       "first": "2026-12-17",
-      "age": 41,
+      "age": 42,
       "change": "",
       "eventDay": ""
+    },
+    {
+      "firm": "SOM",
+      "city": "Chicago",
+      "title": "Junior Designer - Architecture",
+      "url": "https://som.wd5.myworkdayjobs.com/External/job/Chicago/Junior-Designer---Architecture_R-4224",
+      "kind": "Full time",
+      "area": "United States",
+      "track": "Uses computation",
+      "skills": [
+        "Rhino",
+        "Revit",
+        "Parametric",
+        "Adobe",
+        "AutoCAD",
+        "Physical models"
+      ],
+      "pay": {
+        "lo": 55000.0,
+        "hi": 62000.0,
+        "label": "$55,000–$62,000/yr",
+        "unit": "year",
+        "currency": "USD",
+        "base": 55000.0
+      },
+      "term": "Confirm start after graduation",
+      "summer": false,
+      "visa": "US · confirm eligibility",
+      "lang": "US posting",
+      "deadline": "",
+      "posted": "2026-11-05",
+      "rank": 99,
+      "check": "A completed professional degree is required. Confirm the start date. SOM asks for a single 10–20 page PDF of work samples under 5 MB.",
+      "fit": "Use a transit design study to connect complex geometry to plan legibility, then a technical detail to show design development and Revit documentation.",
+      "id": "som-R-4224",
+      "issue": "",
+      "source": "SOM",
+      "seen": "2026-12-22",
+      "ref": "R-4224",
+      "applicationOpen": true,
+      "listingToken": "7f54361889867af3",
+      "boardSeen": "2026-12-22",
+      "group": "full",
+      "first": "2026-12-17",
+      "age": 47,
+      "change": "Updated",
+      "eventDay": "2026-12-22"
     },
     {
       "firm": "Beyer Blinder Belle",
@@ -420,10 +467,10 @@
       "id": "23c969cba1901992",
       "issue": "",
       "source": "Beyer Blinder Belle · Boston · Junior Architectural Designer",
-      "seen": "2026-12-21",
+      "seen": "2026-12-22",
       "group": "full",
       "first": "2026-12-17",
-      "age": 32,
+      "age": 33,
       "change": "",
       "eventDay": "2026-12-17"
     },
@@ -467,10 +514,10 @@
       "ref": "R-4225",
       "applicationOpen": true,
       "listingToken": "96ebe086cb04e477",
-      "boardSeen": "2026-12-21",
+      "boardSeen": "2026-12-22",
       "group": "full",
       "first": "2026-12-17",
-      "age": 45,
+      "age": 46,
       "change": "",
       "eventDay": ""
     },
@@ -514,11 +561,11 @@
       "ref": "R-4212",
       "applicationOpen": true,
       "listingToken": "14a2f3abaf38d452",
-      "boardSeen": "2026-12-21",
+      "boardSeen": "2026-12-22",
       "group": "full",
       "first": "2026-12-17",
-      "age": 48,
-      "change": "Updated",
+      "age": 49,
+      "change": "",
       "eventDay": "2026-12-21"
     },
     {
@@ -561,10 +608,10 @@
       "ref": "R-4189",
       "applicationOpen": true,
       "listingToken": "f81db63e8838e7e6",
-      "boardSeen": "2026-12-21",
+      "boardSeen": "2026-12-22",
       "group": "full",
       "first": "2026-12-17",
-      "age": 54,
+      "age": 55,
       "change": "",
       "eventDay": ""
     },
@@ -604,10 +651,10 @@
       "ref": "JR202600030",
       "applicationOpen": true,
       "listingToken": "e27b39e1d39e214c",
-      "boardSeen": "2026-12-21",
+      "boardSeen": "2026-12-22",
       "group": "full",
       "first": "2026-12-17",
-      "age": 84,
+      "age": 85,
       "change": "",
       "eventDay": ""
     },
@@ -646,11 +693,11 @@
       "id": "7e90b2eac9f18bd0",
       "issue": "",
       "source": "Woolpert",
-      "seen": "2026-12-21",
+      "seen": "2026-12-22",
       "edited": "2026-12-17",
       "group": "full",
       "first": "2026-12-17",
-      "age": 133,
+      "age": 134,
       "change": "",
       "eventDay": "2026-12-17"
     },
@@ -689,11 +736,11 @@
       "id": "5d723693e5aeda9c",
       "issue": "",
       "source": "Woolpert",
-      "seen": "2026-12-21",
+      "seen": "2026-12-22",
       "edited": "2026-12-17",
       "group": "full",
       "first": "2026-12-17",
-      "age": 133,
+      "age": 134,
       "change": "",
       "eventDay": "2026-12-17"
     },
@@ -725,13 +772,55 @@
       "id": "ba8613a457f4f10a",
       "issue": "sponsorship, working language, base salary, contract type",
       "source": "OOA · Seoul · Computational Designer",
-      "seen": "2026-12-21",
+      "seen": "2026-12-22",
       "fulltime": false,
       "group": "verify",
       "first": "2026-12-17",
       "age": null,
       "change": "",
       "eventDay": "2026-12-17"
+    },
+    {
+      "firm": "SOM",
+      "city": "Shanghai",
+      "title": "Junior Designer, Architecture",
+      "url": "https://som.wd5.myworkdayjobs.com/External/job/Shanghai/Junior-Designer--Architecture_R-4040",
+      "kind": "Full time",
+      "area": "China + Hong Kong",
+      "track": "Uses computation",
+      "skills": [
+        "Rhino",
+        "Revit",
+        "Parametric",
+        "Adobe",
+        "AutoCAD",
+        "Physical models"
+      ],
+      "pay": {
+        "label": "Pay undisclosed"
+      },
+      "term": "Confirm start after graduation",
+      "summer": false,
+      "visa": "Sponsorship unconfirmed",
+      "lang": "Confirm English is sufficient",
+      "deadline": "",
+      "posted": "2026-04-30",
+      "rank": 99,
+      "check": "A completed professional degree is required. Confirm the start date. SOM asks for a single 10–20 page PDF of work samples under 5 MB.",
+      "fit": "Use a transit design study to connect complex geometry to plan legibility, then a technical detail to show design development and Revit documentation.",
+      "id": "som-R-4040",
+      "issue": "sponsorship, working language, base salary",
+      "source": "SOM",
+      "seen": "2026-12-22",
+      "ref": "R-4040",
+      "applicationOpen": true,
+      "listingToken": "9407e7df00b0b010",
+      "boardSeen": "2026-12-22",
+      "group": "verify",
+      "first": "2026-12-17",
+      "age": 236,
+      "change": "Updated",
+      "eventDay": "2026-12-22"
     },
     {
       "firm": "METABRAIN.LAB",
@@ -762,7 +851,7 @@
       "id": "9e38977df68bafe3",
       "issue": "sponsorship, working language, base salary, contract type",
       "source": "METABRAIN.LAB · Japan · Computational Designer",
-      "seen": "2026-12-21",
+      "seen": "2026-12-22",
       "fulltime": false,
       "group": "verify",
       "first": "2026-12-17",
@@ -798,7 +887,7 @@
       "id": "23ac83ecab2b76ca",
       "issue": "sponsorship, base salary",
       "source": "Kengo Kuma & Associates · Tokyo / Beijing / Shanghai · Architect Staff",
-      "seen": "2026-12-21",
+      "seen": "2026-12-22",
       "also": [
         "China + Hong Kong"
       ],
@@ -832,7 +921,7 @@
       "id": "c29824569b389478",
       "issue": "sponsorship, working language, base salary, contract type",
       "source": "BIG",
-      "seen": "2026-12-21",
+      "seen": "2026-12-22",
       "fulltime": false,
       "group": "verify",
       "first": "2026-12-17",
@@ -881,11 +970,11 @@
       "ref": "R7496",
       "applicationOpen": true,
       "listingToken": "c50e5dad5c5fba50",
-      "boardSeen": "2026-12-21",
+      "boardSeen": "2026-12-22",
       "review": true,
       "group": "verify",
       "first": "2026-12-17",
-      "age": 56,
+      "age": 57,
       "change": "",
       "eventDay": ""
     },
@@ -920,16 +1009,16 @@
       "id": "tt-R7171",
       "issue": "clearance eligibility and local pay",
       "source": "Thornton Tomasetti",
-      "seen": "2026-12-21",
+      "seen": "2026-12-22",
       "ref": "R7171",
       "applicationOpen": true,
       "listingToken": "e6eb37cab7d3dd7e",
-      "boardSeen": "2026-12-21",
+      "boardSeen": "2026-12-22",
       "review": true,
       "group": "verify",
       "first": "2026-12-17",
-      "age": 110,
-      "change": "Updated",
+      "age": 111,
+      "change": "",
       "eventDay": "2026-12-21"
     },
     {
@@ -969,15 +1058,15 @@
       "id": "tt-R7497",
       "issue": "clearance eligibility and local pay",
       "source": "Thornton Tomasetti",
-      "seen": "2026-12-17",
+      "seen": "2026-12-22",
       "ref": "R7497",
       "applicationOpen": true,
       "listingToken": "1e89a0542e7053ef",
-      "boardSeen": "2026-12-21",
+      "boardSeen": "2026-12-22",
       "review": true,
       "group": "verify",
       "first": "2026-12-17",
-      "age": 56,
+      "age": 57,
       "change": "",
       "eventDay": ""
     },
@@ -1008,11 +1097,11 @@
       "id": "d12b89bdb0d69c64",
       "issue": "base salary",
       "source": "CannonDesign",
-      "seen": "2026-12-21",
+      "seen": "2026-12-22",
       "edited": "2026-11-09",
       "group": "verify",
       "first": "2026-12-17",
-      "age": 83,
+      "age": 84,
       "change": "",
       "eventDay": ""
     },
@@ -1043,48 +1132,13 @@
       "id": "d1f2edec522808ea",
       "issue": "base salary",
       "source": "CannonDesign",
-      "seen": "2026-12-21",
+      "seen": "2026-12-22",
       "edited": "2026-11-09",
       "group": "verify",
       "first": "2026-12-17",
-      "age": 146,
+      "age": 147,
       "change": "",
       "eventDay": ""
-    },
-    {
-      "firm": "DLR Group",
-      "city": "Dallas / Houston",
-      "title": "Architectural BIM Technician",
-      "url": "https://job-boards.greenhouse.io/dlrgroup/jobs/5422344008",
-      "kind": "Full time",
-      "area": "United States",
-      "track": "BIM",
-      "skills": [
-        "Revit",
-        "BIM"
-      ],
-      "pay": {
-        "label": "Pay undisclosed"
-      },
-      "term": "Confirm start after graduation",
-      "summer": false,
-      "visa": "US · confirm eligibility",
-      "lang": "US posting",
-      "deadline": "",
-      "posted": "2026-09-22",
-      "rank": 45,
-      "check": "Check the start date, required experience and application materials on the posting.",
-      "fit": "Pair a Revit sheet with a station plan. Explain what you documented and how you coordinated changes.",
-      "id": "561d51a59136b09d",
-      "issue": "base salary",
-      "source": "DLR Group",
-      "seen": "2026-12-21",
-      "edited": "2026-10-26",
-      "group": "verify",
-      "first": "2026-12-17",
-      "age": 90,
-      "change": "",
-      "eventDay": "2026-12-17"
     },
     {
       "firm": "DLR Group",
@@ -1113,11 +1167,11 @@
       "id": "08954635db2782b4",
       "issue": "base salary",
       "source": "DLR Group",
-      "seen": "2026-12-21",
+      "seen": "2026-12-22",
       "edited": "2026-10-12",
       "group": "verify",
       "first": "2026-12-17",
-      "age": 164,
+      "age": 165,
       "change": "",
       "eventDay": "2026-12-17"
     },
@@ -1148,11 +1202,11 @@
       "id": "44073cbf38875fe0",
       "issue": "base salary",
       "source": "DLR Group",
-      "seen": "2026-12-21",
+      "seen": "2026-12-22",
       "edited": "2026-10-12",
       "group": "verify",
       "first": "2026-12-17",
-      "age": 152,
+      "age": 153,
       "change": "",
       "eventDay": "2026-12-17"
     },
@@ -1190,105 +1244,14 @@
       "id": "c072cd82d8493ca5",
       "issue": "3+ years of experience",
       "source": "Woolpert",
-      "seen": "2026-12-21",
+      "seen": "2026-12-22",
       "edited": "2026-12-17",
       "review": true,
       "group": "verify",
       "first": "2026-12-17",
-      "age": 196,
+      "age": 197,
       "change": "",
       "eventDay": "2026-12-17"
-    },
-    {
-      "firm": "SOM",
-      "city": "Chicago",
-      "title": "Junior Designer - Architecture",
-      "url": "https://som.wd5.myworkdayjobs.com/External/job/Chicago/Junior-Designer---Architecture_R-4224",
-      "kind": "Full time",
-      "area": "United States",
-      "track": "Uses computation",
-      "skills": [
-        "Rhino",
-        "Revit",
-        "Parametric",
-        "Adobe",
-        "AutoCAD",
-        "Physical models"
-      ],
-      "pay": {
-        "lo": 55000.0,
-        "hi": 62000.0,
-        "label": "$55,000–$62,000/yr",
-        "unit": "year",
-        "currency": "USD",
-        "base": 55000.0
-      },
-      "term": "Confirm start after graduation",
-      "summer": false,
-      "visa": "US · confirm eligibility",
-      "lang": "US posting",
-      "deadline": "",
-      "posted": "2026-11-05",
-      "rank": 99,
-      "check": "A completed professional degree is required. Confirm the start date. SOM asks for a single 10–20 page PDF of work samples under 5 MB.",
-      "fit": "Use a transit design study to connect complex geometry to plan legibility, then a technical detail to show design development and Revit documentation.",
-      "id": "som-R-4224",
-      "issue": "",
-      "source": "SOM",
-      "seen": "2026-12-17",
-      "ref": "R-4224",
-      "applicationOpen": true,
-      "listingToken": "7f54361889867af3",
-      "boardSeen": "2026-12-19",
-      "group": "stale",
-      "first": "2026-12-17",
-      "age": 44,
-      "change": "",
-      "eventDay": "",
-      "stale": true
-    },
-    {
-      "firm": "SOM",
-      "city": "Shanghai",
-      "title": "Junior Designer, Architecture",
-      "url": "https://som.wd5.myworkdayjobs.com/External/job/Shanghai/Junior-Designer--Architecture_R-4040",
-      "kind": "Full time",
-      "area": "China + Hong Kong",
-      "track": "Uses computation",
-      "skills": [
-        "Rhino",
-        "Revit",
-        "Parametric",
-        "Adobe",
-        "AutoCAD",
-        "Physical models"
-      ],
-      "pay": {
-        "label": "Pay undisclosed"
-      },
-      "term": "Confirm start after graduation",
-      "summer": false,
-      "visa": "Sponsorship unconfirmed",
-      "lang": "Confirm English is sufficient",
-      "deadline": "",
-      "posted": "2026-04-30",
-      "rank": 99,
-      "check": "A completed professional degree is required. Confirm the start date. SOM asks for a single 10–20 page PDF of work samples under 5 MB.",
-      "fit": "Use a transit design study to connect complex geometry to plan legibility, then a technical detail to show design development and Revit documentation.",
-      "id": "som-R-4040",
-      "issue": "sponsorship, working language, base salary",
-      "source": "SOM",
-      "seen": "2026-12-18",
-      "ref": "R-4040",
-      "applicationOpen": true,
-      "listingToken": "9407e7df00b0b010",
-      "boardSeen": "2026-12-21",
-      "group": "stale",
-      "first": "2026-12-17",
-      "age": 235,
-      "change": "",
-      "eventDay": "2026-12-18",
-      "stale": true
     },
     {
       "firm": "AECOM",
@@ -1321,11 +1284,11 @@
       "id": "517c21a33cea4784",
       "issue": "sponsorship, working language, base salary",
       "source": "AECOM · East Asia + Charlotte",
-      "seen": "2026-12-21",
+      "seen": "2026-12-22",
       "exclusion": "Requires a professional language beyond English",
       "group": "excluded",
       "first": "2026-12-17",
-      "age": 25,
+      "age": 26,
       "change": "",
       "eventDay": ""
     },
@@ -1360,11 +1323,11 @@
       "id": "b1603e580e26adc1",
       "issue": "sponsorship, working language, base salary",
       "source": "AECOM · East Asia + Charlotte",
-      "seen": "2026-12-21",
+      "seen": "2026-12-22",
       "exclusion": "Requires a professional language beyond English",
       "group": "excluded",
       "first": "2026-12-17",
-      "age": 25,
+      "age": 26,
       "change": "",
       "eventDay": ""
     },
@@ -1397,7 +1360,7 @@
       "id": "9479f120308bf9d4",
       "issue": "sponsorship, working language, base salary",
       "source": "Aedas",
-      "seen": "2026-12-21",
+      "seen": "2026-12-22",
       "exclusion": "Requires a professional language beyond English",
       "group": "excluded",
       "first": "2026-12-17",
@@ -1434,7 +1397,7 @@
       "id": "4230279450713eec",
       "issue": "sponsorship, working language, base salary",
       "source": "Aedas",
-      "seen": "2026-12-21",
+      "seen": "2026-12-22",
       "exclusion": "Requires a professional language beyond English",
       "group": "excluded",
       "first": "2026-12-17",
@@ -1472,7 +1435,7 @@
       "id": "1ef47c5855100b16",
       "issue": "sponsorship, working language, base salary",
       "source": "Aedas",
-      "seen": "2026-12-21",
+      "seen": "2026-12-22",
       "exclusion": "Requires a professional language beyond English",
       "group": "excluded",
       "first": "2026-12-17",
@@ -1511,7 +1474,7 @@
       "id": "c2818ebd00977c6f",
       "issue": "sponsorship, working language, base salary",
       "source": "Aedas",
-      "seen": "2026-12-21",
+      "seen": "2026-12-22",
       "exclusion": "Requires a professional language beyond English",
       "group": "excluded",
       "first": "2026-12-17",
@@ -1552,13 +1515,13 @@
       "id": "17bd7e793188a959",
       "issue": "3+ years of experience",
       "source": "CannonDesign",
-      "seen": "2026-12-21",
+      "seen": "2026-12-22",
       "edited": "2026-12-02",
       "review": true,
       "exclusion": "At least four years of experience requested",
       "group": "excluded",
       "first": "2026-12-17",
-      "age": 20,
+      "age": 21,
       "change": "",
       "eventDay": "2026-12-17"
     },
@@ -1595,13 +1558,13 @@
       "id": "1c9811f0f3b0e7c0",
       "issue": "3+ years of experience",
       "source": "CannonDesign",
-      "seen": "2026-12-21",
+      "seen": "2026-12-22",
       "edited": "2026-12-04",
       "review": true,
       "exclusion": "At least four years of experience requested",
       "group": "excluded",
       "first": "2026-12-17",
-      "age": 17,
+      "age": 18,
       "change": "",
       "eventDay": "2026-12-17"
     },
@@ -1642,11 +1605,11 @@
       "ref": "JR202600029",
       "applicationOpen": true,
       "listingToken": "97d95c04583df35d",
-      "boardSeen": "2026-12-21",
+      "boardSeen": "2026-12-22",
       "exclusion": "At least four years of experience requested",
       "group": "excluded",
       "first": "2026-12-17",
-      "age": 48,
+      "age": 49,
       "change": "",
       "eventDay": ""
     },
@@ -1686,15 +1649,15 @@
       "id": "kpf-JR202500006",
       "issue": "",
       "source": "KPF",
-      "seen": "2026-12-17",
+      "seen": "2026-12-22",
       "ref": "JR202500006",
       "applicationOpen": true,
       "listingToken": "b6deed1a0eccd9c5",
-      "boardSeen": "2026-12-21",
+      "boardSeen": "2026-12-22",
       "exclusion": "Experienced designer track. Prioritize the separate 0–2 year posting.",
       "group": "excluded",
       "first": "2026-12-17",
-      "age": 271,
+      "age": 272,
       "change": "",
       "eventDay": ""
     },
@@ -1729,11 +1692,11 @@
       "id": "a6b287e9d42102aa",
       "issue": "sponsorship, working language, base salary",
       "source": "UNStudio",
-      "seen": "2026-12-21",
+      "seen": "2026-12-22",
       "exclusion": "Three to five years at a leading international office requested",
       "group": "excluded",
       "first": "2026-12-17",
-      "age": 630,
+      "age": 631,
       "change": "",
       "eventDay": ""
     },
@@ -1768,11 +1731,11 @@
       "id": "1df52cd6dc007dbb",
       "issue": "sponsorship, working language, base salary",
       "source": "UNStudio",
-      "seen": "2026-12-21",
+      "seen": "2026-12-22",
       "exclusion": "Korean required",
       "group": "excluded",
       "first": "2026-12-17",
-      "age": 160,
+      "age": 161,
       "change": "",
       "eventDay": ""
     },
@@ -1806,11 +1769,11 @@
       "id": "79048e5239c293b8",
       "issue": "sponsorship, working language, base salary",
       "source": "UNStudio",
-      "seen": "2026-12-21",
+      "seen": "2026-12-22",
       "exclusion": "At least four years of experience requested",
       "group": "excluded",
       "first": "2026-12-17",
-      "age": 129,
+      "age": 130,
       "change": "",
       "eventDay": ""
     },
@@ -1847,12 +1810,12 @@
       "id": "1cc581064f29a8e3",
       "issue": "sponsorship, working language, base salary",
       "source": "Nikken Sekkei · Japan · Digital Design · 2028 graduate intake",
-      "seen": "2026-12-21",
+      "seen": "2026-12-22",
       "exclusion": "Master’s base is ¥355,000 a month before bonuses, below the $50,000 floor.",
       "group": "excluded",
       "first": "2026-12-17",
       "age": null,
-      "change": "Updated",
+      "change": "",
       "eventDay": "2026-12-21"
     },
     {
@@ -1886,7 +1849,7 @@
       "id": "ac9787496b9b7c2d",
       "issue": "sponsorship, working language, base salary",
       "source": "AMDlab · Japan · Computational Designer · new graduate",
-      "seen": "2026-12-21",
+      "seen": "2026-12-22",
       "exclusion": "The starting package includes bonuses and does not establish a $50,000 base.",
       "group": "excluded",
       "first": "2026-12-17",
@@ -1898,39 +1861,39 @@
   "original": {
     "005deeabc56df19a": {
       "posted": "2026-11-28",
-      "seen": "2026-12-21"
+      "seen": "2026-12-22"
     },
     "08954635db2782b4": {
       "posted": "2026-07-10",
-      "seen": "2026-12-21"
+      "seen": "2026-12-22"
     },
     "1691181e30fcf0d0": {
       "posted": "2026-12-10",
-      "seen": "2026-12-21"
+      "seen": "2026-12-22"
     },
     "17bd7e793188a959": {
       "posted": "2026-12-01",
-      "seen": "2026-12-21"
+      "seen": "2026-12-22"
     },
     "1c9811f0f3b0e7c0": {
       "posted": "2026-12-04",
-      "seen": "2026-12-21"
+      "seen": "2026-12-22"
     },
     "1df52cd6dc007dbb": {
       "posted": "2026-07-14",
-      "seen": "2026-12-21"
+      "seen": "2026-12-22"
     },
     "23c969cba1901992": {
       "posted": "2026-11-19",
-      "seen": "2026-12-21"
+      "seen": "2026-12-22"
     },
     "44073cbf38875fe0": {
       "posted": "2026-07-22",
-      "seen": "2026-12-21"
+      "seen": "2026-12-22"
     },
     "517c21a33cea4784": {
       "posted": "2026-11-26",
-      "seen": "2026-12-21"
+      "seen": "2026-12-22"
     },
     "561d51a59136b09d": {
       "posted": "2026-09-22",
@@ -1938,47 +1901,47 @@
     },
     "5d723693e5aeda9c": {
       "posted": "2026-08-10",
-      "seen": "2026-12-21"
+      "seen": "2026-12-22"
     },
     "79048e5239c293b8": {
       "posted": "2026-08-14",
-      "seen": "2026-12-21"
+      "seen": "2026-12-22"
     },
     "7e90b2eac9f18bd0": {
       "posted": "2026-08-10",
-      "seen": "2026-12-21"
+      "seen": "2026-12-22"
     },
     "a6b287e9d42102aa": {
       "posted": "2025-03-31",
-      "seen": "2026-12-21"
+      "seen": "2026-12-22"
     },
     "b1603e580e26adc1": {
       "posted": "2026-11-26",
-      "seen": "2026-12-21"
+      "seen": "2026-12-22"
     },
     "c072cd82d8493ca5": {
       "posted": "2026-06-08",
-      "seen": "2026-12-21"
+      "seen": "2026-12-22"
     },
     "d12b89bdb0d69c64": {
       "posted": "2026-09-29",
-      "seen": "2026-12-21"
+      "seen": "2026-12-22"
     },
     "d1f2edec522808ea": {
       "posted": "2026-07-28",
-      "seen": "2026-12-21"
+      "seen": "2026-12-22"
     },
     "d9b701eb8f6e0250": {
       "posted": "2026-12-10",
-      "seen": "2026-12-21"
+      "seen": "2026-12-22"
     },
     "dd46d919af9baa2c": {
       "posted": "2026-11-10",
-      "seen": "2026-12-21"
+      "seen": "2026-12-22"
     },
     "hksinc-2026-03800": {
       "posted": "2026-12-16",
-      "seen": "2026-12-21"
+      "seen": "2026-12-22"
     },
     "hksinc-2026-03864": {
       "posted": "2026-12-15",
@@ -1986,63 +1949,63 @@
     },
     "hksinc-2026-03876": {
       "posted": "2026-12-21",
-      "seen": "2026-12-21"
+      "seen": "2026-12-22"
     },
     "kpf-JR202500005": {
       "posted": "2026-03-25",
-      "seen": "2026-12-21"
+      "seen": "2026-12-22"
     },
     "kpf-JR202500006": {
       "posted": "2026-03-25",
-      "seen": "2026-12-21"
+      "seen": "2026-12-22"
     },
     "kpf-JR202600029": {
       "posted": "2026-11-03",
-      "seen": "2026-12-21"
+      "seen": "2026-12-22"
     },
     "kpf-JR202600030": {
       "posted": "2026-09-28",
-      "seen": "2026-12-21"
+      "seen": "2026-12-22"
     },
     "som-R-4040": {
       "posted": "2026-04-30",
-      "seen": "2026-12-18"
+      "seen": "2026-12-22"
     },
     "som-R-4189": {
       "posted": "2026-10-28",
-      "seen": "2026-12-21"
+      "seen": "2026-12-22"
     },
     "som-R-4212": {
       "posted": "2026-11-03",
-      "seen": "2026-12-21"
+      "seen": "2026-12-22"
     },
     "som-R-4224": {
       "posted": "2026-11-05",
-      "seen": "2026-12-17"
+      "seen": "2026-12-22"
     },
     "som-R-4225": {
       "posted": "2026-11-06",
-      "seen": "2026-12-21"
+      "seen": "2026-12-22"
     },
     "tt-R7171": {
       "posted": "2026-09-02",
-      "seen": "2026-12-21"
+      "seen": "2026-12-22"
     },
     "tt-R7496": {
       "posted": "2026-10-26",
-      "seen": "2026-12-21"
+      "seen": "2026-12-22"
     },
     "tt-R7497": {
       "posted": "2026-10-26",
-      "seen": "2026-12-21"
+      "seen": "2026-12-22"
     },
     "tt-R7712": {
       "posted": "2026-12-16",
-      "seen": "2026-12-21"
+      "seen": "2026-12-22"
     },
     "tt-R7716": {
       "posted": "2026-12-16",
-      "seen": "2026-12-21"
+      "seen": "2026-12-22"
     }
   },
   "sources": [
@@ -2068,7 +2031,7 @@
       "name": "BIG",
       "url": "https://big.dk/careers",
       "type": "Board",
-      "count": 21,
+      "count": 22,
       "problems": [],
       "key": "BIG",
       "open": 1
@@ -2077,7 +2040,7 @@
       "name": "CannonDesign",
       "url": "https://job-boards.greenhouse.io/cannondesign",
       "type": "Board",
-      "count": 119,
+      "count": 118,
       "problems": [],
       "key": "CannonDesign",
       "open": 2
@@ -2086,16 +2049,16 @@
       "name": "DLR Group",
       "url": "https://job-boards.greenhouse.io/dlrgroup",
       "type": "Board",
-      "count": 126,
+      "count": 108,
       "problems": [],
       "key": "DLR Group",
-      "open": 3
+      "open": 2
     },
     {
       "name": "HKS",
       "url": "https://hksinc.wd501.myworkdayjobs.com/HKSCareers",
       "type": "Board",
-      "count": 92,
+      "count": 93,
       "problems": [],
       "screened": {},
       "reused": 0,
@@ -2106,7 +2069,7 @@
       "name": "Hassell",
       "url": "https://www.hassellstudio.com/join",
       "type": "Board",
-      "count": 24,
+      "count": 23,
       "problems": [],
       "key": "Hassell",
       "open": 0
@@ -2116,15 +2079,14 @@
       "url": "https://kpf.wd5.myworkdayjobs.com/KPF_Careers",
       "type": "Board",
       "count": 18,
-      "problems": [
-        "JR202600112 HTTP Error 429: Too Many Requests"
-      ],
+      "problems": [],
       "screened": {
         "9af428414590700e": "2026-12-19",
         "d12ee06a1c00509b": "2026-12-21",
-        "28202a6290dd339b": "2026-12-17"
+        "28202a6290dd339b": "2026-12-22",
+        "377c88489da708b4": "2026-12-22"
       },
-      "reused": 7,
+      "reused": 5,
       "key": "KPF",
       "open": 2
     },
@@ -2150,15 +2112,11 @@
       "name": "SOM",
       "url": "https://som.wd5.myworkdayjobs.com/External",
       "type": "Board",
-      "count": 60,
-      "problems": [
-        "Page 4 HTTP Error 429: Too Many Requests",
-        "60 of 99 returned",
-        "R-4224 HTTP Error 429: Too Many Requests"
-      ],
+      "count": 99,
+      "problems": [],
       "screened": {
         "aaa1a0773aab657e": "2026-12-17",
-        "a3f1f1deb95f9dc6": "2026-12-17",
+        "a3f1f1deb95f9dc6": "2026-12-22",
         "99a473b34911affa": "2026-12-21",
         "36f26f0e2be6d4e4": "2026-12-17",
         "a05f3a8f700467ff": "2026-12-18",
@@ -2171,19 +2129,16 @@
         "c3021ef932bbfdd3": "2026-12-19",
         "1c4d332dfd125cd1": "2026-12-18"
       },
-      "reused": 16,
+      "reused": 15,
       "key": "SOM",
-      "open": 3
+      "open": 5
     },
     {
       "name": "STV",
       "url": "https://stvinc.wd5.myworkdayjobs.com/stv",
       "type": "Board",
-      "count": 40,
-      "problems": [
-        "Page 3 HTTP Error 429: Too Many Requests",
-        "40 of 151 returned"
-      ],
+      "count": 151,
+      "problems": [],
       "screened": {
         "be4a5825373c10e0": "2026-12-19",
         "c97a53f0beb55cb6": "2026-12-20"
@@ -2199,7 +2154,7 @@
       "count": 157,
       "problems": [],
       "screened": {},
-      "reused": 2,
+      "reused": 1,
       "key": "Thornton Tomasetti",
       "open": 5
     },
@@ -2304,9 +2259,8 @@
     }
   ],
   "counts": {
-    "full": 11,
+    "full": 12,
     "verify": 18,
-    "stale": 2,
     "excluded": 15
   },
   "fx": {
@@ -2325,14 +2279,14 @@
   "target": 60000,
   "gone": [
     {
-      "id": "hksinc-2026-03864",
-      "title": "Design Professional I - Architecture, Health",
-      "city": "Washington D.C.",
-      "firm": "HKS",
-      "url": "https://hksinc.wd501.myworkdayjobs.com/HKSCareers/job/Washington-DC/Design-Professional-I---Architecture--Health_2026-03864"
+      "id": "561d51a59136b09d",
+      "title": "Architectural BIM Technician",
+      "city": "Dallas / Houston",
+      "firm": "DLR Group",
+      "url": "https://job-boards.greenhouse.io/dlrgroup/jobs/5422344008"
     }
   ],
-  "total": 929,
+  "total": 1061,
   "offline": false,
-  "runId": "50903603357"
+  "runId": "51065885506"
 }
