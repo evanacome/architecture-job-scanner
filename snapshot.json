@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "date": "2026-12-22",
-  "timestamp": "2026-12-22T08:10:54-05:00",
+  "timestamp": "2026-12-22T14:50:11-05:00",
   "jobs": [
     {
       "firm": "HKS",
@@ -249,55 +249,6 @@
       "age": 6,
       "change": "",
       "eventDay": "2026-12-21"
-    },
-    {
-      "firm": "Thornton Tomasetti",
-      "city": "Washington DC",
-      "title": "Architectural Designer",
-      "url": "https://tt.wd503.myworkdayjobs.com/ThorntonTomasetti/job/Washington-DC-USA/Architectural-Designer_R7712",
-      "kind": "Full time",
-      "area": "United States",
-      "track": "Uses computation",
-      "skills": [
-        "Grasshopper",
-        "Rhino",
-        "Revit",
-        "GIS",
-        "Adobe",
-        "AutoCAD",
-        "Simulation"
-      ],
-      "pay": {
-        "lo": 78000.0,
-        "hi": 92000.0,
-        "label": "$78,000–$92,000/yr",
-        "unit": "year",
-        "currency": "USD",
-        "base": 78000.0
-      },
-      "term": "Confirm start after graduation",
-      "summer": false,
-      "visa": "US · confirm eligibility",
-      "lang": "US posting",
-      "deadline": "",
-      "posted": "2026-12-16",
-      "rank": 54,
-      "check": "Ability to obtain a US security clearance is required. Confirm eligibility and interest in protective design. Timing is unspecified.",
-      "fit": "This is a security design role. Use a transit design study to explain how public circulation, visibility and access interact at thresholds.",
-      "id": "tt-R7712",
-      "issue": "clearance eligibility and local pay",
-      "source": "Thornton Tomasetti",
-      "seen": "2026-12-22",
-      "ref": "R7712",
-      "applicationOpen": true,
-      "listingToken": "37e3e81cf25ece53",
-      "boardSeen": "2026-12-22",
-      "review": true,
-      "group": "verify",
-      "first": "2026-12-17",
-      "age": 6,
-      "change": "",
-      "eventDay": ""
     },
     {
       "firm": "KPF",
@@ -1254,6 +1205,56 @@
       "eventDay": "2026-12-17"
     },
     {
+      "firm": "Thornton Tomasetti",
+      "city": "Washington DC",
+      "title": "Architectural Designer",
+      "url": "https://tt.wd503.myworkdayjobs.com/ThorntonTomasetti/job/Washington-DC-USA/Architectural-Designer_R7712",
+      "kind": "Full time",
+      "area": "United States",
+      "track": "Uses computation",
+      "skills": [
+        "Grasshopper",
+        "Rhino",
+        "Revit",
+        "GIS",
+        "Adobe",
+        "AutoCAD",
+        "Simulation"
+      ],
+      "pay": {
+        "lo": 78000.0,
+        "hi": 92000.0,
+        "label": "$78,000–$92,000/yr",
+        "unit": "year",
+        "currency": "USD",
+        "base": 78000.0
+      },
+      "term": "Confirm start after graduation",
+      "summer": false,
+      "visa": "US · confirm eligibility",
+      "lang": "US posting",
+      "deadline": "",
+      "posted": "2026-12-16",
+      "rank": 54,
+      "check": "Ability to obtain a US security clearance is required. Confirm eligibility and interest in protective design. Timing is unspecified.",
+      "fit": "This is a security design role. Use a transit design study to explain how public circulation, visibility and access interact at thresholds.",
+      "id": "tt-R7712",
+      "issue": "clearance eligibility and local pay",
+      "source": "Thornton Tomasetti",
+      "seen": "2026-12-22",
+      "ref": "R7712",
+      "applicationOpen": true,
+      "listingToken": "37e3e81cf25ece53",
+      "boardSeen": "2026-12-22",
+      "review": true,
+      "group": "stale",
+      "first": "2026-12-17",
+      "age": 6,
+      "change": "",
+      "eventDay": "",
+      "stale": true
+    },
+    {
       "firm": "AECOM",
       "city": "Shanghai",
       "title": "Architect",
@@ -1795,8 +1796,8 @@
         "lo": 355000,
         "hi": 355000,
         "paid": true,
-        "base": 26358.123994555128,
-        "usd": "≈ $26,358/yr at 2026-12-21 rates"
+        "base": 26348.34240475012,
+        "usd": "≈ $26,348/yr at 2026-12-22 rates"
       },
       "term": "March 2028 degree cutoff",
       "summer": false,
@@ -1815,8 +1816,8 @@
       "group": "excluded",
       "first": "2026-12-17",
       "age": null,
-      "change": "",
-      "eventDay": "2026-12-21"
+      "change": "Updated",
+      "eventDay": "2026-12-22"
     },
     {
       "firm": "AMDlab",
@@ -2040,7 +2041,7 @@
       "name": "CannonDesign",
       "url": "https://job-boards.greenhouse.io/cannondesign",
       "type": "Board",
-      "count": 118,
+      "count": 119,
       "problems": [],
       "key": "CannonDesign",
       "open": 2
@@ -2049,7 +2050,7 @@
       "name": "DLR Group",
       "url": "https://job-boards.greenhouse.io/dlrgroup",
       "type": "Board",
-      "count": 108,
+      "count": 99,
       "problems": [],
       "key": "DLR Group",
       "open": 2
@@ -2086,7 +2087,7 @@
         "28202a6290dd339b": "2026-12-22",
         "377c88489da708b4": "2026-12-22"
       },
-      "reused": 5,
+      "reused": 8,
       "key": "KPF",
       "open": 2
     },
@@ -2094,7 +2095,7 @@
       "name": "LS3P",
       "url": "https://job-boards.greenhouse.io/ls3p",
       "type": "Board",
-      "count": 61,
+      "count": 60,
       "problems": [],
       "key": "LS3P",
       "open": 0
@@ -2112,7 +2113,7 @@
       "name": "SOM",
       "url": "https://som.wd5.myworkdayjobs.com/External",
       "type": "Board",
-      "count": 99,
+      "count": 100,
       "problems": [],
       "screened": {
         "aaa1a0773aab657e": "2026-12-17",
@@ -2129,7 +2130,7 @@
         "c3021ef932bbfdd3": "2026-12-19",
         "1c4d332dfd125cd1": "2026-12-18"
       },
-      "reused": 15,
+      "reused": 18,
       "key": "SOM",
       "open": 5
     },
@@ -2137,7 +2138,7 @@
       "name": "STV",
       "url": "https://stvinc.wd5.myworkdayjobs.com/stv",
       "type": "Board",
-      "count": 151,
+      "count": 150,
       "problems": [],
       "screened": {
         "be4a5825373c10e0": "2026-12-19",
@@ -2152,11 +2153,13 @@
       "url": "https://tt.wd503.myworkdayjobs.com/ThorntonTomasetti",
       "type": "Board",
       "count": 157,
-      "problems": [],
+      "problems": [
+        "R7712 HTTP Error 429: Too Many Requests"
+      ],
       "screened": {},
-      "reused": 1,
+      "reused": 2,
       "key": "Thornton Tomasetti",
-      "open": 5
+      "open": 4
     },
     {
       "name": "UNStudio",
@@ -2171,7 +2174,7 @@
       "name": "Woolpert",
       "url": "https://job-boards.greenhouse.io/woolpert",
       "type": "Board",
-      "count": 90,
+      "count": 88,
       "problems": [],
       "key": "Woolpert",
       "open": 3
@@ -2260,18 +2263,19 @@
   ],
   "counts": {
     "full": 12,
-    "verify": 18,
+    "verify": 17,
+    "stale": 1,
     "excluded": 15
   },
   "fx": {
     "amount": 1.0,
     "base": "USD",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "rates": {
-      "CNY": 6.7042,
-      "HKD": 7.8304,
-      "JPY": 161.62,
-      "KRW": 1333.26
+      "CNY": 6.7065,
+      "HKD": 7.8343,
+      "JPY": 161.68,
+      "KRW": 1338.88
     }
   },
   "fxUrl": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=JPY,KRW,CNY,HKD",
@@ -2286,7 +2290,7 @@
       "url": "https://job-boards.greenhouse.io/dlrgroup/jobs/5422344008"
     }
   ],
-  "total": 1061,
+  "total": 1050,
   "offline": false,
-  "runId": "51065885506"
+  "runId": "51153769188"
 }
