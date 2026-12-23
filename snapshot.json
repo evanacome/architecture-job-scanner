@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "date": "2026-12-23",
-  "timestamp": "2026-12-23T08:10:25-05:00",
+  "timestamp": "2026-12-23T14:29:26-05:00",
   "jobs": [
     {
       "firm": "HKS",
@@ -331,6 +331,53 @@
       "first": "2026-12-23",
       "age": 0,
       "change": "New",
+      "eventDay": "2026-12-23"
+    },
+    {
+      "firm": "KPF",
+      "city": "New York",
+      "title": "Designer (0 – 2 years)",
+      "url": "https://kpf.wd5.myworkdayjobs.com/KPF_Careers/job/New-York/Designer--0---2-years-_JR202500005",
+      "kind": "Full time",
+      "area": "United States",
+      "track": "Uses computation",
+      "skills": [
+        "Grasshopper",
+        "Rhino",
+        "Revit",
+        "D5",
+        "Adobe",
+        "AutoCAD"
+      ],
+      "pay": {
+        "lo": 72000.0,
+        "hi": 80000.0,
+        "label": "$72,000–$80,000/yr",
+        "unit": "year",
+        "currency": "USD",
+        "base": 72000.0
+      },
+      "term": "Confirm start after graduation",
+      "summer": false,
+      "visa": "US · confirm eligibility",
+      "lang": "US posting",
+      "deadline": "",
+      "posted": "2026-03-25",
+      "rank": 110,
+      "check": "Bachelor’s or master’s degree in architecture and 0–2 years of design experience. Five days a week in the New York office. Ask when the team needs a start.",
+      "fit": "Pair your Revit documentation experience with a project walkthrough and a transit design study. Show a move from a Rhino or Grasshopper model to a presentation drawing, with your own role credited.",
+      "id": "kpf-JR202500005",
+      "issue": "",
+      "source": "KPF",
+      "seen": "2026-12-23",
+      "ref": "JR202500005",
+      "applicationOpen": true,
+      "listingToken": "63895b3136d40dc9",
+      "boardSeen": "2026-12-23",
+      "group": "full",
+      "first": "2026-12-17",
+      "age": 273,
+      "change": "Updated",
       "eventDay": "2026-12-23"
     },
     {
@@ -768,48 +815,6 @@
       "eventDay": "2026-12-17"
     },
     {
-      "firm": "SOM",
-      "city": "Shanghai",
-      "title": "Junior Designer, Architecture",
-      "url": "https://som.wd5.myworkdayjobs.com/External/job/Shanghai/Junior-Designer--Architecture_R-4040",
-      "kind": "Full time",
-      "area": "China + Hong Kong",
-      "track": "Uses computation",
-      "skills": [
-        "Rhino",
-        "Revit",
-        "Parametric",
-        "Adobe",
-        "AutoCAD",
-        "Physical models"
-      ],
-      "pay": {
-        "label": "Pay undisclosed"
-      },
-      "term": "Confirm start after graduation",
-      "summer": false,
-      "visa": "Sponsorship unconfirmed",
-      "lang": "Confirm English is sufficient",
-      "deadline": "",
-      "posted": "2026-04-30",
-      "rank": 99,
-      "check": "A completed professional degree is required. Confirm the start date. SOM asks for a single 10–20 page PDF of work samples under 5 MB.",
-      "fit": "Use a transit design study to connect complex geometry to plan legibility, then a technical detail to show design development and Revit documentation.",
-      "id": "som-R-4040",
-      "issue": "sponsorship, working language, base salary",
-      "source": "SOM",
-      "seen": "2026-12-22",
-      "ref": "R-4040",
-      "applicationOpen": true,
-      "listingToken": "9407e7df00b0b010",
-      "boardSeen": "2026-12-23",
-      "group": "verify",
-      "first": "2026-12-17",
-      "age": 237,
-      "change": "",
-      "eventDay": "2026-12-22"
-    },
-    {
       "firm": "METABRAIN.LAB",
       "city": "Japan",
       "title": "Computational Designer",
@@ -967,49 +972,6 @@
     },
     {
       "firm": "Thornton Tomasetti",
-      "city": "Los Angeles",
-      "title": "BIM Modeler",
-      "url": "https://tt.wd503.myworkdayjobs.com/ThorntonTomasetti/job/Los-Angeles-CA-USA/BIM-Modeler_R7171-1",
-      "kind": "Full time",
-      "area": "United States",
-      "track": "Uses computation",
-      "skills": [
-        "Grasshopper",
-        "Rhino",
-        "Revit",
-        "BIM",
-        "Parametric",
-        "AutoCAD"
-      ],
-      "pay": {
-        "label": "Pay undisclosed"
-      },
-      "term": "Confirm start after graduation",
-      "summer": false,
-      "visa": "US · confirm eligibility",
-      "lang": "US posting",
-      "deadline": "",
-      "posted": "2026-09-02",
-      "rank": 54,
-      "check": "Ability to obtain a US security clearance is required. Confirm eligibility and interest in protective design. Timing is unspecified.",
-      "fit": "This is a security design role. Use a transit design study to explain how public circulation, visibility and access interact at thresholds.",
-      "id": "tt-R7171",
-      "issue": "clearance eligibility and local pay",
-      "source": "Thornton Tomasetti",
-      "seen": "2026-12-23",
-      "ref": "R7171",
-      "applicationOpen": true,
-      "listingToken": "e6eb37cab7d3dd7e",
-      "boardSeen": "2026-12-23",
-      "review": true,
-      "group": "verify",
-      "first": "2026-12-17",
-      "age": 112,
-      "change": "",
-      "eventDay": "2026-12-21"
-    },
-    {
-      "firm": "Thornton Tomasetti",
       "city": "San Diego",
       "title": "Architectural Designer",
       "url": "https://tt.wd503.myworkdayjobs.com/ThorntonTomasetti/job/San-Diego-CA-USA/Architectural-Designer_R7497",
@@ -1128,53 +1090,53 @@
       "eventDay": ""
     },
     {
-      "firm": "Woolpert",
-      "city": "Charlotte",
-      "title": "Architectural Designer",
-      "url": "https://job-boards.greenhouse.io/woolpert/jobs/4265140009",
+      "firm": "SOM",
+      "city": "Shanghai",
+      "title": "Junior Designer, Architecture",
+      "url": "https://som.wd5.myworkdayjobs.com/External/job/Shanghai/Junior-Designer--Architecture_R-4040",
       "kind": "Full time",
-      "area": "United States",
-      "track": "Architecture",
+      "area": "China + Hong Kong",
+      "track": "Uses computation",
       "skills": [
+        "Rhino",
         "Revit",
-        "GIS",
+        "Parametric",
         "Adobe",
-        "AutoCAD"
+        "AutoCAD",
+        "Physical models"
       ],
       "pay": {
-        "lo": 75400.0,
-        "hi": 94300.0,
-        "label": "$75,400–$94,300/yr",
-        "unit": "year",
-        "currency": "USD",
-        "base": 75400.0
+        "label": "Pay undisclosed"
       },
       "term": "Confirm start after graduation",
       "summer": false,
-      "visa": "US · confirm eligibility",
-      "lang": "US posting",
+      "visa": "Sponsorship unconfirmed",
+      "lang": "Confirm English is sufficient",
       "deadline": "",
-      "posted": "2026-06-08",
-      "rank": 45,
-      "check": "Requires at least three years of related experience and an architecture degree. Licensure is preferred. Check whether the team is still interviewing.",
-      "fit": "Pair a Revit sheet with a station plan. Explain what you documented and how you coordinated changes.",
-      "id": "c072cd82d8493ca5",
-      "issue": "3+ years of experience",
-      "source": "Woolpert",
-      "seen": "2026-12-23",
-      "edited": "2026-12-17",
-      "review": true,
-      "group": "verify",
+      "posted": "2026-04-30",
+      "rank": 99,
+      "check": "A completed professional degree is required. Confirm the start date. SOM asks for a single 10–20 page PDF of work samples under 5 MB.",
+      "fit": "Use a transit design study to connect complex geometry to plan legibility, then a technical detail to show design development and Revit documentation.",
+      "id": "som-R-4040",
+      "issue": "sponsorship, working language, base salary",
+      "source": "SOM",
+      "seen": "2026-12-22",
+      "ref": "R-4040",
+      "applicationOpen": true,
+      "listingToken": "9407e7df00b0b010",
+      "boardSeen": "2026-12-23",
+      "group": "stale",
       "first": "2026-12-17",
-      "age": 198,
+      "age": 237,
       "change": "",
-      "eventDay": "2026-12-17"
+      "eventDay": "2026-12-22",
+      "stale": true
     },
     {
-      "firm": "KPF",
-      "city": "New York",
-      "title": "Designer (0 – 2 years)",
-      "url": "https://kpf.wd5.myworkdayjobs.com/KPF_Careers/job/New-York/Designer--0---2-years-_JR202500005",
+      "firm": "Thornton Tomasetti",
+      "city": "Los Angeles",
+      "title": "BIM Modeler",
+      "url": "https://tt.wd503.myworkdayjobs.com/ThorntonTomasetti/job/Los-Angeles-CA-USA/BIM-Modeler_R7171-1",
       "kind": "Full time",
       "area": "United States",
       "track": "Uses computation",
@@ -1182,40 +1144,36 @@
         "Grasshopper",
         "Rhino",
         "Revit",
-        "D5",
-        "Adobe",
+        "BIM",
+        "Parametric",
         "AutoCAD"
       ],
       "pay": {
-        "lo": 72000.0,
-        "hi": 80000.0,
-        "label": "$72,000–$80,000/yr",
-        "unit": "year",
-        "currency": "USD",
-        "base": 72000.0
+        "label": "Pay undisclosed"
       },
       "term": "Confirm start after graduation",
       "summer": false,
       "visa": "US · confirm eligibility",
       "lang": "US posting",
       "deadline": "",
-      "posted": "2026-03-25",
-      "rank": 110,
-      "check": "Bachelor’s or master’s degree in architecture and 0–2 years of design experience. Five days a week in the New York office. Ask when the team needs a start.",
-      "fit": "Pair your Revit documentation experience with a project walkthrough and a transit design study. Show a move from a Rhino or Grasshopper model to a presentation drawing, with your own role credited.",
-      "id": "kpf-JR202500005",
-      "issue": "",
-      "source": "KPF",
-      "seen": "2026-12-17",
-      "ref": "JR202500005",
+      "posted": "2026-09-02",
+      "rank": 54,
+      "check": "Ability to obtain a US security clearance is required. Confirm eligibility and interest in protective design. Timing is unspecified.",
+      "fit": "This is a security design role. Use a transit design study to explain how public circulation, visibility and access interact at thresholds.",
+      "id": "tt-R7171",
+      "issue": "clearance eligibility and local pay",
+      "source": "Thornton Tomasetti",
+      "seen": "2026-12-23",
+      "ref": "R7171",
       "applicationOpen": true,
-      "listingToken": "63895b3136d40dc9",
-      "boardSeen": "2026-12-22",
+      "listingToken": "e6eb37cab7d3dd7e",
+      "boardSeen": "2026-12-23",
+      "review": true,
       "group": "stale",
       "first": "2026-12-17",
-      "age": 272,
+      "age": 112,
       "change": "",
-      "eventDay": "",
+      "eventDay": "2026-12-21",
       "stale": true
     },
     {
@@ -1760,8 +1718,8 @@
         "lo": 355000,
         "hi": 355000,
         "paid": true,
-        "base": 26348.34240475012,
-        "usd": "≈ $26,348/yr at 2026-12-22 rates"
+        "base": 26335.3115727003,
+        "usd": "≈ $26,335/yr at 2026-12-23 rates"
       },
       "term": "March 2028 degree cutoff",
       "summer": false,
@@ -1780,8 +1738,8 @@
       "group": "excluded",
       "first": "2026-12-17",
       "age": null,
-      "change": "",
-      "eventDay": "2026-12-22"
+      "change": "Updated",
+      "eventDay": "2026-12-23"
     },
     {
       "firm": "AMDlab",
@@ -1922,7 +1880,7 @@
     },
     "kpf-JR202500005": {
       "posted": "2026-03-25",
-      "seen": "2026-12-17"
+      "seen": "2026-12-23"
     },
     "kpf-JR202500006": {
       "posted": "2026-03-25",
@@ -1938,7 +1896,7 @@
     },
     "som-R-4040": {
       "posted": "2026-04-30",
-      "seen": "2026-12-23"
+      "seen": "2026-12-22"
     },
     "som-R-4189": {
       "posted": "2026-10-28",
@@ -2009,7 +1967,7 @@
       "name": "CannonDesign",
       "url": "https://job-boards.greenhouse.io/cannondesign",
       "type": "Board",
-      "count": 118,
+      "count": 117,
       "problems": [],
       "key": "CannonDesign",
       "open": 2
@@ -2018,7 +1976,7 @@
       "name": "DLR Group",
       "url": "https://job-boards.greenhouse.io/dlrgroup",
       "type": "Board",
-      "count": 83,
+      "count": 81,
       "problems": [],
       "key": "DLR Group",
       "open": 0
@@ -2048,9 +2006,7 @@
       "url": "https://kpf.wd5.myworkdayjobs.com/KPF_Careers",
       "type": "Board",
       "count": 18,
-      "problems": [
-        "JR202500005 HTTP Error 429: Too Many Requests"
-      ],
+      "problems": [],
       "screened": {
         "9af428414590700e": "2026-12-19",
         "d12ee06a1c00509b": "2026-12-21",
@@ -2059,7 +2015,7 @@
       },
       "reused": 7,
       "key": "KPF",
-      "open": 1
+      "open": 2
     },
     {
       "name": "LS3P",
@@ -2083,34 +2039,39 @@
       "name": "SOM",
       "url": "https://som.wd5.myworkdayjobs.com/External",
       "type": "Board",
-      "count": 102,
+      "count": 80,
       "problems": [
-        "R-4241 HTTP Error 429: Too Many Requests",
-        "R-4197 HTTP Error 429: Too Many Requests"
+        "Page 5 HTTP Error 429: Too Many Requests",
+        "80 of 102 returned"
       ],
       "screened": {
         "aaa1a0773aab657e": "2026-12-17",
         "a3f1f1deb95f9dc6": "2026-12-22",
         "99a473b34911affa": "2026-12-21",
+        "36f26f0e2be6d4e4": "2026-12-23",
         "a05f3a8f700467ff": "2026-12-18",
         "b060b22d64f9bddc": "2026-12-23",
         "9c364c1414182145": "2026-12-18",
         "64cc7204a12dffab": "2026-12-17",
         "6d9c4ad498e1f912": "2026-12-21",
+        "1e28e1ad76c4dc60": "2026-12-23",
         "1a2dcbd50abdf882": "2026-12-19",
         "c3021ef932bbfdd3": "2026-12-19",
         "1c4d332dfd125cd1": "2026-12-18"
       },
       "reused": 15,
       "key": "SOM",
-      "open": 5
+      "open": 4
     },
     {
       "name": "STV",
       "url": "https://stvinc.wd5.myworkdayjobs.com/stv",
       "type": "Board",
-      "count": 150,
-      "problems": [],
+      "count": 80,
+      "problems": [
+        "Page 5 HTTP Error 429: Too Many Requests",
+        "80 of 148 returned"
+      ],
       "screened": {
         "be4a5825373c10e0": "2026-12-19",
         "c97a53f0beb55cb6": "2026-12-20"
@@ -2124,11 +2085,13 @@
       "url": "https://tt.wd503.myworkdayjobs.com/ThorntonTomasetti",
       "type": "Board",
       "count": 158,
-      "problems": [],
+      "problems": [
+        "R7171-1 HTTP Error 429: Too Many Requests"
+      ],
       "screened": {},
-      "reused": 1,
+      "reused": 2,
       "key": "Thornton Tomasetti",
-      "open": 5
+      "open": 4
     },
     {
       "name": "UNStudio",
@@ -2146,7 +2109,7 @@
       "count": 91,
       "problems": [],
       "key": "Woolpert",
-      "open": 3
+      "open": 2
     },
     {
       "name": "AMDlab",
@@ -2231,20 +2194,20 @@
     }
   ],
   "counts": {
-    "full": 11,
-    "verify": 17,
-    "stale": 1,
+    "full": 12,
+    "verify": 14,
+    "stale": 2,
     "excluded": 15
   },
   "fx": {
     "amount": 1.0,
     "base": "USD",
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "rates": {
-      "CNY": 6.7065,
-      "HKD": 7.8343,
-      "JPY": 161.68,
-      "KRW": 1338.88
+      "CNY": 6.703,
+      "HKD": 7.8371,
+      "JPY": 161.76,
+      "KRW": 1338.7
     }
   },
   "fxUrl": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=JPY,KRW,CNY,HKD",
@@ -2264,9 +2227,16 @@
       "city": "Phoenix",
       "firm": "DLR Group",
       "url": "https://job-boards.greenhouse.io/dlrgroup/jobs/5366446008"
+    },
+    {
+      "id": "c072cd82d8493ca5",
+      "title": "Architectural Designer",
+      "city": "Charlotte",
+      "firm": "Woolpert",
+      "url": "https://job-boards.greenhouse.io/woolpert/jobs/4265140009"
     }
   ],
-  "total": 1039,
+  "total": 944,
   "offline": false,
-  "runId": "51340315768"
+  "runId": "51419204655"
 }
