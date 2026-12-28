@@ -1,54 +1,8 @@
 {
   "schema": 2,
-  "date": "2026-12-27",
-  "timestamp": "2026-12-27T13:22:52-05:00",
+  "date": "2026-12-28",
+  "timestamp": "2026-12-28T08:02:07-05:00",
   "jobs": [
-    {
-      "firm": "HKS",
-      "city": "Los Angeles",
-      "title": "Design Professional I - Architecture",
-      "url": "https://hksinc.wd501.myworkdayjobs.com/HKSCareers/job/Los-Angeles/Design-Professional-I---Architecture_2026-03800-1",
-      "kind": "Full time",
-      "area": "United States",
-      "track": "Uses computation",
-      "skills": [
-        "Grasshopper",
-        "Rhino",
-        "Revit",
-        "Dynamo",
-        "Adobe"
-      ],
-      "pay": {
-        "lo": 64000.0,
-        "hi": 72000.0,
-        "label": "$64,000–$72,000/yr",
-        "unit": "year",
-        "currency": "USD",
-        "base": 64000.0
-      },
-      "term": "Confirm start after graduation",
-      "summer": false,
-      "visa": "US · confirm eligibility",
-      "lang": "US posting",
-      "deadline": "",
-      "posted": "2026-12-16",
-      "rank": 96,
-      "check": "This track typically asks for 0–3 years, a professional degree, and skills in Revit, Rhino and Grasshopper. Confirm the start date and the local pay band.",
-      "fit": "Pair a Revit sheet with a station plan. Explain what you documented and how you coordinated changes.",
-      "id": "hksinc-2026-03800",
-      "issue": "",
-      "source": "HKS",
-      "seen": "2026-12-27",
-      "ref": "2026-03800",
-      "applicationOpen": true,
-      "listingToken": "e3f46bf079b9ca0b",
-      "boardSeen": "2026-12-27",
-      "group": "full",
-      "first": "2026-12-17",
-      "age": 11,
-      "change": "",
-      "eventDay": "2026-12-17"
-    },
     {
       "firm": "OneFourTwo",
       "city": "New York",
@@ -82,91 +36,13 @@
       "id": "1691181e30fcf0d0",
       "issue": "",
       "source": "OneFourTwo",
-      "seen": "2026-12-27",
+      "seen": "2026-12-28",
       "edited": "2026-12-14",
       "group": "full",
       "first": "2026-12-17",
-      "age": 17,
+      "age": 18,
       "change": "",
       "eventDay": "2026-12-17"
-    },
-    {
-      "firm": "HKS",
-      "city": "Dallas",
-      "title": "Design Professional I - Living",
-      "url": "https://hksinc.wd501.myworkdayjobs.com/HKSCareers/job/Dallas/Design-Professional-I---Living_2026-03876",
-      "kind": "Full time",
-      "area": "United States",
-      "track": "Uses computation",
-      "skills": [
-        "Grasshopper",
-        "Rhino",
-        "Revit",
-        "Dynamo",
-        "Adobe"
-      ],
-      "pay": {
-        "label": "Pay undisclosed"
-      },
-      "term": "Confirm start after graduation",
-      "summer": false,
-      "visa": "US · confirm eligibility",
-      "lang": "US posting",
-      "deadline": "",
-      "posted": "2026-12-21",
-      "rank": 96,
-      "check": "This track typically asks for 0–3 years, a professional degree, and skills in Revit, Rhino and Grasshopper. Confirm the start date and the local pay band.",
-      "fit": "Pair a Revit sheet with a station plan. Explain what you documented and how you coordinated changes.",
-      "id": "hksinc-2026-03876",
-      "issue": "base salary",
-      "source": "HKS",
-      "seen": "2026-12-27",
-      "ref": "2026-03876",
-      "applicationOpen": true,
-      "listingToken": "2bd23a39dfe92220",
-      "boardSeen": "2026-12-27",
-      "group": "verify",
-      "first": "2026-12-21",
-      "age": 6,
-      "change": "",
-      "eventDay": "2026-12-21"
-    },
-    {
-      "firm": "DLN Architects",
-      "city": "Hong Kong",
-      "title": "Architectural Assistant · Graduate / Year Out",
-      "url": "https://hkia.net/en/careers/detail/246",
-      "kind": "Full time",
-      "area": "China + Hong Kong",
-      "track": "Uses computation",
-      "skills": [
-        "Grasshopper",
-        "Revit",
-        "BIM",
-        "AutoCAD"
-      ],
-      "pay": {
-        "label": "Pay undisclosed"
-      },
-      "term": "Confirm start after graduation",
-      "summer": false,
-      "visa": "Sponsorship unconfirmed",
-      "lang": "Confirm English is sufficient",
-      "deadline": "2026-12-27",
-      "posted": "2026-11-28",
-      "rank": 93,
-      "check": "The graduate or year-out position accepts a bachelor’s or master’s degree. Confirm sponsorship, salary and start date. The application asks for your expected salary.",
-      "fit": "Pair a Revit drawing with a parametric study. Both BIM and Grasshopper are relevant to the assistant position.",
-      "id": "005deeabc56df19a",
-      "issue": "sponsorship, working language, base salary",
-      "source": "DLN Architects · Hong Kong · Architectural Assistant · Graduate / Year Out",
-      "seen": "2026-12-27",
-      "related": "https://hkia.net/en/careers",
-      "group": "verify",
-      "first": "2026-12-17",
-      "age": 29,
-      "change": "",
-      "eventDay": ""
     },
     {
       "firm": "Little",
@@ -195,13 +71,13 @@
       "id": "d9b701eb8f6e0250",
       "issue": "base salary and 3+ years of experience",
       "source": "Little · Charlotte · Experienced Architectural Designer · Retail",
-      "seen": "2026-12-27",
+      "seen": "2026-12-28",
       "review": true,
       "applicationOpen": true,
       "ref": "ARCHI001837",
       "group": "verify",
       "first": "2026-12-17",
-      "age": 17,
+      "age": 18,
       "change": "",
       "eventDay": "2026-12-17"
     },
@@ -238,15 +114,15 @@
       "id": "tt-R7716",
       "issue": "clearance eligibility and local pay",
       "source": "Thornton Tomasetti",
-      "seen": "2026-12-27",
+      "seen": "2026-12-28",
       "ref": "R7716",
       "applicationOpen": true,
       "listingToken": "63625524d19ea231",
-      "boardSeen": "2026-12-27",
+      "boardSeen": "2026-12-28",
       "review": true,
       "group": "verify",
       "first": "2026-12-17",
-      "age": 11,
+      "age": 12,
       "change": "",
       "eventDay": "2026-12-21"
     },
@@ -287,16 +163,16 @@
       "id": "tt-R7712",
       "issue": "clearance eligibility and local pay",
       "source": "Thornton Tomasetti",
-      "seen": "2026-12-27",
+      "seen": "2026-12-28",
       "ref": "R7712",
       "applicationOpen": true,
       "listingToken": "37e3e81cf25ece53",
-      "boardSeen": "2026-12-27",
+      "boardSeen": "2026-12-28",
       "review": true,
       "group": "verify",
       "first": "2026-12-17",
-      "age": 11,
-      "change": "Updated",
+      "age": 12,
+      "change": "",
       "eventDay": "2026-12-27"
     },
     {
@@ -326,59 +202,12 @@
       "id": "d8b7673360191f8a",
       "issue": "sponsorship, working language, base salary",
       "source": "AECOM · East Asia + Charlotte",
-      "seen": "2026-12-27",
+      "seen": "2026-12-28",
       "group": "verify",
       "first": "2026-12-23",
-      "age": 4,
+      "age": 5,
       "change": "",
       "eventDay": "2026-12-23"
-    },
-    {
-      "firm": "KPF",
-      "city": "New York",
-      "title": "Designer (0 – 2 years)",
-      "url": "https://kpf.wd5.myworkdayjobs.com/KPF_Careers/job/New-York/Designer--0---2-years-_JR202500005",
-      "kind": "Full time",
-      "area": "United States",
-      "track": "Uses computation",
-      "skills": [
-        "Grasshopper",
-        "Rhino",
-        "Revit",
-        "D5",
-        "Adobe",
-        "AutoCAD"
-      ],
-      "pay": {
-        "lo": 72000.0,
-        "hi": 80000.0,
-        "label": "$72,000–$80,000/yr",
-        "unit": "year",
-        "currency": "USD",
-        "base": 72000.0
-      },
-      "term": "Confirm start after graduation",
-      "summer": false,
-      "visa": "US · confirm eligibility",
-      "lang": "US posting",
-      "deadline": "",
-      "posted": "2026-03-25",
-      "rank": 110,
-      "check": "Bachelor’s or master’s degree in architecture and 0–2 years of design experience. Five days a week in the New York office. Ask when the team needs a start.",
-      "fit": "Pair your Revit documentation experience with a project walkthrough and a transit design study. Show a move from a Rhino or Grasshopper model to a presentation drawing, with your own role credited.",
-      "id": "kpf-JR202500005",
-      "issue": "",
-      "source": "KPF",
-      "seen": "2026-12-27",
-      "ref": "JR202500005",
-      "applicationOpen": true,
-      "listingToken": "63895b3136d40dc9",
-      "boardSeen": "2026-12-27",
-      "group": "full",
-      "first": "2026-12-17",
-      "age": 277,
-      "change": "Updated",
-      "eventDay": "2026-12-27"
     },
     {
       "firm": "Fogarty Finger",
@@ -415,11 +244,11 @@
       "id": "dd46d919af9baa2c",
       "issue": "",
       "source": "Fogarty Finger · New York · Junior Architectural Designer, Ground-Up",
-      "seen": "2026-12-27",
+      "seen": "2026-12-28",
       "related": "https://fogartyfinger.com/careers/",
       "group": "full",
       "first": "2026-12-17",
-      "age": 47,
+      "age": 48,
       "change": "",
       "eventDay": ""
     },
@@ -454,102 +283,12 @@
       "id": "23c969cba1901992",
       "issue": "",
       "source": "Beyer Blinder Belle · Boston · Junior Architectural Designer",
-      "seen": "2026-12-27",
+      "seen": "2026-12-28",
       "group": "full",
       "first": "2026-12-17",
-      "age": 38,
+      "age": 39,
       "change": "",
       "eventDay": "2026-12-17"
-    },
-    {
-      "firm": "SOM",
-      "city": "Austin",
-      "title": "Junior Designer - Architecture",
-      "url": "https://som.wd5.myworkdayjobs.com/External/job/Austin/Junior-Designer---Architecture_R-4225",
-      "kind": "Full time",
-      "area": "United States",
-      "track": "Uses computation",
-      "skills": [
-        "Rhino",
-        "Revit",
-        "Parametric",
-        "Adobe",
-        "AutoCAD",
-        "Physical models"
-      ],
-      "pay": {
-        "lo": 58000.0,
-        "hi": 64000.0,
-        "label": "$58,000–$64,000/yr",
-        "unit": "year",
-        "currency": "USD",
-        "base": 58000.0
-      },
-      "term": "Confirm start after graduation",
-      "summer": false,
-      "visa": "US · confirm eligibility",
-      "lang": "US posting",
-      "deadline": "",
-      "posted": "2026-11-06",
-      "rank": 81,
-      "check": "A completed professional degree is required. Confirm the start date. SOM asks for a single 10–20 page PDF of work samples under 5 MB.",
-      "fit": "Use a transit design study to connect complex geometry to plan legibility, then a technical detail to show design development and Revit documentation.",
-      "id": "som-R-4225",
-      "issue": "",
-      "source": "SOM",
-      "seen": "2026-12-27",
-      "ref": "R-4225",
-      "applicationOpen": true,
-      "listingToken": "96ebe086cb04e477",
-      "boardSeen": "2026-12-27",
-      "group": "full",
-      "first": "2026-12-17",
-      "age": 51,
-      "change": "Updated",
-      "eventDay": "2026-12-27"
-    },
-    {
-      "firm": "KPF",
-      "city": "New York",
-      "title": "BIM Production Specialist",
-      "url": "https://kpf.wd5.myworkdayjobs.com/KPF_Careers/job/New-York/BIM-Production-Specialist_JR202600030",
-      "kind": "Full time",
-      "area": "United States",
-      "track": "BIM",
-      "skills": [
-        "Revit",
-        "BIM"
-      ],
-      "pay": {
-        "lo": 60000.0,
-        "hi": 75000.0,
-        "label": "$60,000–$75,000/yr",
-        "unit": "year",
-        "currency": "USD",
-        "base": 60000.0
-      },
-      "term": "Confirm start after graduation",
-      "summer": false,
-      "visa": "US · confirm eligibility",
-      "lang": "US posting",
-      "deadline": "",
-      "posted": "2026-09-28",
-      "rank": 52,
-      "check": "A stretch at 2–4 years. Check whether your Revit production experience meets the requirement and confirm the start date.",
-      "fit": "Pair a Revit sheet with a station plan. Explain what you documented and how you coordinated changes.",
-      "id": "kpf-JR202600030",
-      "issue": "",
-      "source": "KPF",
-      "seen": "2026-12-27",
-      "ref": "JR202600030",
-      "applicationOpen": true,
-      "listingToken": "e27b39e1d39e214c",
-      "boardSeen": "2026-12-27",
-      "group": "full",
-      "first": "2026-12-17",
-      "age": 90,
-      "change": "Updated",
-      "eventDay": "2026-12-27"
     },
     {
       "firm": "Woolpert",
@@ -586,11 +325,11 @@
       "id": "7e90b2eac9f18bd0",
       "issue": "",
       "source": "Woolpert",
-      "seen": "2026-12-27",
+      "seen": "2026-12-28",
       "edited": "2026-12-17",
       "group": "full",
       "first": "2026-12-17",
-      "age": 139,
+      "age": 140,
       "change": "",
       "eventDay": "2026-12-17"
     },
@@ -629,11 +368,11 @@
       "id": "5d723693e5aeda9c",
       "issue": "",
       "source": "Woolpert",
-      "seen": "2026-12-27",
+      "seen": "2026-12-28",
       "edited": "2026-12-17",
       "group": "full",
       "first": "2026-12-17",
-      "age": 139,
+      "age": 140,
       "change": "",
       "eventDay": "2026-12-17"
     },
@@ -665,7 +404,7 @@
       "id": "ba8613a457f4f10a",
       "issue": "sponsorship, working language, base salary, contract type",
       "source": "OOA · Seoul · Computational Designer",
-      "seen": "2026-12-27",
+      "seen": "2026-12-28",
       "fulltime": false,
       "group": "verify",
       "first": "2026-12-17",
@@ -702,7 +441,7 @@
       "id": "9e38977df68bafe3",
       "issue": "sponsorship, working language, base salary, contract type",
       "source": "METABRAIN.LAB · Japan · Computational Designer",
-      "seen": "2026-12-27",
+      "seen": "2026-12-28",
       "fulltime": false,
       "group": "verify",
       "first": "2026-12-17",
@@ -738,7 +477,7 @@
       "id": "23ac83ecab2b76ca",
       "issue": "sponsorship, base salary",
       "source": "Kengo Kuma & Associates · Tokyo / Beijing / Shanghai · Architect Staff",
-      "seen": "2026-12-27",
+      "seen": "2026-12-28",
       "also": [
         "China + Hong Kong"
       ],
@@ -772,7 +511,7 @@
       "id": "c29824569b389478",
       "issue": "sponsorship, working language, base salary, contract type",
       "source": "BIG",
-      "seen": "2026-12-27",
+      "seen": "2026-12-28",
       "fulltime": false,
       "group": "verify",
       "first": "2026-12-17",
@@ -821,11 +560,11 @@
       "ref": "R7496",
       "applicationOpen": true,
       "listingToken": "c50e5dad5c5fba50",
-      "boardSeen": "2026-12-27",
+      "boardSeen": "2026-12-28",
       "review": true,
       "group": "verify",
       "first": "2026-12-17",
-      "age": 62,
+      "age": 63,
       "change": "",
       "eventDay": ""
     },
@@ -860,15 +599,15 @@
       "id": "tt-R7171",
       "issue": "clearance eligibility and local pay",
       "source": "Thornton Tomasetti",
-      "seen": "2026-12-27",
+      "seen": "2026-12-28",
       "ref": "R7171",
       "applicationOpen": true,
       "listingToken": "e6eb37cab7d3dd7e",
-      "boardSeen": "2026-12-27",
+      "boardSeen": "2026-12-28",
       "review": true,
       "group": "verify",
       "first": "2026-12-17",
-      "age": 116,
+      "age": 117,
       "change": "",
       "eventDay": "2026-12-26"
     },
@@ -913,11 +652,11 @@
       "ref": "R7497",
       "applicationOpen": true,
       "listingToken": "1e89a0542e7053ef",
-      "boardSeen": "2026-12-27",
+      "boardSeen": "2026-12-28",
       "review": true,
       "group": "verify",
       "first": "2026-12-17",
-      "age": 62,
+      "age": 63,
       "change": "",
       "eventDay": ""
     },
@@ -948,11 +687,11 @@
       "id": "d12b89bdb0d69c64",
       "issue": "base salary",
       "source": "CannonDesign",
-      "seen": "2026-12-27",
+      "seen": "2026-12-28",
       "edited": "2026-11-09",
       "group": "verify",
       "first": "2026-12-17",
-      "age": 89,
+      "age": 90,
       "change": "",
       "eventDay": ""
     },
@@ -983,13 +722,61 @@
       "id": "d1f2edec522808ea",
       "issue": "base salary",
       "source": "CannonDesign",
-      "seen": "2026-12-27",
+      "seen": "2026-12-28",
       "edited": "2026-11-09",
       "group": "verify",
       "first": "2026-12-17",
-      "age": 152,
+      "age": 153,
       "change": "",
       "eventDay": ""
+    },
+    {
+      "firm": "KPF",
+      "city": "New York",
+      "title": "Designer (0 – 2 years)",
+      "url": "https://kpf.wd5.myworkdayjobs.com/KPF_Careers/job/New-York/Designer--0---2-years-_JR202500005",
+      "kind": "Full time",
+      "area": "United States",
+      "track": "Uses computation",
+      "skills": [
+        "Grasshopper",
+        "Rhino",
+        "Revit",
+        "D5",
+        "Adobe",
+        "AutoCAD"
+      ],
+      "pay": {
+        "lo": 72000.0,
+        "hi": 80000.0,
+        "label": "$72,000–$80,000/yr",
+        "unit": "year",
+        "currency": "USD",
+        "base": 72000.0
+      },
+      "term": "Confirm start after graduation",
+      "summer": false,
+      "visa": "US · confirm eligibility",
+      "lang": "US posting",
+      "deadline": "",
+      "posted": "2026-03-25",
+      "rank": 110,
+      "check": "Bachelor’s or master’s degree in architecture and 0–2 years of design experience. Five days a week in the New York office. Ask when the team needs a start.",
+      "fit": "Pair your Revit documentation experience with a project walkthrough and a transit design study. Show a move from a Rhino or Grasshopper model to a presentation drawing, with your own role credited.",
+      "id": "kpf-JR202500005",
+      "issue": "",
+      "source": "KPF",
+      "seen": "2026-12-27",
+      "ref": "JR202500005",
+      "applicationOpen": true,
+      "listingToken": "63895b3136d40dc9",
+      "boardSeen": "2026-12-27",
+      "group": "stale",
+      "first": "2026-12-17",
+      "age": 277,
+      "change": "",
+      "eventDay": "2026-12-27",
+      "stale": true
     },
     {
       "firm": "SOM",
@@ -1080,6 +867,143 @@
       "age": 239,
       "change": "",
       "eventDay": "2026-12-24",
+      "stale": true
+    },
+    {
+      "firm": "HKS",
+      "city": "Dallas",
+      "title": "Design Professional I - Living",
+      "url": "https://hksinc.wd501.myworkdayjobs.com/HKSCareers/job/Dallas/Design-Professional-I---Living_2026-03876",
+      "kind": "Full time",
+      "area": "United States",
+      "track": "Uses computation",
+      "skills": [
+        "Grasshopper",
+        "Rhino",
+        "Revit",
+        "Dynamo",
+        "Adobe"
+      ],
+      "pay": {
+        "label": "Pay undisclosed"
+      },
+      "term": "Confirm start after graduation",
+      "summer": false,
+      "visa": "US · confirm eligibility",
+      "lang": "US posting",
+      "deadline": "",
+      "posted": "2026-12-21",
+      "rank": 96,
+      "check": "This track typically asks for 0–3 years, a professional degree, and skills in Revit, Rhino and Grasshopper. Confirm the start date and the local pay band.",
+      "fit": "Pair a Revit sheet with a station plan. Explain what you documented and how you coordinated changes.",
+      "id": "hksinc-2026-03876",
+      "issue": "base salary",
+      "source": "HKS",
+      "seen": "2026-12-27",
+      "ref": "2026-03876",
+      "applicationOpen": true,
+      "listingToken": "2bd23a39dfe92220",
+      "boardSeen": "2026-12-27",
+      "group": "stale",
+      "first": "2026-12-21",
+      "age": 6,
+      "change": "",
+      "eventDay": "2026-12-21",
+      "stale": true
+    },
+    {
+      "firm": "HKS",
+      "city": "Los Angeles",
+      "title": "Design Professional I - Architecture",
+      "url": "https://hksinc.wd501.myworkdayjobs.com/HKSCareers/job/Los-Angeles/Design-Professional-I---Architecture_2026-03800-1",
+      "kind": "Full time",
+      "area": "United States",
+      "track": "Uses computation",
+      "skills": [
+        "Grasshopper",
+        "Rhino",
+        "Revit",
+        "Dynamo",
+        "Adobe"
+      ],
+      "pay": {
+        "lo": 64000.0,
+        "hi": 72000.0,
+        "label": "$64,000–$72,000/yr",
+        "unit": "year",
+        "currency": "USD",
+        "base": 64000.0
+      },
+      "term": "Confirm start after graduation",
+      "summer": false,
+      "visa": "US · confirm eligibility",
+      "lang": "US posting",
+      "deadline": "",
+      "posted": "2026-12-16",
+      "rank": 96,
+      "check": "This track typically asks for 0–3 years, a professional degree, and skills in Revit, Rhino and Grasshopper. Confirm the start date and the local pay band.",
+      "fit": "Pair a Revit sheet with a station plan. Explain what you documented and how you coordinated changes.",
+      "id": "hksinc-2026-03800",
+      "issue": "",
+      "source": "HKS",
+      "seen": "2026-12-27",
+      "ref": "2026-03800",
+      "applicationOpen": true,
+      "listingToken": "e3f46bf079b9ca0b",
+      "boardSeen": "2026-12-27",
+      "group": "stale",
+      "first": "2026-12-17",
+      "age": 11,
+      "change": "",
+      "eventDay": "2026-12-17",
+      "stale": true
+    },
+    {
+      "firm": "SOM",
+      "city": "Austin",
+      "title": "Junior Designer - Architecture",
+      "url": "https://som.wd5.myworkdayjobs.com/External/job/Austin/Junior-Designer---Architecture_R-4225",
+      "kind": "Full time",
+      "area": "United States",
+      "track": "Uses computation",
+      "skills": [
+        "Rhino",
+        "Revit",
+        "Parametric",
+        "Adobe",
+        "AutoCAD",
+        "Physical models"
+      ],
+      "pay": {
+        "lo": 58000.0,
+        "hi": 64000.0,
+        "label": "$58,000–$64,000/yr",
+        "unit": "year",
+        "currency": "USD",
+        "base": 58000.0
+      },
+      "term": "Confirm start after graduation",
+      "summer": false,
+      "visa": "US · confirm eligibility",
+      "lang": "US posting",
+      "deadline": "",
+      "posted": "2026-11-06",
+      "rank": 81,
+      "check": "A completed professional degree is required. Confirm the start date. SOM asks for a single 10–20 page PDF of work samples under 5 MB.",
+      "fit": "Use a transit design study to connect complex geometry to plan legibility, then a technical detail to show design development and Revit documentation.",
+      "id": "som-R-4225",
+      "issue": "",
+      "source": "SOM",
+      "seen": "2026-12-27",
+      "ref": "R-4225",
+      "applicationOpen": true,
+      "listingToken": "96ebe086cb04e477",
+      "boardSeen": "2026-12-27",
+      "group": "stale",
+      "first": "2026-12-17",
+      "age": 51,
+      "change": "",
+      "eventDay": "2026-12-27",
       "stale": true
     },
     {
@@ -1179,45 +1103,48 @@
       "stale": true
     },
     {
-      "firm": "SOM",
-      "city": "Hong Kong",
-      "title": "Sustainability Designer",
-      "url": "https://som.wd5.myworkdayjobs.com/External/job/Hong-Kong/Sustainability-Designer_R-4258",
+      "firm": "KPF",
+      "city": "New York",
+      "title": "BIM Production Specialist",
+      "url": "https://kpf.wd5.myworkdayjobs.com/KPF_Careers/job/New-York/BIM-Production-Specialist_JR202600030",
       "kind": "Full time",
-      "area": "China + Hong Kong",
-      "track": "Architecture",
+      "area": "United States",
+      "track": "BIM",
       "skills": [
-        "Rhino",
-        "Adobe",
-        "AutoCAD",
-        "Simulation"
+        "Revit",
+        "BIM"
       ],
       "pay": {
-        "label": "Pay undisclosed"
+        "lo": 60000.0,
+        "hi": 75000.0,
+        "label": "$60,000–$75,000/yr",
+        "unit": "year",
+        "currency": "USD",
+        "base": 60000.0
       },
       "term": "Confirm start after graduation",
       "summer": false,
-      "visa": "Sponsorship unconfirmed",
-      "lang": "Confirm English is sufficient",
+      "visa": "US · confirm eligibility",
+      "lang": "US posting",
       "deadline": "",
-      "posted": "2026-12-25",
-      "rank": 81,
-      "check": "A completed professional degree is required. Confirm the start date. SOM asks for a single 10–20 page PDF of work samples under 5 MB.",
-      "fit": "Use a transit design study to connect complex geometry to plan legibility, then a technical detail to show design development and Revit documentation.",
-      "id": "som-R-4258",
-      "issue": "sponsorship, working language, base salary",
-      "source": "SOM",
+      "posted": "2026-09-28",
+      "rank": 52,
+      "check": "A stretch at 2–4 years. Check whether your Revit production experience meets the requirement and confirm the start date.",
+      "fit": "Pair a Revit sheet with a station plan. Explain what you documented and how you coordinated changes.",
+      "id": "kpf-JR202600030",
+      "issue": "",
+      "source": "KPF",
       "seen": "2026-12-27",
-      "ref": "R-4258",
+      "ref": "JR202600030",
       "applicationOpen": true,
-      "listingToken": "6873b5505ea7a11e",
+      "listingToken": "e27b39e1d39e214c",
       "boardSeen": "2026-12-27",
-      "exclusion": "At least four years of experience requested",
-      "group": "excluded",
-      "first": "2026-12-25",
-      "age": 2,
+      "group": "stale",
+      "first": "2026-12-17",
+      "age": 90,
       "change": "",
-      "eventDay": "2026-12-25"
+      "eventDay": "2026-12-27",
+      "stale": true
     },
     {
       "firm": "AECOM",
@@ -1250,11 +1177,11 @@
       "id": "517c21a33cea4784",
       "issue": "sponsorship, working language, base salary",
       "source": "AECOM · East Asia + Charlotte",
-      "seen": "2026-12-27",
+      "seen": "2026-12-28",
       "exclusion": "Requires a professional language beyond English",
       "group": "excluded",
       "first": "2026-12-17",
-      "age": 31,
+      "age": 32,
       "change": "",
       "eventDay": ""
     },
@@ -1289,11 +1216,11 @@
       "id": "b1603e580e26adc1",
       "issue": "sponsorship, working language, base salary",
       "source": "AECOM · East Asia + Charlotte",
-      "seen": "2026-12-27",
+      "seen": "2026-12-28",
       "exclusion": "Requires a professional language beyond English",
       "group": "excluded",
       "first": "2026-12-17",
-      "age": 31,
+      "age": 32,
       "change": "",
       "eventDay": ""
     },
@@ -1326,7 +1253,7 @@
       "id": "9479f120308bf9d4",
       "issue": "sponsorship, working language, base salary",
       "source": "Aedas",
-      "seen": "2026-12-27",
+      "seen": "2026-12-28",
       "exclusion": "Requires a professional language beyond English",
       "group": "excluded",
       "first": "2026-12-17",
@@ -1363,7 +1290,7 @@
       "id": "4230279450713eec",
       "issue": "sponsorship, working language, base salary",
       "source": "Aedas",
-      "seen": "2026-12-27",
+      "seen": "2026-12-28",
       "exclusion": "Requires a professional language beyond English",
       "group": "excluded",
       "first": "2026-12-17",
@@ -1401,7 +1328,7 @@
       "id": "1ef47c5855100b16",
       "issue": "sponsorship, working language, base salary",
       "source": "Aedas",
-      "seen": "2026-12-27",
+      "seen": "2026-12-28",
       "exclusion": "Requires a professional language beyond English",
       "group": "excluded",
       "first": "2026-12-17",
@@ -1440,7 +1367,7 @@
       "id": "c2818ebd00977c6f",
       "issue": "sponsorship, working language, base salary",
       "source": "Aedas",
-      "seen": "2026-12-27",
+      "seen": "2026-12-28",
       "exclusion": "Requires a professional language beyond English",
       "group": "excluded",
       "first": "2026-12-17",
@@ -1481,13 +1408,13 @@
       "id": "17bd7e793188a959",
       "issue": "3+ years of experience",
       "source": "CannonDesign",
-      "seen": "2026-12-27",
+      "seen": "2026-12-28",
       "edited": "2026-12-02",
       "review": true,
       "exclusion": "At least four years of experience requested",
       "group": "excluded",
       "first": "2026-12-17",
-      "age": 26,
+      "age": 27,
       "change": "",
       "eventDay": "2026-12-17"
     },
@@ -1524,108 +1451,15 @@
       "id": "1c9811f0f3b0e7c0",
       "issue": "3+ years of experience",
       "source": "CannonDesign",
-      "seen": "2026-12-27",
+      "seen": "2026-12-28",
       "edited": "2026-12-04",
       "review": true,
       "exclusion": "At least four years of experience requested",
       "group": "excluded",
       "first": "2026-12-17",
-      "age": 23,
+      "age": 24,
       "change": "",
       "eventDay": "2026-12-17"
-    },
-    {
-      "firm": "KPF",
-      "city": "New York",
-      "title": "BIM Coordinator",
-      "url": "https://kpf.wd5.myworkdayjobs.com/KPF_Careers/job/New-York/BIM-Coordinator_JR202600029",
-      "kind": "Full time",
-      "area": "United States",
-      "track": "Uses computation",
-      "skills": [
-        "Revit",
-        "Dynamo",
-        "BIM"
-      ],
-      "pay": {
-        "lo": 85000.0,
-        "hi": 105000.0,
-        "label": "$85,000–$105,000/yr",
-        "unit": "year",
-        "currency": "USD",
-        "base": 85000.0
-      },
-      "term": "Confirm start after graduation",
-      "summer": false,
-      "visa": "US · confirm eligibility",
-      "lang": "US posting",
-      "deadline": "",
-      "posted": "2026-11-03",
-      "rank": 45,
-      "check": "Check the start date, required experience and application materials on the posting.",
-      "fit": "Pair a Revit sheet with a station plan. Explain what you documented and how you coordinated changes.",
-      "id": "kpf-JR202600029",
-      "issue": "",
-      "source": "KPF",
-      "seen": "2026-12-27",
-      "ref": "JR202600029",
-      "applicationOpen": true,
-      "listingToken": "97d95c04583df35d",
-      "boardSeen": "2026-12-27",
-      "exclusion": "At least four years of experience requested",
-      "group": "excluded",
-      "first": "2026-12-27",
-      "age": 54,
-      "change": "New",
-      "eventDay": "2026-12-27"
-    },
-    {
-      "firm": "KPF",
-      "city": "New York",
-      "title": "Designer (2 – 7 years)",
-      "url": "https://kpf.wd5.myworkdayjobs.com/KPF_Careers/job/New-York/Designer--2--7-years-_JR202500006",
-      "kind": "Full time",
-      "area": "United States",
-      "track": "Uses computation",
-      "skills": [
-        "Grasshopper",
-        "Rhino",
-        "Revit",
-        "D5",
-        "Adobe",
-        "AutoCAD"
-      ],
-      "pay": {
-        "lo": 79000.0,
-        "hi": 90000.0,
-        "label": "$79,000–$90,000/yr",
-        "unit": "year",
-        "currency": "USD",
-        "base": 79000.0
-      },
-      "term": "Confirm start after graduation",
-      "summer": false,
-      "visa": "US · confirm eligibility",
-      "lang": "US posting",
-      "deadline": "",
-      "posted": "2026-03-25",
-      "rank": 45,
-      "check": "Check the start date, required experience and application materials on the posting.",
-      "fit": "Pair a Revit sheet with a station plan. Explain what you documented and how you coordinated changes.",
-      "id": "kpf-JR202500006",
-      "issue": "",
-      "source": "KPF",
-      "seen": "2026-12-27",
-      "ref": "JR202500006",
-      "applicationOpen": true,
-      "listingToken": "b6deed1a0eccd9c5",
-      "boardSeen": "2026-12-27",
-      "exclusion": "Experienced designer track. Prioritize the separate 0–2 year posting.",
-      "group": "excluded",
-      "first": "2026-12-27",
-      "age": 277,
-      "change": "New",
-      "eventDay": "2026-12-27"
     },
     {
       "firm": "UNStudio",
@@ -1658,11 +1492,11 @@
       "id": "a6b287e9d42102aa",
       "issue": "sponsorship, working language, base salary",
       "source": "UNStudio",
-      "seen": "2026-12-27",
+      "seen": "2026-12-28",
       "exclusion": "Three to five years at a leading international office requested",
       "group": "excluded",
       "first": "2026-12-17",
-      "age": 636,
+      "age": 637,
       "change": "",
       "eventDay": ""
     },
@@ -1697,11 +1531,11 @@
       "id": "1df52cd6dc007dbb",
       "issue": "sponsorship, working language, base salary",
       "source": "UNStudio",
-      "seen": "2026-12-27",
+      "seen": "2026-12-28",
       "exclusion": "Korean required",
       "group": "excluded",
       "first": "2026-12-17",
-      "age": 166,
+      "age": 167,
       "change": "",
       "eventDay": ""
     },
@@ -1735,11 +1569,11 @@
       "id": "79048e5239c293b8",
       "issue": "sponsorship, working language, base salary",
       "source": "UNStudio",
-      "seen": "2026-12-27",
+      "seen": "2026-12-28",
       "exclusion": "At least four years of experience requested",
       "group": "excluded",
       "first": "2026-12-17",
-      "age": 135,
+      "age": 136,
       "change": "",
       "eventDay": ""
     },
@@ -1776,7 +1610,7 @@
       "id": "1cc581064f29a8e3",
       "issue": "sponsorship, working language, base salary",
       "source": "Nikken Sekkei · Japan · Digital Design · 2028 graduate intake",
-      "seen": "2026-12-27",
+      "seen": "2026-12-28",
       "exclusion": "Master’s base is ¥355,000 a month before bonuses, below the $50,000 floor.",
       "group": "excluded",
       "first": "2026-12-17",
@@ -1815,7 +1649,7 @@
       "id": "ac9787496b9b7c2d",
       "issue": "sponsorship, working language, base salary",
       "source": "AMDlab · Japan · Computational Designer · new graduate",
-      "seen": "2026-12-27",
+      "seen": "2026-12-28",
       "exclusion": "The starting package includes bonuses and does not establish a $50,000 base.",
       "group": "excluded",
       "first": "2026-12-17",
@@ -1835,23 +1669,23 @@
     },
     "1691181e30fcf0d0": {
       "posted": "2026-12-10",
-      "seen": "2026-12-27"
+      "seen": "2026-12-28"
     },
     "17bd7e793188a959": {
       "posted": "2026-12-01",
-      "seen": "2026-12-27"
+      "seen": "2026-12-28"
     },
     "1c9811f0f3b0e7c0": {
       "posted": "2026-12-04",
-      "seen": "2026-12-27"
+      "seen": "2026-12-28"
     },
     "1df52cd6dc007dbb": {
       "posted": "2026-07-14",
-      "seen": "2026-12-27"
+      "seen": "2026-12-28"
     },
     "23c969cba1901992": {
       "posted": "2026-11-19",
-      "seen": "2026-12-27"
+      "seen": "2026-12-28"
     },
     "44073cbf38875fe0": {
       "posted": "2026-07-22",
@@ -1859,7 +1693,7 @@
     },
     "517c21a33cea4784": {
       "posted": "2026-11-26",
-      "seen": "2026-12-27"
+      "seen": "2026-12-28"
     },
     "561d51a59136b09d": {
       "posted": "2026-09-22",
@@ -1867,23 +1701,23 @@
     },
     "5d723693e5aeda9c": {
       "posted": "2026-08-10",
-      "seen": "2026-12-27"
+      "seen": "2026-12-28"
     },
     "79048e5239c293b8": {
       "posted": "2026-08-14",
-      "seen": "2026-12-27"
+      "seen": "2026-12-28"
     },
     "7e90b2eac9f18bd0": {
       "posted": "2026-08-10",
-      "seen": "2026-12-27"
+      "seen": "2026-12-28"
     },
     "a6b287e9d42102aa": {
       "posted": "2025-03-31",
-      "seen": "2026-12-27"
+      "seen": "2026-12-28"
     },
     "b1603e580e26adc1": {
       "posted": "2026-11-26",
-      "seen": "2026-12-27"
+      "seen": "2026-12-28"
     },
     "c072cd82d8493ca5": {
       "posted": "2026-06-08",
@@ -1891,23 +1725,23 @@
     },
     "d12b89bdb0d69c64": {
       "posted": "2026-09-29",
-      "seen": "2026-12-27"
+      "seen": "2026-12-28"
     },
     "d1f2edec522808ea": {
       "posted": "2026-07-28",
-      "seen": "2026-12-27"
+      "seen": "2026-12-28"
     },
     "d8b7673360191f8a": {
       "posted": "2026-12-23",
-      "seen": "2026-12-27"
+      "seen": "2026-12-28"
     },
     "d9b701eb8f6e0250": {
       "posted": "2026-12-10",
-      "seen": "2026-12-27"
+      "seen": "2026-12-28"
     },
     "dd46d919af9baa2c": {
       "posted": "2026-11-10",
-      "seen": "2026-12-27"
+      "seen": "2026-12-28"
     },
     "hksinc-2026-03800": {
       "posted": "2026-12-16",
@@ -1963,23 +1797,23 @@
     },
     "tt-R7171": {
       "posted": "2026-09-02",
-      "seen": "2026-12-27"
+      "seen": "2026-12-28"
     },
     "tt-R7496": {
       "posted": "2026-10-26",
-      "seen": "2026-12-27"
+      "seen": "2026-12-28"
     },
     "tt-R7497": {
       "posted": "2026-10-26",
-      "seen": "2026-12-27"
+      "seen": "2026-12-28"
     },
     "tt-R7712": {
       "posted": "2026-12-16",
-      "seen": "2026-12-27"
+      "seen": "2026-12-28"
     },
     "tt-R7716": {
       "posted": "2026-12-16",
-      "seen": "2026-12-27"
+      "seen": "2026-12-28"
     }
   },
   "sources": [
@@ -1987,7 +1821,7 @@
       "name": "AECOM · East Asia + Charlotte",
       "url": "https://aecom.jobs/",
       "type": "Board",
-      "count": 61,
+      "count": 62,
       "problems": [],
       "key": "AECOM · East Asia + Charlotte",
       "open": 1
@@ -2014,7 +1848,7 @@
       "name": "CannonDesign",
       "url": "https://job-boards.greenhouse.io/cannondesign",
       "type": "Board",
-      "count": 118,
+      "count": 119,
       "problems": [],
       "key": "CannonDesign",
       "open": 2
@@ -2032,12 +1866,15 @@
       "name": "HKS",
       "url": "https://hksinc.wd501.myworkdayjobs.com/HKSCareers",
       "type": "Board",
-      "count": 93,
-      "problems": [],
+      "count": 0,
+      "problems": [
+        "Page 1 HTTP Error 429: Too Many Requests",
+        "No board results"
+      ],
       "screened": {},
       "reused": 0,
       "key": "HKS",
-      "open": 2
+      "open": 0
     },
     {
       "name": "Hassell",
@@ -2052,18 +1889,15 @@
       "name": "KPF",
       "url": "https://kpf.wd5.myworkdayjobs.com/KPF_Careers",
       "type": "Board",
-      "count": 18,
+      "count": 0,
       "problems": [
-        "JR202600123 HTTP Error 429: Too Many Requests",
-        "JR202600112 HTTP Error 429: Too Many Requests"
+        "Page 1 HTTP Error 429: Too Many Requests",
+        "No board results"
       ],
-      "screened": {
-        "9af428414590700e": "2026-12-27",
-        "28202a6290dd339b": "2026-12-27"
-      },
+      "screened": {},
       "reused": 0,
       "key": "KPF",
-      "open": 2
+      "open": 0
     },
     {
       "name": "LS3P",
@@ -2087,28 +1921,26 @@
       "name": "SOM",
       "url": "https://som.wd5.myworkdayjobs.com/External",
       "type": "Board",
-      "count": 104,
+      "count": 0,
       "problems": [
-        "R-4224 HTTP Error 429: Too Many Requests",
-        "R-4212 HTTP Error 429: Too Many Requests",
-        "Partial check. The source is rate-limited or responding slowly."
+        "Page 1 HTTP Error 429: Too Many Requests",
+        "No board results"
       ],
       "screened": {},
       "reused": 0,
       "key": "SOM",
-      "open": 1
+      "open": 0
     },
     {
       "name": "STV",
       "url": "https://stvinc.wd5.myworkdayjobs.com/stv",
       "type": "Board",
-      "count": 143,
+      "count": 0,
       "problems": [
-        "JR6442 HTTP Error 429: Too Many Requests"
+        "Page 1 HTTP Error 429: Too Many Requests",
+        "No board results"
       ],
-      "screened": {
-        "be4a5825373c10e0": "2026-12-27"
-      },
+      "screened": {},
       "reused": 0,
       "key": "STV",
       "open": 0
@@ -2117,8 +1949,11 @@
       "name": "Thornton Tomasetti",
       "url": "https://tt.wd503.myworkdayjobs.com/ThorntonTomasetti",
       "type": "Board",
-      "count": 157,
-      "problems": [],
+      "count": 60,
+      "problems": [
+        "Page 4 HTTP Error 429: Too Many Requests",
+        "60 of 157 returned"
+      ],
       "screened": {},
       "reused": 2,
       "key": "Thornton Tomasetti",
@@ -2167,7 +2002,7 @@
       "count": 1,
       "problems": [],
       "key": "DLN Architects · Hong Kong · Architectural Assistant · Graduate / Year Out",
-      "open": 1
+      "open": 0
     },
     {
       "name": "Fogarty Finger",
@@ -2225,10 +2060,10 @@
     }
   ],
   "counts": {
-    "full": 9,
-    "verify": 15,
-    "stale": 4,
-    "excluded": 16
+    "full": 5,
+    "verify": 13,
+    "stale": 9,
+    "excluded": 13
   },
   "fx": {
     "amount": 1.0,
@@ -2244,8 +2079,16 @@
   "fxUrl": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=JPY,KRW,CNY,HKD",
   "floor": 50000,
   "target": 60000,
-  "gone": [],
-  "total": 1028,
+  "gone": [
+    {
+      "id": "005deeabc56df19a",
+      "title": "Architectural Assistant · Graduate / Year Out",
+      "city": "Hong Kong",
+      "firm": "DLN Architects",
+      "url": "https://hkia.net/en/careers/detail/246"
+    }
+  ],
+  "total": 575,
   "offline": false,
-  "runId": "52151801632"
+  "runId": "52300404186"
 }
