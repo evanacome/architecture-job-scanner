@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "date": "2026-12-29",
-  "timestamp": "2026-12-29T08:00:23-05:00",
+  "timestamp": "2026-12-29T15:39:15-05:00",
   "jobs": [
     {
       "firm": "HKS",
@@ -167,51 +167,6 @@
       "age": 19,
       "change": "",
       "eventDay": "2026-12-17"
-    },
-    {
-      "firm": "Thornton Tomasetti",
-      "city": "Seattle",
-      "title": "Architectural Designer",
-      "url": "https://tt.wd503.myworkdayjobs.com/ThorntonTomasetti/job/Seattle-WA-USA/Architectural-Designer_R7716",
-      "kind": "Full time",
-      "area": "United States",
-      "track": "Uses computation",
-      "skills": [
-        "Grasshopper",
-        "Rhino",
-        "Revit",
-        "Python",
-        "GIS",
-        "Adobe",
-        "AutoCAD",
-        "Simulation"
-      ],
-      "pay": {
-        "label": "Inconsistent pay range"
-      },
-      "term": "Confirm start after graduation",
-      "summer": false,
-      "visa": "US · confirm eligibility",
-      "lang": "US posting",
-      "deadline": "",
-      "posted": "2026-12-16",
-      "rank": 54,
-      "check": "Ability to obtain a US security clearance is required. Confirm eligibility and interest in protective design. Timing is unspecified.",
-      "fit": "This is a security design role. Use a transit design study to explain how public circulation, visibility and access interact at thresholds.",
-      "id": "tt-R7716",
-      "issue": "clearance eligibility and local pay",
-      "source": "Thornton Tomasetti",
-      "seen": "2026-12-29",
-      "ref": "R7716",
-      "applicationOpen": true,
-      "listingToken": "63625524d19ea231",
-      "boardSeen": "2026-12-29",
-      "review": true,
-      "group": "verify",
-      "first": "2026-12-17",
-      "age": 13,
-      "change": "",
-      "eventDay": "2026-12-28"
     },
     {
       "firm": "Thornton Tomasetti",
@@ -1142,6 +1097,93 @@
       "stale": true
     },
     {
+      "firm": "Thornton Tomasetti",
+      "city": "Seattle",
+      "title": "Architectural Designer",
+      "url": "https://tt.wd503.myworkdayjobs.com/ThorntonTomasetti/job/Seattle-WA-USA/Architectural-Designer_R7716",
+      "kind": "Full time",
+      "area": "United States",
+      "track": "Uses computation",
+      "skills": [
+        "Grasshopper",
+        "Rhino",
+        "Revit",
+        "Python",
+        "GIS",
+        "Adobe",
+        "AutoCAD",
+        "Simulation"
+      ],
+      "pay": {
+        "label": "Inconsistent pay range"
+      },
+      "term": "Confirm start after graduation",
+      "summer": false,
+      "visa": "US · confirm eligibility",
+      "lang": "US posting",
+      "deadline": "",
+      "posted": "2026-12-16",
+      "rank": 54,
+      "check": "Ability to obtain a US security clearance is required. Confirm eligibility and interest in protective design. Timing is unspecified.",
+      "fit": "This is a security design role. Use a transit design study to explain how public circulation, visibility and access interact at thresholds.",
+      "id": "tt-R7716",
+      "issue": "clearance eligibility and local pay",
+      "source": "Thornton Tomasetti",
+      "seen": "2026-12-29",
+      "ref": "R7716",
+      "applicationOpen": true,
+      "listingToken": "63625524d19ea231",
+      "boardSeen": "2026-12-29",
+      "review": true,
+      "group": "stale",
+      "first": "2026-12-17",
+      "age": 13,
+      "change": "",
+      "eventDay": "2026-12-28",
+      "stale": true
+    },
+    {
+      "firm": "SOM",
+      "city": "Hong Kong",
+      "title": "Sustainability Designer",
+      "url": "https://som.wd5.myworkdayjobs.com/External/job/Hong-Kong/Sustainability-Designer_R-4258",
+      "kind": "Full time",
+      "area": "China + Hong Kong",
+      "track": "Architecture",
+      "skills": [
+        "Rhino",
+        "Adobe",
+        "AutoCAD",
+        "Simulation"
+      ],
+      "pay": {
+        "label": "Pay undisclosed"
+      },
+      "term": "Confirm start after graduation",
+      "summer": false,
+      "visa": "Sponsorship unconfirmed",
+      "lang": "Confirm English is sufficient",
+      "deadline": "",
+      "posted": "2026-12-25",
+      "rank": 81,
+      "check": "A completed professional degree is required. Confirm the start date. SOM asks for a single 10–20 page PDF of work samples under 5 MB.",
+      "fit": "Use a transit design study to connect complex geometry to plan legibility, then a technical detail to show design development and Revit documentation.",
+      "id": "som-R-4258",
+      "issue": "sponsorship, working language, base salary",
+      "source": "SOM",
+      "seen": "2026-12-29",
+      "ref": "R-4258",
+      "applicationOpen": true,
+      "listingToken": "6873b5505ea7a11e",
+      "boardSeen": "2026-12-29",
+      "exclusion": "At least four years of experience requested",
+      "group": "excluded",
+      "first": "2026-12-29",
+      "age": 4,
+      "change": "New",
+      "eventDay": "2026-12-29"
+    },
+    {
       "firm": "AECOM",
       "city": "Shanghai",
       "title": "Architect",
@@ -1502,6 +1544,54 @@
       "eventDay": "2026-12-28"
     },
     {
+      "firm": "KPF",
+      "city": "New York",
+      "title": "Designer (2 – 7 years)",
+      "url": "https://kpf.wd5.myworkdayjobs.com/KPF_Careers/job/New-York/Designer--2--7-years-_JR202500006",
+      "kind": "Full time",
+      "area": "United States",
+      "track": "Uses computation",
+      "skills": [
+        "Grasshopper",
+        "Rhino",
+        "Revit",
+        "D5",
+        "Adobe",
+        "AutoCAD"
+      ],
+      "pay": {
+        "lo": 79000.0,
+        "hi": 90000.0,
+        "label": "$79,000–$90,000/yr",
+        "unit": "year",
+        "currency": "USD",
+        "base": 79000.0
+      },
+      "term": "Confirm start after graduation",
+      "summer": false,
+      "visa": "US · confirm eligibility",
+      "lang": "US posting",
+      "deadline": "",
+      "posted": "2026-03-25",
+      "rank": 45,
+      "check": "Check the start date, required experience and application materials on the posting.",
+      "fit": "Pair a Revit sheet with a station plan. Explain what you documented and how you coordinated changes.",
+      "id": "kpf-JR202500006",
+      "issue": "",
+      "source": "KPF",
+      "seen": "2026-12-29",
+      "ref": "JR202500006",
+      "applicationOpen": true,
+      "listingToken": "b6deed1a0eccd9c5",
+      "boardSeen": "2026-12-29",
+      "exclusion": "Experienced designer track. Prioritize the separate 0–2 year posting.",
+      "group": "excluded",
+      "first": "2026-12-29",
+      "age": 279,
+      "change": "New",
+      "eventDay": "2026-12-29"
+    },
+    {
       "firm": "UNStudio",
       "city": "Hong Kong",
       "title": "Architectural Designer - Hong Kong",
@@ -1635,8 +1725,8 @@
         "lo": 355000,
         "hi": 355000,
         "paid": true,
-        "base": 26204.09669680753,
-        "usd": "≈ $26,204/yr at 2026-12-28 rates"
+        "base": 26168.683580072488,
+        "usd": "≈ $26,169/yr at 2026-12-29 rates"
       },
       "term": "March 2028 degree cutoff",
       "summer": false,
@@ -1655,8 +1745,8 @@
       "group": "excluded",
       "first": "2026-12-17",
       "age": null,
-      "change": "",
-      "eventDay": "2026-12-28"
+      "change": "Updated",
+      "eventDay": "2026-12-29"
     },
     {
       "firm": "AMDlab",
@@ -1801,7 +1891,7 @@
     },
     "kpf-JR202500006": {
       "posted": "2026-03-25",
-      "seen": "2026-12-28"
+      "seen": "2026-12-29"
     },
     "kpf-JR202600029": {
       "posted": "2026-11-03",
@@ -1833,7 +1923,7 @@
     },
     "som-R-4258": {
       "posted": "2026-12-25",
-      "seen": "2026-12-28"
+      "seen": "2026-12-29"
     },
     "tt-R7171": {
       "posted": "2026-09-02",
@@ -1888,7 +1978,7 @@
       "name": "CannonDesign",
       "url": "https://job-boards.greenhouse.io/cannondesign",
       "type": "Board",
-      "count": 115,
+      "count": 114,
       "problems": [],
       "key": "CannonDesign",
       "open": 2
@@ -1906,7 +1996,7 @@
       "name": "HKS",
       "url": "https://hksinc.wd501.myworkdayjobs.com/HKSCareers",
       "type": "Board",
-      "count": 93,
+      "count": 92,
       "problems": [],
       "screened": {},
       "reused": 0,
@@ -1927,13 +2017,11 @@
       "url": "https://kpf.wd5.myworkdayjobs.com/KPF_Careers",
       "type": "Board",
       "count": 17,
-      "problems": [
-        "JR202500006 HTTP Error 429: Too Many Requests",
-        "JR202600122 HTTP Error 429: Too Many Requests"
-      ],
+      "problems": [],
       "screened": {
         "9af428414590700e": "2026-12-28",
-        "d12ee06a1c00509b": "2026-12-28"
+        "d12ee06a1c00509b": "2026-12-28",
+        "28202a6290dd339b": "2026-12-29"
       },
       "reused": 5,
       "key": "KPF",
@@ -1963,8 +2051,8 @@
       "type": "Board",
       "count": 105,
       "problems": [
-        "R-4258 HTTP Error 429: Too Many Requests",
         "R-4224 HTTP Error 429: Too Many Requests",
+        "R-4212 HTTP Error 429: Too Many Requests",
         "Partial check. The source is rate-limited or responding slowly."
       ],
       "screened": {},
@@ -1976,7 +2064,7 @@
       "name": "STV",
       "url": "https://stvinc.wd5.myworkdayjobs.com/stv",
       "type": "Board",
-      "count": 140,
+      "count": 141,
       "problems": [],
       "screened": {},
       "reused": 0,
@@ -1987,12 +2075,16 @@
       "name": "Thornton Tomasetti",
       "url": "https://tt.wd503.myworkdayjobs.com/ThorntonTomasetti",
       "type": "Board",
-      "count": 157,
-      "problems": [],
+      "count": 40,
+      "problems": [
+        "Page 3 HTTP Error 429: Too Many Requests",
+        "40 of 158 returned",
+        "R7716 HTTP Error 429: Too Many Requests"
+      ],
       "screened": {},
-      "reused": 1,
+      "reused": 2,
       "key": "Thornton Tomasetti",
-      "open": 5
+      "open": 4
     },
     {
       "name": "UNStudio",
@@ -2096,26 +2188,26 @@
   ],
   "counts": {
     "full": 9,
-    "verify": 14,
-    "stale": 4,
-    "excluded": 14
+    "verify": 13,
+    "stale": 5,
+    "excluded": 16
   },
   "fx": {
     "amount": 1.0,
     "base": "USD",
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "rates": {
-      "CNY": 6.6831,
-      "HKD": 7.8392,
-      "JPY": 162.57,
-      "KRW": 1339.4
+      "CNY": 6.6726,
+      "HKD": 7.8377,
+      "JPY": 162.79,
+      "KRW": 1331.27
     }
   },
   "fxUrl": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=JPY,KRW,CNY,HKD",
   "floor": 50000,
   "target": 60000,
   "gone": [],
-  "total": 1022,
+  "total": 904,
   "offline": false,
-  "runId": "52525884555"
+  "runId": "52609094894"
 }
