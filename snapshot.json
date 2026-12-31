@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "date": "2026-12-30",
-  "timestamp": "2026-12-30T15:05:50-05:00",
+  "date": "2026-12-31",
+  "timestamp": "2026-12-31T08:03:50-05:00",
   "jobs": [
     {
       "firm": "OneFourTwo",
@@ -36,11 +36,11 @@
       "id": "1691181e30fcf0d0",
       "issue": "",
       "source": "OneFourTwo",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "edited": "2026-12-14",
       "group": "full",
       "first": "2026-12-17",
-      "age": 20,
+      "age": 21,
       "change": "",
       "eventDay": "2026-12-17"
     },
@@ -71,15 +71,60 @@
       "id": "d9b701eb8f6e0250",
       "issue": "base salary and 3+ years of experience",
       "source": "Little · Charlotte · Experienced Architectural Designer · Retail",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "review": true,
       "applicationOpen": true,
       "ref": "ARCHI001837",
       "group": "verify",
       "first": "2026-12-17",
-      "age": 20,
+      "age": 21,
       "change": "",
       "eventDay": "2026-12-17"
+    },
+    {
+      "firm": "Thornton Tomasetti",
+      "city": "Seattle",
+      "title": "Architectural Designer",
+      "url": "https://tt.wd503.myworkdayjobs.com/ThorntonTomasetti/job/Seattle-WA-USA/Architectural-Designer_R7716",
+      "kind": "Full time",
+      "area": "United States",
+      "track": "Uses computation",
+      "skills": [
+        "Grasshopper",
+        "Rhino",
+        "Revit",
+        "Python",
+        "GIS",
+        "Adobe",
+        "AutoCAD",
+        "Simulation"
+      ],
+      "pay": {
+        "label": "Inconsistent pay range"
+      },
+      "term": "Confirm start after graduation",
+      "summer": false,
+      "visa": "US · confirm eligibility",
+      "lang": "US posting",
+      "deadline": "",
+      "posted": "2026-12-16",
+      "rank": 54,
+      "check": "Ability to obtain a US security clearance is required. Confirm eligibility and interest in protective design. Timing is unspecified.",
+      "fit": "This is a security design role. Use a transit design study to explain how public circulation, visibility and access interact at thresholds.",
+      "id": "tt-R7716",
+      "issue": "clearance eligibility and local pay",
+      "source": "Thornton Tomasetti",
+      "seen": "2026-12-31",
+      "ref": "R7716",
+      "applicationOpen": true,
+      "listingToken": "63625524d19ea231",
+      "boardSeen": "2026-12-31",
+      "review": true,
+      "group": "verify",
+      "first": "2026-12-17",
+      "age": 15,
+      "change": "Updated",
+      "eventDay": "2026-12-31"
     },
     {
       "firm": "Thornton Tomasetti",
@@ -118,15 +163,15 @@
       "id": "tt-R7712",
       "issue": "clearance eligibility and local pay",
       "source": "Thornton Tomasetti",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "ref": "R7712",
       "applicationOpen": true,
       "listingToken": "37e3e81cf25ece53",
-      "boardSeen": "2026-12-30",
+      "boardSeen": "2026-12-31",
       "review": true,
       "group": "verify",
       "first": "2026-12-17",
-      "age": 14,
+      "age": 15,
       "change": "",
       "eventDay": "2026-12-28"
     },
@@ -157,10 +202,10 @@
       "id": "d8b7673360191f8a",
       "issue": "sponsorship, working language, base salary",
       "source": "AECOM · East Asia + Charlotte",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "group": "verify",
       "first": "2026-12-23",
-      "age": 7,
+      "age": 8,
       "change": "",
       "eventDay": "2026-12-23"
     },
@@ -199,11 +244,11 @@
       "id": "dd46d919af9baa2c",
       "issue": "",
       "source": "Fogarty Finger · New York · Junior Architectural Designer, Ground-Up",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "related": "https://fogartyfinger.com/careers/",
       "group": "full",
       "first": "2026-12-17",
-      "age": 50,
+      "age": 51,
       "change": "",
       "eventDay": ""
     },
@@ -238,10 +283,10 @@
       "id": "23c969cba1901992",
       "issue": "",
       "source": "Beyer Blinder Belle · Boston · Junior Architectural Designer",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "group": "full",
       "first": "2026-12-17",
-      "age": 41,
+      "age": 42,
       "change": "",
       "eventDay": "2026-12-17"
     },
@@ -280,11 +325,11 @@
       "id": "7e90b2eac9f18bd0",
       "issue": "",
       "source": "Woolpert",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "edited": "2026-12-17",
       "group": "full",
       "first": "2026-12-17",
-      "age": 142,
+      "age": 143,
       "change": "",
       "eventDay": "2026-12-17"
     },
@@ -323,11 +368,11 @@
       "id": "5d723693e5aeda9c",
       "issue": "",
       "source": "Woolpert",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "edited": "2026-12-17",
       "group": "full",
       "first": "2026-12-17",
-      "age": 142,
+      "age": 143,
       "change": "",
       "eventDay": "2026-12-17"
     },
@@ -359,7 +404,7 @@
       "id": "ba8613a457f4f10a",
       "issue": "sponsorship, working language, base salary, contract type",
       "source": "OOA · Seoul · Computational Designer",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "fulltime": false,
       "group": "verify",
       "first": "2026-12-17",
@@ -396,7 +441,7 @@
       "id": "9e38977df68bafe3",
       "issue": "sponsorship, working language, base salary, contract type",
       "source": "METABRAIN.LAB · Japan · Computational Designer",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "fulltime": false,
       "group": "verify",
       "first": "2026-12-17",
@@ -432,7 +477,7 @@
       "id": "23ac83ecab2b76ca",
       "issue": "sponsorship, base salary",
       "source": "Kengo Kuma & Associates · Tokyo / Beijing / Shanghai · Architect Staff",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "also": [
         "China + Hong Kong"
       ],
@@ -466,7 +511,7 @@
       "id": "c29824569b389478",
       "issue": "sponsorship, working language, base salary, contract type",
       "source": "BIG",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "fulltime": false,
       "group": "verify",
       "first": "2026-12-17",
@@ -515,13 +560,56 @@
       "ref": "R7496",
       "applicationOpen": true,
       "listingToken": "c50e5dad5c5fba50",
-      "boardSeen": "2026-12-30",
+      "boardSeen": "2026-12-31",
       "review": true,
       "group": "verify",
       "first": "2026-12-17",
-      "age": 65,
+      "age": 66,
       "change": "",
       "eventDay": "2026-12-28"
+    },
+    {
+      "firm": "Thornton Tomasetti",
+      "city": "Los Angeles",
+      "title": "BIM Modeler",
+      "url": "https://tt.wd503.myworkdayjobs.com/ThorntonTomasetti/job/Los-Angeles-CA-USA/BIM-Modeler_R7171-1",
+      "kind": "Full time",
+      "area": "United States",
+      "track": "Uses computation",
+      "skills": [
+        "Grasshopper",
+        "Rhino",
+        "Revit",
+        "BIM",
+        "Parametric",
+        "AutoCAD"
+      ],
+      "pay": {
+        "label": "Pay undisclosed"
+      },
+      "term": "Confirm start after graduation",
+      "summer": false,
+      "visa": "US · confirm eligibility",
+      "lang": "US posting",
+      "deadline": "",
+      "posted": "2026-09-02",
+      "rank": 54,
+      "check": "Ability to obtain a US security clearance is required. Confirm eligibility and interest in protective design. Timing is unspecified.",
+      "fit": "This is a security design role. Use a transit design study to explain how public circulation, visibility and access interact at thresholds.",
+      "id": "tt-R7171",
+      "issue": "clearance eligibility and local pay",
+      "source": "Thornton Tomasetti",
+      "seen": "2026-12-31",
+      "ref": "R7171",
+      "applicationOpen": true,
+      "listingToken": "e6eb37cab7d3dd7e",
+      "boardSeen": "2026-12-31",
+      "review": true,
+      "group": "verify",
+      "first": "2026-12-17",
+      "age": 120,
+      "change": "Updated",
+      "eventDay": "2026-12-31"
     },
     {
       "firm": "Thornton Tomasetti",
@@ -564,11 +652,11 @@
       "ref": "R7497",
       "applicationOpen": true,
       "listingToken": "1e89a0542e7053ef",
-      "boardSeen": "2026-12-30",
+      "boardSeen": "2026-12-31",
       "review": true,
       "group": "verify",
       "first": "2026-12-17",
-      "age": 65,
+      "age": 66,
       "change": "",
       "eventDay": "2026-12-28"
     },
@@ -599,11 +687,11 @@
       "id": "d12b89bdb0d69c64",
       "issue": "base salary",
       "source": "CannonDesign",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "edited": "2026-11-09",
       "group": "verify",
       "first": "2026-12-17",
-      "age": 92,
+      "age": 93,
       "change": "",
       "eventDay": ""
     },
@@ -634,11 +722,11 @@
       "id": "d1f2edec522808ea",
       "issue": "base salary",
       "source": "CannonDesign",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "edited": "2026-11-09",
       "group": "verify",
       "first": "2026-12-17",
-      "age": 155,
+      "age": 156,
       "change": "",
       "eventDay": ""
     },
@@ -1015,96 +1103,6 @@
       "stale": true
     },
     {
-      "firm": "Thornton Tomasetti",
-      "city": "Los Angeles",
-      "title": "BIM Modeler",
-      "url": "https://tt.wd503.myworkdayjobs.com/ThorntonTomasetti/job/Los-Angeles-CA-USA/BIM-Modeler_R7171-1",
-      "kind": "Full time",
-      "area": "United States",
-      "track": "Uses computation",
-      "skills": [
-        "Grasshopper",
-        "Rhino",
-        "Revit",
-        "BIM",
-        "Parametric",
-        "AutoCAD"
-      ],
-      "pay": {
-        "label": "Pay undisclosed"
-      },
-      "term": "Confirm start after graduation",
-      "summer": false,
-      "visa": "US · confirm eligibility",
-      "lang": "US posting",
-      "deadline": "",
-      "posted": "2026-09-02",
-      "rank": 54,
-      "check": "Ability to obtain a US security clearance is required. Confirm eligibility and interest in protective design. Timing is unspecified.",
-      "fit": "This is a security design role. Use a transit design study to explain how public circulation, visibility and access interact at thresholds.",
-      "id": "tt-R7171",
-      "issue": "clearance eligibility and local pay",
-      "source": "Thornton Tomasetti",
-      "seen": "2026-12-29",
-      "ref": "R7171",
-      "applicationOpen": true,
-      "listingToken": "e6eb37cab7d3dd7e",
-      "boardSeen": "2026-12-29",
-      "review": true,
-      "group": "stale",
-      "first": "2026-12-17",
-      "age": 118,
-      "change": "",
-      "eventDay": "2026-12-28",
-      "stale": true
-    },
-    {
-      "firm": "Thornton Tomasetti",
-      "city": "Seattle",
-      "title": "Architectural Designer",
-      "url": "https://tt.wd503.myworkdayjobs.com/ThorntonTomasetti/job/Seattle-WA-USA/Architectural-Designer_R7716",
-      "kind": "Full time",
-      "area": "United States",
-      "track": "Uses computation",
-      "skills": [
-        "Grasshopper",
-        "Rhino",
-        "Revit",
-        "Python",
-        "GIS",
-        "Adobe",
-        "AutoCAD",
-        "Simulation"
-      ],
-      "pay": {
-        "label": "Inconsistent pay range"
-      },
-      "term": "Confirm start after graduation",
-      "summer": false,
-      "visa": "US · confirm eligibility",
-      "lang": "US posting",
-      "deadline": "",
-      "posted": "2026-12-16",
-      "rank": 54,
-      "check": "Ability to obtain a US security clearance is required. Confirm eligibility and interest in protective design. Timing is unspecified.",
-      "fit": "This is a security design role. Use a transit design study to explain how public circulation, visibility and access interact at thresholds.",
-      "id": "tt-R7716",
-      "issue": "clearance eligibility and local pay",
-      "source": "Thornton Tomasetti",
-      "seen": "2026-12-30",
-      "ref": "R7716",
-      "applicationOpen": true,
-      "listingToken": "63625524d19ea231",
-      "boardSeen": "2026-12-30",
-      "review": true,
-      "group": "stale",
-      "first": "2026-12-17",
-      "age": 14,
-      "change": "",
-      "eventDay": "2026-12-30",
-      "stale": true
-    },
-    {
       "firm": "KPF",
       "city": "New York",
       "title": "BIM Production Specialist",
@@ -1149,6 +1147,47 @@
       "stale": true
     },
     {
+      "firm": "SOM",
+      "city": "Hong Kong",
+      "title": "Sustainability Designer",
+      "url": "https://som.wd5.myworkdayjobs.com/External/job/Hong-Kong/Sustainability-Designer_R-4258",
+      "kind": "Full time",
+      "area": "China + Hong Kong",
+      "track": "Architecture",
+      "skills": [
+        "Rhino",
+        "Adobe",
+        "AutoCAD",
+        "Simulation"
+      ],
+      "pay": {
+        "label": "Pay undisclosed"
+      },
+      "term": "Confirm start after graduation",
+      "summer": false,
+      "visa": "Sponsorship unconfirmed",
+      "lang": "Confirm English is sufficient",
+      "deadline": "",
+      "posted": "2026-12-25",
+      "rank": 81,
+      "check": "A completed professional degree is required. Confirm the start date. SOM asks for a single 10–20 page PDF of work samples under 5 MB.",
+      "fit": "Use a transit design study to connect complex geometry to plan legibility, then a technical detail to show design development and Revit documentation.",
+      "id": "som-R-4258",
+      "issue": "sponsorship, working language, base salary",
+      "source": "SOM",
+      "seen": "2026-12-31",
+      "ref": "R-4258",
+      "applicationOpen": true,
+      "listingToken": "6873b5505ea7a11e",
+      "boardSeen": "2026-12-31",
+      "exclusion": "At least four years of experience requested",
+      "group": "excluded",
+      "first": "2026-12-31",
+      "age": 6,
+      "change": "New",
+      "eventDay": "2026-12-31"
+    },
+    {
       "firm": "AECOM",
       "city": "Shanghai",
       "title": "Architect",
@@ -1179,11 +1218,11 @@
       "id": "517c21a33cea4784",
       "issue": "sponsorship, working language, base salary",
       "source": "AECOM · East Asia + Charlotte",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "exclusion": "Requires a professional language beyond English",
       "group": "excluded",
       "first": "2026-12-17",
-      "age": 34,
+      "age": 35,
       "change": "",
       "eventDay": ""
     },
@@ -1218,11 +1257,11 @@
       "id": "b1603e580e26adc1",
       "issue": "sponsorship, working language, base salary",
       "source": "AECOM · East Asia + Charlotte",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "exclusion": "Requires a professional language beyond English",
       "group": "excluded",
       "first": "2026-12-17",
-      "age": 34,
+      "age": 35,
       "change": "",
       "eventDay": ""
     },
@@ -1255,7 +1294,7 @@
       "id": "9479f120308bf9d4",
       "issue": "sponsorship, working language, base salary",
       "source": "Aedas",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "exclusion": "Requires a professional language beyond English",
       "group": "excluded",
       "first": "2026-12-17",
@@ -1292,7 +1331,7 @@
       "id": "4230279450713eec",
       "issue": "sponsorship, working language, base salary",
       "source": "Aedas",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "exclusion": "Requires a professional language beyond English",
       "group": "excluded",
       "first": "2026-12-17",
@@ -1330,7 +1369,7 @@
       "id": "1ef47c5855100b16",
       "issue": "sponsorship, working language, base salary",
       "source": "Aedas",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "exclusion": "Requires a professional language beyond English",
       "group": "excluded",
       "first": "2026-12-17",
@@ -1369,7 +1408,7 @@
       "id": "c2818ebd00977c6f",
       "issue": "sponsorship, working language, base salary",
       "source": "Aedas",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "exclusion": "Requires a professional language beyond English",
       "group": "excluded",
       "first": "2026-12-17",
@@ -1410,13 +1449,13 @@
       "id": "17bd7e793188a959",
       "issue": "3+ years of experience",
       "source": "CannonDesign",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "edited": "2026-12-02",
       "review": true,
       "exclusion": "At least four years of experience requested",
       "group": "excluded",
       "first": "2026-12-17",
-      "age": 29,
+      "age": 30,
       "change": "",
       "eventDay": "2026-12-17"
     },
@@ -1453,15 +1492,60 @@
       "id": "1c9811f0f3b0e7c0",
       "issue": "3+ years of experience",
       "source": "CannonDesign",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "edited": "2026-12-04",
       "review": true,
       "exclusion": "At least four years of experience requested",
       "group": "excluded",
       "first": "2026-12-17",
-      "age": 26,
+      "age": 27,
       "change": "",
       "eventDay": "2026-12-17"
+    },
+    {
+      "firm": "KPF",
+      "city": "New York",
+      "title": "BIM Coordinator",
+      "url": "https://kpf.wd5.myworkdayjobs.com/KPF_Careers/job/New-York/BIM-Coordinator_JR202600029",
+      "kind": "Full time",
+      "area": "United States",
+      "track": "Uses computation",
+      "skills": [
+        "Revit",
+        "Dynamo",
+        "BIM"
+      ],
+      "pay": {
+        "lo": 85000.0,
+        "hi": 105000.0,
+        "label": "$85,000–$105,000/yr",
+        "unit": "year",
+        "currency": "USD",
+        "base": 85000.0
+      },
+      "term": "Confirm start after graduation",
+      "summer": false,
+      "visa": "US · confirm eligibility",
+      "lang": "US posting",
+      "deadline": "",
+      "posted": "2026-11-03",
+      "rank": 45,
+      "check": "Check the start date, required experience and application materials on the posting.",
+      "fit": "Pair a Revit sheet with a station plan. Explain what you documented and how you coordinated changes.",
+      "id": "kpf-JR202600029",
+      "issue": "",
+      "source": "KPF",
+      "seen": "2026-12-31",
+      "ref": "JR202600029",
+      "applicationOpen": true,
+      "listingToken": "97d95c04583df35d",
+      "boardSeen": "2026-12-31",
+      "exclusion": "At least four years of experience requested",
+      "group": "excluded",
+      "first": "2026-12-31",
+      "age": 58,
+      "change": "New",
+      "eventDay": "2026-12-31"
     },
     {
       "firm": "UNStudio",
@@ -1494,11 +1578,11 @@
       "id": "a6b287e9d42102aa",
       "issue": "sponsorship, working language, base salary",
       "source": "UNStudio",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "exclusion": "Three to five years at a leading international office requested",
       "group": "excluded",
       "first": "2026-12-17",
-      "age": 639,
+      "age": 640,
       "change": "",
       "eventDay": ""
     },
@@ -1533,11 +1617,11 @@
       "id": "1df52cd6dc007dbb",
       "issue": "sponsorship, working language, base salary",
       "source": "UNStudio",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "exclusion": "Korean required",
       "group": "excluded",
       "first": "2026-12-17",
-      "age": 169,
+      "age": 170,
       "change": "",
       "eventDay": ""
     },
@@ -1571,11 +1655,11 @@
       "id": "79048e5239c293b8",
       "issue": "sponsorship, working language, base salary",
       "source": "UNStudio",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "exclusion": "At least four years of experience requested",
       "group": "excluded",
       "first": "2026-12-17",
-      "age": 138,
+      "age": 139,
       "change": "",
       "eventDay": ""
     },
@@ -1612,12 +1696,12 @@
       "id": "1cc581064f29a8e3",
       "issue": "sponsorship, working language, base salary",
       "source": "Nikken Sekkei · Japan · Digital Design · 2028 graduate intake",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "exclusion": "Master’s base is ¥355,000 a month before bonuses, below the $50,000 floor.",
       "group": "excluded",
       "first": "2026-12-17",
       "age": null,
-      "change": "Updated",
+      "change": "",
       "eventDay": "2026-12-30"
     },
     {
@@ -1651,7 +1735,7 @@
       "id": "ac9787496b9b7c2d",
       "issue": "sponsorship, working language, base salary",
       "source": "AMDlab · Japan · Computational Designer · new graduate",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "exclusion": "The starting package includes bonuses and does not establish a $50,000 base.",
       "group": "excluded",
       "first": "2026-12-17",
@@ -1671,23 +1755,23 @@
     },
     "1691181e30fcf0d0": {
       "posted": "2026-12-10",
-      "seen": "2026-12-30"
+      "seen": "2026-12-31"
     },
     "17bd7e793188a959": {
       "posted": "2026-12-01",
-      "seen": "2026-12-30"
+      "seen": "2026-12-31"
     },
     "1c9811f0f3b0e7c0": {
       "posted": "2026-12-04",
-      "seen": "2026-12-30"
+      "seen": "2026-12-31"
     },
     "1df52cd6dc007dbb": {
       "posted": "2026-07-14",
-      "seen": "2026-12-30"
+      "seen": "2026-12-31"
     },
     "23c969cba1901992": {
       "posted": "2026-11-19",
-      "seen": "2026-12-30"
+      "seen": "2026-12-31"
     },
     "44073cbf38875fe0": {
       "posted": "2026-07-22",
@@ -1695,7 +1779,7 @@
     },
     "517c21a33cea4784": {
       "posted": "2026-11-26",
-      "seen": "2026-12-30"
+      "seen": "2026-12-31"
     },
     "561d51a59136b09d": {
       "posted": "2026-09-22",
@@ -1703,23 +1787,23 @@
     },
     "5d723693e5aeda9c": {
       "posted": "2026-08-10",
-      "seen": "2026-12-30"
+      "seen": "2026-12-31"
     },
     "79048e5239c293b8": {
       "posted": "2026-08-14",
-      "seen": "2026-12-30"
+      "seen": "2026-12-31"
     },
     "7e90b2eac9f18bd0": {
       "posted": "2026-08-10",
-      "seen": "2026-12-30"
+      "seen": "2026-12-31"
     },
     "a6b287e9d42102aa": {
       "posted": "2025-03-31",
-      "seen": "2026-12-30"
+      "seen": "2026-12-31"
     },
     "b1603e580e26adc1": {
       "posted": "2026-11-26",
-      "seen": "2026-12-30"
+      "seen": "2026-12-31"
     },
     "c072cd82d8493ca5": {
       "posted": "2026-06-08",
@@ -1727,23 +1811,23 @@
     },
     "d12b89bdb0d69c64": {
       "posted": "2026-09-29",
-      "seen": "2026-12-30"
+      "seen": "2026-12-31"
     },
     "d1f2edec522808ea": {
       "posted": "2026-07-28",
-      "seen": "2026-12-30"
+      "seen": "2026-12-31"
     },
     "d8b7673360191f8a": {
       "posted": "2026-12-23",
-      "seen": "2026-12-30"
+      "seen": "2026-12-31"
     },
     "d9b701eb8f6e0250": {
       "posted": "2026-12-10",
-      "seen": "2026-12-30"
+      "seen": "2026-12-31"
     },
     "dd46d919af9baa2c": {
       "posted": "2026-11-10",
-      "seen": "2026-12-30"
+      "seen": "2026-12-31"
     },
     "hksinc-2026-03800": {
       "posted": "2026-12-16",
@@ -1767,7 +1851,7 @@
     },
     "kpf-JR202600029": {
       "posted": "2026-11-03",
-      "seen": "2026-12-28"
+      "seen": "2026-12-31"
     },
     "kpf-JR202600030": {
       "posted": "2026-09-28",
@@ -1795,27 +1879,27 @@
     },
     "som-R-4258": {
       "posted": "2026-12-25",
-      "seen": "2026-12-29"
+      "seen": "2026-12-31"
     },
     "tt-R7171": {
       "posted": "2026-09-02",
-      "seen": "2026-12-29"
+      "seen": "2026-12-31"
     },
     "tt-R7496": {
       "posted": "2026-10-26",
-      "seen": "2026-12-30"
+      "seen": "2026-12-31"
     },
     "tt-R7497": {
       "posted": "2026-10-26",
-      "seen": "2026-12-30"
+      "seen": "2026-12-31"
     },
     "tt-R7712": {
       "posted": "2026-12-16",
-      "seen": "2026-12-30"
+      "seen": "2026-12-31"
     },
     "tt-R7716": {
       "posted": "2026-12-16",
-      "seen": "2026-12-30"
+      "seen": "2026-12-31"
     }
   },
   "sources": [
@@ -1859,7 +1943,7 @@
       "name": "DLR Group",
       "url": "https://job-boards.greenhouse.io/dlrgroup",
       "type": "Board",
-      "count": 80,
+      "count": 79,
       "problems": [],
       "key": "DLR Group",
       "open": 0
@@ -1868,10 +1952,10 @@
       "name": "HKS",
       "url": "https://hksinc.wd501.myworkdayjobs.com/HKSCareers",
       "type": "Board",
-      "count": 0,
+      "count": 91,
       "problems": [
-        "Page 1 HTTP Error 429: Too Many Requests",
-        "No board results"
+        "2026-03800-1 HTTP Error 429: Too Many Requests",
+        "2026-03876 HTTP Error 429: Too Many Requests"
       ],
       "screened": {},
       "reused": 0,
@@ -1891,10 +1975,11 @@
       "name": "KPF",
       "url": "https://kpf.wd5.myworkdayjobs.com/KPF_Careers",
       "type": "Board",
-      "count": 0,
+      "count": 17,
       "problems": [
-        "Page 1 HTTP Error 429: Too Many Requests",
-        "No board results"
+        "JR202600030 HTTP Error 429: Too Many Requests",
+        "JR202500006 HTTP Error 429: Too Many Requests",
+        "Partial check. The source is rate-limited or responding slowly."
       ],
       "screened": {},
       "reused": 0,
@@ -1923,10 +2008,11 @@
       "name": "SOM",
       "url": "https://som.wd5.myworkdayjobs.com/External",
       "type": "Board",
-      "count": 0,
+      "count": 104,
       "problems": [
-        "Page 1 HTTP Error 429: Too Many Requests",
-        "No board results"
+        "R-4225 HTTP Error 429: Too Many Requests",
+        "R-4224 HTTP Error 429: Too Many Requests",
+        "Partial check. The source is rate-limited or responding slowly."
       ],
       "screened": {},
       "reused": 0,
@@ -1937,11 +2023,8 @@
       "name": "STV",
       "url": "https://stvinc.wd5.myworkdayjobs.com/stv",
       "type": "Board",
-      "count": 0,
-      "problems": [
-        "Page 1 HTTP Error 429: Too Many Requests",
-        "No board results"
-      ],
+      "count": 145,
+      "problems": [],
       "screened": {},
       "reused": 0,
       "key": "STV",
@@ -1951,16 +2034,12 @@
       "name": "Thornton Tomasetti",
       "url": "https://tt.wd503.myworkdayjobs.com/ThorntonTomasetti",
       "type": "Board",
-      "count": 20,
-      "problems": [
-        "Page 2 HTTP Error 429: Too Many Requests",
-        "20 of 157 returned",
-        "R7716 HTTP Error 429: Too Many Requests"
-      ],
+      "count": 157,
+      "problems": [],
       "screened": {},
       "reused": 2,
       "key": "Thornton Tomasetti",
-      "open": 3
+      "open": 5
     },
     {
       "name": "UNStudio",
@@ -2064,9 +2143,9 @@
   ],
   "counts": {
     "full": 5,
-    "verify": 11,
-    "stale": 11,
-    "excluded": 13
+    "verify": 13,
+    "stale": 9,
+    "excluded": 15
   },
   "fx": {
     "amount": 1.0,
@@ -2083,7 +2162,7 @@
   "floor": 50000,
   "target": 60000,
   "gone": [],
-  "total": 531,
+  "total": 1024,
   "offline": false,
-  "runId": "52829874474"
+  "runId": "52969581777"
 }
